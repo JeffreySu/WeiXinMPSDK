@@ -27,9 +27,9 @@ variables:
 
 steps:
 - task: NuGetToolInstaller@1
-  displayName: 'Use Cached NuGet 6.3.0'
+  displayName: 'Use NuGet 7.6.0'
   inputs:
-    versionSpec: '6.3.0'
+    versionSpec: '7.6.0'
 
 - task: UseDotNet@2
   displayName: 'Use .NET SDK 10'

@@ -7,6 +7,7 @@ using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Xml.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Senparc.CO2NET.Helpers;
 using Senparc.Weixin.Work.AdvancedAPIs;
 using Senparc.Weixin.Work.AdvancedAPIs.MailList;
 using Senparc.Weixin.Work.Entities;
@@ -16,6 +17,23 @@ namespace Senparc.Weixin.Work.Test.AdvancedAPIs
     [TestClass]
     public class ContactOfficialContractTests
     {
+        [TestMethod]
+        public void TagListAcceptsNumericAndStringTagIds()
+        {
+            const string json = "{\"errcode\":0,\"errmsg\":\"ok\",\"taglist\":[{\"tagid\":3,\"tagname\":\"Test\"},{\"tagid\":2,\"tagname\":\"测试\"},{\"tagid\":1,\"tagname\":\"价签打印分组测试\"},{\"tagid\":\"001\",\"tagname\":\"String\"}]}";
+            var result = SerializerHelper.GetObject<GetTagListResult>(json);
+
+            Assert.AreEqual(4, result.taglist.Count);
+            CollectionAssert.AreEqual(new[] { 3, 2, 1, 1 },
+                result.taglist.Select(item => item.tagid).ToArray());
+            Assert.AreEqual("价签打印分组测试", result.taglist[2].tagname);
+            StringAssert.Contains(JsonSerializer.Serialize(result.taglist[0]), "\"tagid\":3");
+            Assert.ThrowsException<JsonException>(() =>
+                JsonSerializer.Deserialize<GetTagListResult>("{\"taglist\":[{\"tagid\":true}]}"));
+            Assert.ThrowsException<JsonException>(() =>
+                JsonSerializer.Deserialize<GetTagListResult>("{\"taglist\":[{\"tagid\":\"invalid\"}]}"));
+        }
+
         private static readonly string[] OfficialApiPaths =
         {
             "/cgi-bin/user/create",

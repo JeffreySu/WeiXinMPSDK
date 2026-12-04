@@ -22,9 +22,13 @@
     修改标识：Senparc - 20200918
     修改描述：v3.7.601 修改“删除标签成员”接口返回参数：https://work.weixin.qq.com/api/doc/90000/90135/90215
 
+    修改标识：Senparc - 20261204
+    修改描述：v3.32.5 标签列表 tagid 改为整数，并兼容数字字符串
+
 ----------------------------------------------------------------*/
 
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 using Senparc.Weixin.Entities;
 
 namespace Senparc.Weixin.Work.AdvancedAPIs.MailList
@@ -118,7 +122,11 @@ namespace Senparc.Weixin.Work.AdvancedAPIs.MailList
 
     public class TagItem
     {
-        public string tagid { get; set; }
+        /// <summary>
+        /// 标签 ID，兼容 JSON 整数和数字字符串。
+        /// </summary>
+        [JsonNumberHandling(JsonNumberHandling.AllowReadingFromString)]
+        public int tagid { get; set; }
         public string tagname { get; set; }
     }
 }

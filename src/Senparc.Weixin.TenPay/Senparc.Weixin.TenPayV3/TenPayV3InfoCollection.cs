@@ -47,6 +47,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260718
     修改描述：v2.5.0 保持商户配置集合线程安全并适配公钥刷新
 
+    修改标识：Senparc - 20261205
+    修改描述：按商户和应用注册支付配置，保留原商户键兼容旧调用
+
 ----------------------------------------------------------------*/
 
 using System;
@@ -82,8 +85,13 @@ namespace Senparc.Weixin.TenPayV3
         /// <param name="name">公众号唯一标识（或名称）</param>
         public static void Register(TenPayV3Info tenPayV3Info, string name)
         {
-            var key = TenPayHelper.GetRegisterKey(tenPayV3Info.MchId, tenPayV3Info.Sub_MchId);
-            Data[key] = tenPayV3Info;
+            var merchantKey = TenPayHelper.GetRegisterKey(tenPayV3Info.MchId, tenPayV3Info.Sub_MchId);
+            var key = TenPayHelper.GetRegisterKey(tenPayV3Info.MchId, tenPayV3Info.Sub_MchId, tenPayV3Info.AppId, tenPayV3Info.Sub_AppId);
+            lock (Data._syncRoot)
+            {
+                Data[merchantKey] = tenPayV3Info;
+                Data[key] = tenPayV3Info;
+            }
 
             //添加到全局变量
             if (!name.IsNullOrEmpty())
@@ -115,9 +123,34 @@ namespace Senparc.Weixin.TenPayV3
 
         public static async Task<string> GetAPIv3PublicKeyAsync(ISenparcWeixinSettingForTenpayV3 senparcWeixinSettingForTenpayV3, string tenpaySerialNumber, CancellationToken cancellationToken)
         {
-            var tenpayV3InfoKey = TenPayHelper.GetRegisterKey(senparcWeixinSettingForTenpayV3.TenPayV3_MchId, senparcWeixinSettingForTenpayV3.TenPayV3_SubMchId);
-            var pubKey = await Data[tenpayV3InfoKey].GetPublicKeyAsync(tenpaySerialNumber, senparcWeixinSettingForTenpayV3, cancellationToken).ConfigureAwait(false);
+            var tenpayV3Info = GetForSetting(senparcWeixinSettingForTenpayV3);
+            var pubKey = await tenpayV3Info.GetPublicKeyAsync(tenpaySerialNumber, senparcWeixinSettingForTenpayV3, cancellationToken).ConfigureAwait(false);
             return pubKey;
+        }
+
+        /// <summary>
+        /// 按支付配置获取已注册的商户及应用信息。
+        /// </summary>
+        public static TenPayV3Info GetForSetting(ISenparcWeixinSettingForTenpayV3 setting)
+        {
+            var key = TenPayHelper.GetRegisterKey(setting);
+            lock (Data._syncRoot)
+            {
+                if (Data.TryGetValue(key, out var info))
+                {
+                    return info;
+                }
+
+                var merchantKey = TenPayHelper.GetRegisterKey(setting.TenPayV3_MchId, setting.TenPayV3_SubMchId);
+                if (Data.TryGetValue(merchantKey, out info)
+                    && string.Equals(info.AppId ?? "", setting.TenPayV3_AppId ?? "", StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(info.Sub_AppId ?? "", setting.TenPayV3_SubAppId ?? "", StringComparison.OrdinalIgnoreCase))
+                {
+                    return info;
+                }
+            }
+
+            throw new WeixinException(string.Format("TenPayV3InfoCollection尚未注册Mch及App：{0}", key));
         }
 
         /// <summary>

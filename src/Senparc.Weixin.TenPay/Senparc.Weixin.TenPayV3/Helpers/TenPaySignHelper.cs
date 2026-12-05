@@ -42,6 +42,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260718
     修改描述：v2.4.1 完善签名验证相关加密资源释放
 
+    修改标识：Senparc - 20261205
+    修改描述：验签时按商户和应用查找支付配置
+
 ----------------------------------------------------------------*/
 
 
@@ -258,8 +261,7 @@ namespace Senparc.Weixin.TenPayV3.Helpers
 
             //string contentForSign = $"{wechatpayTimestamp}\n{wechatpayNonce}\n{content}\n";
 
-            var tenpayV3InfoKey = TenPayHelper.GetRegisterKey(senparcWeixinSettingForTenpayV3.TenPayV3_MchId, senparcWeixinSettingForTenpayV3.TenPayV3_SubMchId);
-            var pubKey = await TenPayV3InfoCollection.Data[tenpayV3InfoKey].GetPublicKeyAsync(serialNumber, senparcWeixinSettingForTenpayV3);
+            var pubKey = await TenPayV3InfoCollection.GetForSetting(senparcWeixinSettingForTenpayV3).GetPublicKeyAsync(serialNumber, senparcWeixinSettingForTenpayV3);
             var isTenpayPubKey = TenPaySignHelper.IsPublicKey(serialNumber);
 
             return VerifyTenpaySign(senparcWeixinSettingForTenpayV3.EncryptionType.Value, wechatpayTimestamp, wechatpayNonce, wechatpaySignature, content, pubKey, isTenpayPubKey);

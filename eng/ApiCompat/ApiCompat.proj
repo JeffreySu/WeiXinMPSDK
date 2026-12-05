@@ -43,6 +43,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ApiCompatAssemblyPathPattern Include="^.+[/\\]([^/\\]+)$">
+      <ReplacementString>$1</ReplacementString>
+    </ApiCompatAssemblyPathPattern>
+    <ApiCompatSuppressionFile Include="$(MSBuildThisFileDirectory)CompatibilitySuppressions.xml"
+                              Condition="Exists('$(MSBuildThisFileDirectory)CompatibilitySuppressions.xml')" />
     <PackageDownload Include="Senparc.Weixin" Version="[$(CoreBaselineVersion)]"
                      Condition="'$(CheckAllAssemblies)' == 'true' Or '$(ApiCompatAssembly)' == 'Senparc.Weixin'" />
     <PackageDownload Include="Senparc.Weixin.TenPay" Version="[$(TenPayBaselineVersion)]"
@@ -145,6 +150,12 @@
     <ValidateAssembliesTask LeftAssemblies="%(CompatibilityAssembly.BaselineAssembly)"
                             RightAssemblies="%(CompatibilityAssembly.CurrentAssembly)"
                             RoslynAssembliesPath="$(RoslynAssembliesPath)"
+                            LeftAssembliesTransformationPattern="@(ApiCompatAssemblyPathPattern)"
+                            RightAssembliesTransformationPattern="@(ApiCompatAssemblyPathPattern)"
+                            SuppressionFiles="@(ApiCompatSuppressionFile)"
+                            PermitUnnecessarySuppressions="true"
+                            GenerateSuppressionFile="$(ApiCompatGenerateSuppressionFile)"
+                            SuppressionOutputFile="$(ApiCompatSuppressionOutputFile)"
                             EnableStrictMode="false" />
   </Target>
 </Project>

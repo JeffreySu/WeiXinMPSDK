@@ -26,6 +26,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     
     创建标识：Senparc - 20200222
 
+    修改标识：Senparc - 20261205
+    修改描述：支持按商户和应用区分支付配置，同时保留原商户证书键
+
 ----------------------------------------------------------------*/
 
 using Senparc.Weixin.Entities;
@@ -41,7 +44,7 @@ namespace Senparc.Weixin.Helpers
     public static class TenPayHelper
     {
         /// <summary>
-        /// 获取微信支付（V3）注册 TenPayV3InfoCollection 以及 Cert HrrpClient 时提供的 Key 或 Name
+        /// 获取商户级别的旧注册键及证书 HttpClient 名称。多个应用共用商户时不能用于区分支付配置。
         /// </summary>
         /// <param name="mchId"></param>
         /// <param name="subMchId"></param>
@@ -52,13 +55,29 @@ namespace Senparc.Weixin.Helpers
         }
 
         /// <summary>
-        /// 获取微信支付（V3）注册 TenPayV3InfoCollection 以及 Cert HrrpClient 时提供的 Key 或 Name
+        /// 获取包含应用信息的支付配置注册键；没有应用信息时使用原商户键。
+        /// </summary>
+        /// <param name="mchId">商户号</param>
+        /// <param name="subMchId">子商户号</param>
+        /// <param name="appId">应用 AppId</param>
+        /// <param name="subAppId">子商户应用 AppId</param>
+        public static string GetRegisterKey(string mchId, string subMchId, string appId, string subAppId)
+        {
+            var merchantKey = GetRegisterKey(mchId, subMchId);
+            return string.IsNullOrEmpty(appId) && string.IsNullOrEmpty(subAppId)
+                ? merchantKey
+                : merchantKey + "_" + appId + "_" + subAppId;
+        }
+
+        /// <summary>
+        /// 获取微信支付（V3）配置注册键，包含商户及应用信息。
         /// </summary>
         /// <param name="senparcWeixinSettingForTenpayV3"></param>
         /// <returns></returns>
         public static string GetRegisterKey(ISenparcWeixinSettingForTenpayV3 senparcWeixinSettingForTenpayV3)
         {
-            return GetRegisterKey(senparcWeixinSettingForTenpayV3.TenPayV3_MchId, senparcWeixinSettingForTenpayV3.TenPayV3_SubMchId);
+            return GetRegisterKey(senparcWeixinSettingForTenpayV3.TenPayV3_MchId, senparcWeixinSettingForTenpayV3.TenPayV3_SubMchId,
+                senparcWeixinSettingForTenpayV3.TenPayV3_AppId, senparcWeixinSettingForTenpayV3.TenPayV3_SubAppId);
         }
 
         /// <summary>
@@ -110,4 +129,3 @@ namespace Senparc.Weixin.Helpers
         }
     }
 }
-

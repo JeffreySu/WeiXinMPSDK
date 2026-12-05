@@ -39,6 +39,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20190521
     修改描述：v1.4.0 .NET Core 添加多证书注册功能
 
+    修改标识：Senparc - 20261205
+    修改描述：按商户和应用注册支付配置，保留原商户键兼容旧调用
+
     TODO：升级为Container
 ----------------------------------------------------------------*/
 
@@ -73,6 +76,7 @@ namespace Senparc.Weixin.TenPay.V3
         {
             var key = TenPayHelper.GetRegisterKey(tenPayV3Info.MchId, tenPayV3Info.Sub_MchId);
             Data[key] = tenPayV3Info;
+            Data[TenPayHelper.GetRegisterKey(tenPayV3Info.MchId, tenPayV3Info.Sub_MchId, tenPayV3Info.AppId, tenPayV3Info.Sub_AppId)] = tenPayV3Info;
 
             //添加到全局变量
             if (!name.IsNullOrEmpty())
@@ -124,4 +128,3 @@ namespace Senparc.Weixin.TenPay.V3
         }
     }
 }
-

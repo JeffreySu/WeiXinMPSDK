@@ -30,6 +30,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20240630
     修改描述：v2024.6.30 完善 UseSenparcWeixin() 方法
 
+    修改标识：Senparc - 20261205
+    修改描述：自动注册时使用 Items 快照，避免注册过程修改集合影响遍历
+
 ----------------------------------------------------------------*/
 
 using Microsoft.AspNetCore.Builder;
@@ -69,13 +72,17 @@ namespace Senparc.Weixin.All
             {
                 //自动注册所有板块
 
+                var items = senparcWeixinSetting.Items?.Values.ToArray();
                 RegisterAllPlatforms(registerService, senparcWeixinSetting);
 
-                if (senparcWeixinSetting.Items != null && senparcWeixinSetting.Items.Count > 0)
+                if (items != null)
                 {
-                    foreach (var item in senparcWeixinSetting.Items)
+                    foreach (var item in items)
                     {
-                        RegisterAllPlatforms(registerService, item.Value);
+                        if (!ReferenceEquals(item, senparcWeixinSetting))
+                        {
+                            RegisterAllPlatforms(registerService, item);
+                        }
                     }
                 }
             }
@@ -159,4 +166,3 @@ namespace Senparc.Weixin.All
         }
     }
 }
-

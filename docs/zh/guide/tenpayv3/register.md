@@ -81,3 +81,23 @@
 配置完成。
 
 > 提示：自动注册的信息可通过 `Senparc.Weixin.Config.SenparcWeixinSetting` 获取。
+
+## 同一商户配置多个小程序
+
+在 `SenparcWeixinSetting.Items` 中为每个小程序分别填写完整的支付参数，包括各自的
+`TenPayV3_AppId`、商户号、证书及 APIv3 密钥。启用 `autoRegisterAllPlatforms` 可自动注册这些配置；
+也可在注册回调中逐项调用 `RegisterTenpayApiV3`。发起支付及生成调起支付签名时，
+必须使用当前小程序对应的配置：
+
+```cs
+var setting = Senparc.Weixin.Config.SenparcWeixinSetting.Items["MiniProgramA"];
+var basePayApis = new BasePayApis(setting); // 使用同一配置发起支付
+var key = TenPayHelper.GetRegisterKey(setting);
+var payInfo = TenPayV3InfoCollection.Data[key];
+var package = TenPaySignHelper.GetJsApiUiPackage(prepayId, payInfo, JsApiAppType.WxOpen);
+```
+
+使用服务商模式时还应填写对应的 `TenPayV3_SubMchId` 和 `TenPayV3_SubAppId`。
+`GetRegisterKey(mchId, subMchId)` 仍保留原商户键以兼容旧代码和证书 HttpClient；
+多个应用共用商户时，该键只能指向最后注册的配置，不能用来选择小程序。
+应用级键按商户号、子商户号、AppId 和子 AppId 区分，完全相同的组合仍视为同一配置。

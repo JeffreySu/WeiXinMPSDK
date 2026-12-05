@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Suppressions>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:Senparc.Weixin.Work.AdvancedAPIs.OA.OAJson.GetApprovalDetailResult_AttendanceDateRangeData</Target>
+    <Left>Senparc.Weixin.Work.dll</Left>
+    <Right>Senparc.Weixin.Work.dll</Right>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Senparc.Weixin.Work.AdvancedAPIs.MailList.TagItem.get_tagid</Target>
+    <Left>Senparc.Weixin.Work.dll</Left>
+    <Right>Senparc.Weixin.Work.dll</Right>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Senparc.Weixin.Work.AdvancedAPIs.OA.OAJson.GetApprovalDetailResult_AttendanceDateRange.get_new_begin</Target>
+    <Left>Senparc.Weixin.Work.dll</Left>
+    <Right>Senparc.Weixin.Work.dll</Right>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Senparc.Weixin.Work.AdvancedAPIs.OA.OAJson.GetApprovalDetailResult_AttendanceDateRange.get_new_end</Target>
+    <Left>Senparc.Weixin.Work.dll</Left>
+    <Right>Senparc.Weixin.Work.dll</Right>
+  </Suppression>
+</Suppressions>

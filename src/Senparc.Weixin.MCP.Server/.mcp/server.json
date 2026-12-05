@@ -5,7 +5,7 @@
   "packages": [
     {
       "registry_name": "nuget",
-      "name": "<your package ID here>",
+      "name": "Senparc.Weixin.MCP.Server",
       "version": "0.1.0-beta",
       "package_arguments": [],
       "environment_variables": []

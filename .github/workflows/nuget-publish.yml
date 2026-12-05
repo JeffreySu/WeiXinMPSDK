@@ -1,0 +1,100 @@
+name: Publish NuGet packages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nuget-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/master'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - uses: actions/setup-dotnet@v4
+        id: dotnet10
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Select .NET 10 SDK
+        shell: pwsh
+        run: |
+          dotnet new globaljson --sdk-version "${{ steps.dotnet10.outputs.dotnet-version }}" --roll-forward latestPatch
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build and verify packages
+        shell: pwsh
+        env:
+          PACKAGE_OUTPUT: ${{ runner.temp }}/nuget-packages
+        run: ./eng/NuGet/Build-Packages.ps1
+
+      - name: Public API compatibility gate
+        shell: pwsh
+        run: |
+          dotnet msbuild eng/ApiCompat/ApiCompat.proj -restore -t:ValidateApiCompatibility -p:ApiCompatConfiguration=Release -v:minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nuget-packages
+          path: ${{ runner.temp }}/nuget-packages/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/master'
+    runs-on: windows-latest
+    environment: nuget-publish
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuget-packages
+          path: packages
+
+      - name: NuGet trusted publishing login
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Publish packages and symbols
+        shell: pwsh
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ([string]::IsNullOrWhiteSpace($env:NUGET_API_KEY)) { throw 'NuGet login did not return an API key.' }
+          $packages = @(Get-ChildItem packages -File -Filter '*.nupkg')
+          $symbols = @(Get-ChildItem packages -File -Filter '*.snupkg')
+          if ($packages.Count -eq 0 -or $symbols.Count -eq 0) { throw 'Missing NuGet packages or symbol packages.' }
+          foreach ($package in $packages) {
+            Write-Host "Publishing $($package.Name)"
+            dotnet nuget push $package.FullName --source https://api.nuget.org/v3/index.json --api-key $env:NUGET_API_KEY --skip-duplicate --no-symbols --timeout 3600
+            if ($LASTEXITCODE -ne 0) { throw "Failed to publish $($package.Name)." }
+          }
+          foreach ($symbol in $symbols) {
+            Write-Host "Publishing $($symbol.Name)"
+            dotnet nuget push $symbol.FullName --source https://api.nuget.org/v3/index.json --api-key $env:NUGET_API_KEY --skip-duplicate --timeout 3600
+            if ($LASTEXITCODE -ne 0) { throw "Failed to publish $($symbol.Name)." }
+          }

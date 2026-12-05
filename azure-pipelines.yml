@@ -3,8 +3,9 @@
 # Add steps that publish symbols, save build artifacts, and more:
 # https://docs.microsoft.com/azure/devops/pipelines/languages/dotnet-core
 
-trigger:
-  - master
+# NuGet publishing has moved to .github/workflows/nuget-publish.yml.
+# Keep this pipeline for reference; it must not publish in parallel.
+trigger: none
 
 # 🎯 使用自托管代理池，加快 CI/CD 速度（与 Senparc.AI / NcfPackageSources 共享同一 Agent Pool 与变量组）
 pool:
@@ -287,7 +288,7 @@ steps:
     }
     exit 0
   displayName: 'Push WeiXinMPSDK .nupkg/.snupkg (auto-discover, skip duplicates)'
-  condition: succeeded()
+  condition: eq(1, 2)
   env:
     NUGET_API_KEY: $(NUGET_API_KEY)
 

@@ -20,7 +20,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include=".vscode\mcp.json" Pack="true" PackagePath="/.vscode/" />
+    <None Include=".vscode\mcp.json" Pack="true" PackagePath="/.vscode/" Condition="Exists('.vscode\mcp.json')" />
   </ItemGroup>
 
   <!-- Include additional files for browsing the MCP server. -->

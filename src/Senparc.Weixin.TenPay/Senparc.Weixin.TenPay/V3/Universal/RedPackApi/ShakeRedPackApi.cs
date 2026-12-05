@@ -1,7 +1,7 @@
 ﻿#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
-Copyright 2022 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
+Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
 except in compliance with the License. You may obtain a copy of the License at
@@ -19,16 +19,23 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
-    Copyright (C) 2022 Senparc
+    Copyright (C) 2026 Senparc
   
     文件名：ShakeRedPackApi.cs
     文件功能描述：微信摇一摇红包预下单接口
     
     
-    创建标识：Senparc - 20181009
+    创建标识：Senparc - 20170925
 
     修改标识：Senparc - 20181226
     修改描述：v1.1.1 修改 DateTime 为 DateTimeOffset
+
+    修改标识：Senparc - 20260523
+    修改描述：补充更新日志，完善文件头修改记录
+
+    修改标识：Senparc - 20260718
+    修改描述：v1.18.3 确定性释放摇一摇红包请求的网络与证书资源
+
 ----------------------------------------------------------------*/
 
 using System;
@@ -54,6 +61,28 @@ namespace Senparc.Weixin.TenPay.V3
         {
             //return string.Format("{0}{1}{2}", mchId, SystemTime.Now.ToString("yyyyMMdd"), TenPayV3Util.BuildRandomStr(10));
             return string.Format("{0}{1}", SystemTime.Now.ToString("yyyyMMddHHmmssfff"), TenPayV3Util.BuildRandomStr(3));
+        }
+
+        /// <summary>
+        /// 加载X509证书 - .NET 9.0兼容版本
+        /// </summary>
+        /// <param name="certPath">证书路径</param>
+        /// <param name="password">证书密码</param>
+        /// <returns></returns>
+        private static X509Certificate2 LoadCertificate(string certPath, string password)
+        {
+            // .NET 9.0 兼容性改进：使用更灵活的证书加载标志
+            X509KeyStorageFlags storageFlags;
+            #if NET9_0_OR_GREATER
+            storageFlags = X509KeyStorageFlags.Exportable | X509KeyStorageFlags.PersistKeySet;
+            if (System.OperatingSystem.IsWindows())
+            {
+                storageFlags |= X509KeyStorageFlags.MachineKeySet;
+            }
+            #else
+            storageFlags = X509KeyStorageFlags.PersistKeySet | X509KeyStorageFlags.MachineKeySet;
+            #endif
+            return new X509Certificate2(certPath, password, storageFlags);
         }
 
         #region 错误码
@@ -152,44 +181,11 @@ PROCESSING	请求已受理，请稍后使用原单号查询发放结果	二十�
             //私钥（在安装证书时设置）
             string password = mchId;
 
-            //调用证书
-            X509Certificate2 cer = new X509Certificate2(cert, password, X509KeyStorageFlags.PersistKeySet | X509KeyStorageFlags.MachineKeySet);
-
-            XmlDocument doc = new Senparc.CO2NET.ExtensionEntities.XmlDocument_XxeFixed();
-
-#if NET462
-            ServicePointManager.ServerCertificateValidationCallback = new RemoteCertificateValidationCallback(CheckValidationResult);
-            //X509Certificate cer = new X509Certificate(cert, password);
-            #region 发起post请求
-            HttpWebRequest webrequest = (HttpWebRequest)HttpWebRequest.Create(url);
-            webrequest.ClientCertificates.Add(cer);
-            webrequest.Method = "post";
-
-
-            byte[] postdatabyte = Encoding.UTF8.GetBytes(data);
-            webrequest.ContentLength = postdatabyte.Length;
-            Stream stream = webrequest.GetRequestStream();
-            stream.Write(postdatabyte, 0, postdatabyte.Length);
-            stream.Close();
-
-            HttpWebResponse httpWebResponse = (HttpWebResponse)webrequest.GetResponse();
-            StreamReader streamReader = new StreamReader(httpWebResponse.GetResponseStream());
-            string response = streamReader.ReadToEnd();
-            #endregion
-            doc.LoadXml(response);
-#else
-            #region 发起post请求
-            HttpClientHandler handler = new HttpClientHandler();
-            handler.ClientCertificates.Add(cer);
-
-            HttpClient client = new HttpClient(handler);
-            HttpContent hc = new StringContent(data);
-            var request = client.PostAsync(url, hc).Result;
-            var response = request.Content.ReadAsStreamAsync().Result;
-            #endregion
-            doc.Load(response);
-
-#endif
+            XmlDocument doc;
+            using (var cer = LoadCertificate(cert, password))
+            {
+                doc = RedPackHttpUtility.PostXml(url, data, cer);
+            }
 
             //XDocument xDoc = XDocument.Load(responseContent);
 
@@ -279,3 +275,4 @@ PROCESSING	请求已受理，请稍后使用原单号查询发放结果	二十�
 
     }
 }
+

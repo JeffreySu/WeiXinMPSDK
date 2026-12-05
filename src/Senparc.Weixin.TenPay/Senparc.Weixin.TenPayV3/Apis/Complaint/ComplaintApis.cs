@@ -1,7 +1,7 @@
 ﻿#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
-Copyright 2022 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
+Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
 except in compliance with the License. You may obtain a copy of the License at
@@ -19,7 +19,7 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
-    Copyright (C) 2022 Senparc
+    Copyright (C) 2026 Senparc
   
     文件名：ComplaintApis.cs
     文件功能描述：微信支付V3消费者投诉2.0接口
@@ -27,6 +27,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     
     创建标识：Senparc - 20210926
     
+    修改标识：Senparc - 20260724
+    修改描述：v2.5.1 补齐消费者投诉 2.0 扩展接口并保持旧入口兼容
+
 ----------------------------------------------------------------*/
 
 using Senparc.CO2NET.Extensions;
@@ -178,9 +181,8 @@ namespace Senparc.Weixin.TenPayV3.Apis
         public async Task<ReturnJsonBase> DeleteComplaintNotifyUrlAsync(int timeOut = Config.TIME_OUT)
         {
             var url = BasePayApis.GetPayApiUrl(Senparc.Weixin.Config.TenPayV3Host + "/{0}v3/merchant-service/complaint-notifications");
-            //TODO: 此处新增DELETE方法 待测试是否有问题
             TenPayApiRequest tenPayApiRequest = new(_tenpayV3Setting);
-            return await tenPayApiRequest.RequestAsync<ReturnJsonBase>(url, null, timeOut, ApiRequestMethod.DELETE);
+            return await tenPayApiRequest.RequestWithoutBodyAsync<ReturnJsonBase>(url, timeOut, ApiRequestMethod.DELETE);
         }
 
         /// <summary>

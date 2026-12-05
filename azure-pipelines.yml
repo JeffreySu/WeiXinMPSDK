@@ -4,29 +4,80 @@
 # https://docs.microsoft.com/azure/devops/pipelines/languages/dotnet-core
 
 trigger:
-- master
+  - master
 
+# 🎯 使用自托管代理池，加快 CI/CD 速度（与 Senparc.AI / NcfPackageSources 共享同一 Agent Pool 与变量组）
 pool:
-  vmImage: 'windows-latest'
+  name: 'SenparcWeixinSDK'
+  demands:
+    - Agent.OS -equals Windows_NT
 
 variables:
-  solution: '**/tools/Senparc.Weixin.CLI/*.sln'
-  buildPlatform: 'Any CPU'
-  buildConfiguration: 'Release'
+  - group: Nuget_Key   # Library 变量组，内含变量 NUGET_API_KEY
+  - name: solution
+    value: '**/tools/Senparc.Weixin.CLI/*.sln'
+  - name: buildPlatform
+    value: 'Any CPU'
+  - name: buildConfiguration
+    value: 'Release'
+  - name: NUGET_PACKAGES
+    value: '$(Agent.ToolsDirectory)/nuget/packages'
+  - name: NuGetPushSource
+    value: 'https://api.nuget.org/v3/index.json'
 
 steps:
 - task: NuGetToolInstaller@1
+  displayName: 'Use NuGet 7.6.0'
+  inputs:
+    versionSpec: '7.6.0'
 
 - task: UseDotNet@2
-  displayName: 'Use .NET SDK 6'
+  displayName: 'Use .NET SDK 10'
   inputs:
-    version: '6.0.x'
+    version: '10.0.x'
     packageType: 'sdk'
+    performMultiLevelLookup: true
+    includePreviewVersions: true
 
-# - task: NuGetCommand@2
-#   inputs:
-#     restoreSolution: '$(solution)'
+- task: UseDotNet@2
+  displayName: 'Use .NET SDK 8'
+  inputs:
+    version: '8.0.x'
+    packageType: 'sdk'
+    performMultiLevelLookup: true
+    includePreviewVersions: true
 
+- script: |
+    echo "=== Installed SDKs ==="
+    dotnet --list-sdks
+    echo "=== Active SDK ==="
+    dotnet --version
+  displayName: 'Verify .NET SDKs'
+
+# 🟢 缓存 NuGet 依赖项
+- task: Cache@2
+  inputs:
+    key: 'nuget | "$(Agent.OS)" | **/*.csproj'
+    path: '$(NUGET_PACKAGES)'
+    restoreKeys: 'nuget'
+  displayName: 'Cache NuGet Packages'
+
+# 🟢 缓存 NuGet 工具（减少安装时间）
+- task: Cache@2
+  inputs:
+    key: 'nuget-tool | "$(Agent.OS)"'
+    path: 'C:\ProgramData\nuget'
+    restoreKeys: 'nuget-tool'
+  displayName: 'Cache NuGet Tool'
+
+# ✅ .NET Framework 兼容：保留 nuget.exe restore（支持 packages.config / 旧式项目）
+- task: NuGetCommand@2
+  displayName: 'NuGet restore (.NET Framework compatible)'
+  inputs:
+    command: 'restore'
+    restoreSolution: '$(solution)'
+    feedsToUse: 'config'
+    externalFeedCredentials: 'Nuget Official （V2）'
 
 # - task: VSBuild@1
 #   inputs:
@@ -35,42 +86,210 @@ steps:
 #     platform: '$(buildPlatform)'
 #     configuration: '$(buildConfiguration)'
 
-
-- task: NuGetCommand@2
-  inputs:
-    command: 'restore'
-    restoreSolution: '$(solution)'
-    feedsToUse: 'config'
-    externalFeedCredentials: 'Nuget-V3-SupportSymbol'
-   
 - task: DotNetCoreCLI@2
   displayName: Build
   inputs:
     command: build
     projects: '$(solution)'
-    arguments: '--configuration Release'
+    arguments: '--configuration $(buildConfiguration)'
 
-- task: NuGetCommand@2
-  displayName: Senparc.Weixin.CLI
-  inputs:
-    command: push
-    packagesToPush: '**/Weixin.*.nupkg'
-    nuGetFeedType: external
-    publishFeedCredentials: 'Nuget-V3-SupportSymbol'
-  continueOnError: true
-  condition: succeededOrFailed()
+- script: |
+    dotnet msbuild "eng/ApiCompat/ApiCompat.proj" -restore -t:ValidateApiCompatibility -p:ApiCompatConfiguration=$(buildConfiguration) -v:minimal
+  displayName: 'Public API compatibility gate (all changed SDK assemblies)'
 
+# 自动发现并推送 Senparc.Weixin.* / Senparc.WebSocket.* / Weixin.* / WeChat.* 的 .nupkg / .snupkg（--skip-duplicate）
+# 凭据：通过 Library 变量组 Nuget_Key 中的机密变量 NUGET_API_KEY 注入
+- powershell: |
+    $ErrorActionPreference = 'Continue'
+    $root = "$(Build.SourcesDirectory)"
+    $source = "$(NuGetPushSource)"
+    $apiKey = $env:NUGET_API_KEY
+    if ([string]::IsNullOrWhiteSpace($apiKey)) {
+      Write-Host "##[error]缺少机密变量 NUGET_API_KEY：请在 Library 变量组 Nuget_Key 中设置（变量名须为 NUGET_API_KEY，勾选 secret）。"
+      exit 2
+    }
 
-- task: NuGetCommand@2
-  displayName: Senparc.WeChat.CLI
-  inputs:
-    command: push
-    packagesToPush: '**/WeChat.*.nupkg'
-    nuGetFeedType: external
-    publishFeedCredentials: 'Nuget-V3-SupportSymbol'
-  continueOnError: true
-  condition: succeededOrFailed()
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
 
+    function Get-NupkgMetadataFromZip {
+      param([string]$PackagePath)
+      try {
+        $zip = [System.IO.Compression.ZipFile]::OpenRead($PackagePath)
+        try {
+          $entry = $zip.Entries | Where-Object { $_.FullName -match '(?i)\.nuspec$' } | Select-Object -First 1
+          if (-not $entry) {
+            return @{ Id = ''; Version = '' }
+          }
+          $r = New-Object System.IO.StreamReader($entry.Open())
+          try {
+            $txt = $r.ReadToEnd()
+          } finally { $r.Close() }
+          $xml = New-Object System.Xml.XmlDocument
+          $xml.PreserveWhitespace = $true
+          $xml.LoadXml($txt)
+          $nsUri = $xml.DocumentElement.NamespaceURI
+          $id = $null
+          $ver = $null
+          if ([string]::IsNullOrEmpty($nsUri)) {
+            $id = $xml.package.metadata.id
+            $ver = $xml.package.metadata.version
+          } else {
+            $nsm = New-Object System.Xml.XmlNamespaceManager($xml.NameTable)
+            $nsm.AddNamespace('n', $nsUri)
+            $meta = $xml.SelectSingleNode('//n:metadata', $nsm)
+            if ($meta) {
+              $idN = $meta.SelectSingleNode('n:id', $nsm)
+              $verN = $meta.SelectSingleNode('n:version', $nsm)
+              if ($idN) { $id = $idN.InnerText }
+              if ($verN) { $ver = $verN.InnerText }
+            }
+          }
+          return @{ Id = [string]$id; Version = [string]$ver }
+        } finally { $zip.Dispose() }
+      } catch {
+        return @{ Id = ''; Version = '' }
+      }
+    }
+
+    function Test-WeixinPackageFileName {
+      param([string]$FileName)
+      return (
+        $FileName.StartsWith('Senparc.Weixin.', [System.StringComparison]::Ordinal) -or
+        $FileName.StartsWith('Senparc.WebSocket.', [System.StringComparison]::Ordinal) -or
+        $FileName.StartsWith('Weixin.', [System.StringComparison]::Ordinal) -or
+        $FileName.StartsWith('WeChat.', [System.StringComparison]::Ordinal)
+      )
+    }
+
+    function Get-PackageDisplayName {
+      param([string]$PackagePath)
+      $meta = Get-NupkgMetadataFromZip $PackagePath
+      if (-not [string]::IsNullOrWhiteSpace($meta.Id)) {
+        return $meta.Id
+      }
+      return [System.IO.Path]::GetFileNameWithoutExtension($PackagePath)
+    }
+
+    function Push-PackageFile {
+      param(
+        [string]$PackagePath,
+        [string]$PackageKind
+      )
+
+      $pkgId = Get-PackageDisplayName $PackagePath
+      $meta = Get-NupkgMetadataFromZip $PackagePath
+      $pkgVer = if ([string]::IsNullOrWhiteSpace($meta.Version)) { '' } else { $meta.Version }
+
+      Write-Host ("##[command] dotnet nuget push ""{0}"" --source ""{1}"" --api-key *** --skip-duplicate ({2})" -f $PackagePath, $source, $PackageKind)
+
+      $stdoutPath = Join-Path $env:TEMP ("nuget-push-{0}.out.txt" -f [Guid]::NewGuid().ToString('N'))
+      $stderrPath = Join-Path $env:TEMP ("nuget-push-{0}.err.txt" -f [Guid]::NewGuid().ToString('N'))
+      try {
+        $p = Start-Process -FilePath 'dotnet' -ArgumentList 'nuget', 'push', $PackagePath, '--source', $source, '--api-key', $apiKey, '--skip-duplicate', '--timeout', '3600' -NoNewWindow -Wait -PassThru `
+          -RedirectStandardOutput $stdoutPath -RedirectStandardError $stderrPath
+        $out = (Get-Content -LiteralPath $stdoutPath -Raw -ErrorAction SilentlyContinue)
+        $err = (Get-Content -LiteralPath $stderrPath -Raw -ErrorAction SilentlyContinue)
+        $code = $p.ExitCode
+      } finally {
+        Remove-Item -LiteralPath $stdoutPath -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath $stderrPath -Force -ErrorAction SilentlyContinue
+      }
+
+      $combined = (@($out, $err) | Where-Object { $_ }) -join "`n"
+      $result = 'Failed'
+      $reason = ''
+
+      if ($code -eq 0) {
+        $lower = if ($combined) { $combined.ToLowerInvariant() } else { '' }
+        if ($lower -match 'skip|already exists|duplicate|409') {
+          $result = 'Skipped (exists)'
+          if ($combined) {
+            $one = ($combined.Trim() -replace '\s+', ' ')
+            if ($one.Length -gt 200) { $reason = $one.Substring(0, 200) + '...' } else { $reason = $one }
+          }
+        } else {
+          $result = 'Published'
+        }
+      } else {
+        $lower = if ($combined) { $combined.ToLowerInvariant() } else { '' }
+        if ($lower -match '409|conflict|already exists|duplicate|cannot publish.*exists') {
+          $result = 'Skipped (exists)'
+          if ($combined) {
+            $one = ($combined.Trim() -replace '\s+', ' ')
+            if ($one.Length -gt 200) { $reason = $one.Substring(0, 200) + '...' } else { $reason = $one }
+          }
+        } else {
+          $script:anyUnexpectedFailure = $true
+          $result = 'Failed'
+          $reason = if ($combined) { ($combined.Trim() -replace '\s+', ' ') } else { ("dotnet exit code {0}" -f $code) }
+          if ($reason.Length -gt 400) { $reason = $reason.Substring(0, 400) + '...' }
+        }
+      }
+
+      return [pscustomobject]@{
+        Result    = $result
+        PackageId = $pkgId
+        Version   = $pkgVer
+        Kind      = $PackageKind
+        Path      = $PackagePath
+        Detail    = $reason
+      }
+    }
+
+    $anyUnexpectedFailure = $false
+    $rows = New-Object System.Collections.Generic.List[object]
+
+    $nupkgCandidates = Get-ChildItem -Path $root -Recurse -File -Filter '*.nupkg' -ErrorAction SilentlyContinue |
+      Where-Object { Test-WeixinPackageFileName $_.Name } |
+      Sort-Object FullName -Unique
+
+    $snupkgCandidates = Get-ChildItem -Path $root -Recurse -File -Filter '*.snupkg' -ErrorAction SilentlyContinue |
+      Where-Object { Test-WeixinPackageFileName $_.Name } |
+      Sort-Object FullName -Unique
+
+    Write-Host "== WeiXinMPSDK NuGet push: discovered $($nupkgCandidates.Count) .nupkg and $($snupkgCandidates.Count) .snupkg under $root =="
+
+    foreach ($f in $nupkgCandidates) {
+      $rows.Add((Push-PackageFile -PackagePath $f.FullName -PackageKind 'nupkg'))
+    }
+
+    foreach ($f in $snupkgCandidates) {
+      $rows.Add((Push-PackageFile -PackagePath $f.FullName -PackageKind 'snupkg'))
+    }
+
+    Write-Host ''
+    Write-Host 'Legend: ✅ Published  |  ❌ Failed  |  ⏭️ Skipped (exists)'
+    Write-Host '========== NuGet push summary (Result | PackageId | Version | Kind | Path) =========='
+    foreach ($r in $rows) {
+      $pathDisp = $r.Path
+      if ($pathDisp.Length -gt 120) { $pathDisp = '...' + $pathDisp.Substring([Math]::Max(0, $pathDisp.Length - 117)) }
+      $resultDisp = switch ($r.Result) {
+        'Published' { '✅ Published' }
+        'Failed' { '❌ Failed' }
+        'Skipped (exists)' { '⏭️ Skipped (exists)' }
+        default { $r.Result }
+      }
+      Write-Host ('| {0} | {1} | {2} | {3} | {4} |' -f $resultDisp, $r.PackageId, $r.Version, $r.Kind, $pathDisp)
+      if ($r.Detail) {
+        Write-Host ('  Reason: {0}' -f $r.Detail)
+      }
+    }
+    Write-Host '==============================================================================='
+    $published = ($rows | Where-Object { $_.Result -eq 'Published' }).Count
+    $skipped = ($rows | Where-Object { $_.Result -eq 'Skipped (exists)' }).Count
+    $failed = ($rows | Where-Object { $_.Result -eq 'Failed' }).Count
+    Write-Host ("Total: {0}  |  Published: {1}  |  Skipped: {2}  |  Failed: {3}" -f $rows.Count, $published, $skipped, $failed)
+    Write-Host 'Job exit: 发现与推送循环已执行完毕；若存在非重复性错误则失败。'
+
+    if ($anyUnexpectedFailure) {
+      Write-Host "##[error]One or more package pushes failed (see summary table)."
+      exit 1
+    }
+    exit 0
+  displayName: 'Push WeiXinMPSDK .nupkg/.snupkg (auto-discover, skip duplicates)'
+  condition: succeeded()
+  env:
+    NUGET_API_KEY: $(NUGET_API_KEY)
 
 # - task: VSTest@2
 #   inputs:

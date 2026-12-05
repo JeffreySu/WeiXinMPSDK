@@ -1,5 +1,5 @@
 ﻿/*----------------------------------------------------------------
-    Copyright (C) 2022 Senparc
+    Copyright (C) 2026 Senparc
     
     文件名：WorkController.cs
     文件功能描述：企业号对接测试（从QYController.cs移植）
@@ -22,7 +22,6 @@
  */
 
 
-//DPBMARK_FILE Work
 using Microsoft.AspNetCore.Mvc;
 using Senparc.CO2NET.AspNet.HttpUtility;
 using Senparc.CO2NET.Utilities;
@@ -31,7 +30,7 @@ using Senparc.Weixin.Sample.Work.MessageHandlers;
 using Senparc.Weixin.Work;
 using Senparc.Weixin.Work.Entities;
 
-namespace Senparc.Weixin.Sample.Net6.Controllers
+namespace Senparc.Weixin.Sample.Net8.Controllers
 {
     /// <summary>
     /// 企业号对接测试
@@ -48,7 +47,7 @@ namespace Senparc.Weixin.Sample.Net6.Controllers
         }
 
         /// <summary>
-        /// 微信后台验证地址（使用Get），企业微信后台应用的“修改配置”的Url填写如：http://sdk.weixin.senparc.com/work
+        /// 微信后台验证地址（使用Get），企业微信后台应用的“修改配置”的Url填写如：https://sdk.weixin.senparc.com/work
         /// </summary>
         [HttpGet]
         [ActionName("Index")]
@@ -67,7 +66,7 @@ namespace Senparc.Weixin.Sample.Net6.Controllers
         }
 
         /// <summary>
-        /// 微信后台验证地址（使用Post），企业微信后台应用的“修改配置”的Url填写如：http://sdk.weixin.senparc.com/work
+        /// 微信后台验证地址（使用Post），企业微信后台应用的“修改配置”的Url填写如：https://sdk.weixin.senparc.com/work
         /// </summary>
         [HttpPost]
         [ActionName("Index")]
@@ -107,7 +106,7 @@ namespace Senparc.Weixin.Sample.Net6.Controllers
                 //测试时可开启此记录，帮助跟踪数据，使用前请确保App_Data文件夹存在，且有读写权限。
                 messageHandler.SaveRequestMessageLog();//记录 Request 日志（可选）
 
-                messageHandler.Execute();//执行微信处理过程（关键）
+                await messageHandler.ExecuteAsync(new CancellationToken());//执行微信处理过程（关键）
 
                 messageHandler.SaveResponseMessageLog();//记录 Response 日志（可选）
 
@@ -140,7 +139,7 @@ namespace Senparc.Weixin.Sample.Net6.Controllers
         /// <param name="postModel"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MiniPost(PostModel postModel)
+        public async Task<ActionResult> MiniPost(PostModel postModel)
         {
             var maxRecordCount = 10;
 
@@ -151,7 +150,7 @@ namespace Senparc.Weixin.Sample.Net6.Controllers
             //自定义MessageHandler，对微信请求的详细判断操作都在这里面。
             var messageHandler = new WorkCustomMessageHandler(Request.GetRequestMemoryStream(), postModel, maxRecordCount);
             //执行微信处理过程
-            messageHandler.Execute();
+            await messageHandler.ExecuteAsync(new CancellationToken());
             //自动返回加密后结果
             return new FixWeixinBugWeixinResult(messageHandler);
         }

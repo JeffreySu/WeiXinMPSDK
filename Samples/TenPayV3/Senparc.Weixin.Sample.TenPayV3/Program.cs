@@ -1,21 +1,25 @@
-﻿var builder = WebApplication.CreateBuilder(args);
+﻿using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using System.IO;
+
+var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddSession();
 
-#region 添加微信配置
-
-//使用本地缓存必须添加
-builder.Services.AddMemoryCache();
+#region 添加微信配置（一行代码）
 
 //Senparc.Weixin 注册（必须）
-builder.Services.AddSenparcWeixinServices(builder.Configuration);
+builder.Services.AddSenparcWeixin(builder.Configuration);
 
 #endregion
 
 var app = builder.Build();
 
-#region 启用微信配置
+#region 启用微信配置(一句代码）
 
 //启用微信配置（必须）
 var registerService = app.UseSenparcWeixin(app.Environment,
@@ -39,6 +43,9 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+
+
+app.UseSession();
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();

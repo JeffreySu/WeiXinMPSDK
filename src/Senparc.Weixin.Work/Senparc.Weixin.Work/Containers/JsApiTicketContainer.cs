@@ -1,7 +1,7 @@
 ﻿#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
-Copyright 2022 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
+Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
 except in compliance with the License. You may obtain a copy of the License at
@@ -19,13 +19,13 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
-    Copyright (C) 2022 Senparc
+    Copyright (C) 2026 Senparc
 
     文件名：JsApiTicketContainer.cs
     文件功能描述：通用接口JsApiTicket容器，用于自动管理JsApiTicket，如果过期会重新获取
 
 
-    创建标识：Senparc - 20150313
+    创建标识：Senparc - 20150114
 
     修改标识：Senparc - 20150313
     修改描述：整理接口
@@ -84,6 +84,10 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
     修改标识：Senparc - 20190826
     修改描述：v3.5.13 优化 Register() 方法
+
+    修改标识：Senparc - 20260718
+    修改描述：v3.31.1 改用分布式锁并在锁内重新读取 JS-SDK 票据状态
+
 ----------------------------------------------------------------*/
 
 using System;
@@ -133,19 +137,7 @@ namespace Senparc.Weixin.Work.Containers
     public class JsApiTicketContainer : BaseContainer<JsApiTicketBag>
     {
         private const string UN_REGISTER_ALERT = "此AppId尚未注册，JsApiTicketContainer.Register完成注册（全局执行一次即可）！";
-
-        /// <summary>
-        /// 注册应用凭证信息，此操作只是注册，不会马上获取Ticket，并将清空之前的Ticket，
-        /// </summary>
-        /// <param name="appId"></param>
-        /// <param name="appSecret"></param>
-        /// <param name="name">标记JsApiTicket名称（如微信公众号名称），帮助管理员识别。当 name 不为 null 和 空值时，本次注册内容将会被记录到 Senparc.Weixin.Config.SenparcWeixinSetting.Items[name] 中，方便取用。</param>
-        /// <param name="isAgentConfig">是否为“应用jsapi_ticket”，如果是某个特定应用，则输入 true（用于计算 agentConfig 的签名），否则为 false。参考：<see href="https://developer.work.weixin.qq.com/document/path/90506#14924"/></param>
-        /// 此接口无异步方法
-        private static string BuildingKey(string corpId, string corpSecret, bool isAgentConfig)
-        {
-            return corpId + corpSecret + (isAgentConfig?"_AgentConfig":"");
-        }
+        private const string LockResourceName = "Work.JsApiTicketContainer";
 
         #region 同步方法
 
@@ -158,12 +150,8 @@ namespace Senparc.Weixin.Work.Containers
         [Obsolete("请使用 RegisterAsync() 方法")]
         public static void Register(string corpId, string corpSecret, string name = null)
         {
-            var task = RegisterAsync(corpId, corpSecret, name);
-            Task.WaitAll(new[] { task }, 10000);
-            //Task.Factory.StartNew(() =>
-            //{
-            //    RegisterAsync(corpId, corpSecret, name).ConfigureAwait(false);
-            //}).ConfigureAwait(false);
+            //同步入口必须在返回前完成注册，否则紧接着读取容器时会出现未注册竞态。
+            RegisterAsync(corpId, corpSecret, name).ConfigureAwait(false).GetAwaiter().GetResult();
         }
 
         /// <summary>
@@ -176,7 +164,7 @@ namespace Senparc.Weixin.Work.Containers
         /// <returns></returns>
         public static string TryGetTicket(string appId, string appSecret, bool isAgentConfig, bool getNewTicket = false)
         {
-            if (!CheckRegistered(BuildingKey(appId, appSecret,isAgentConfig)) || getNewTicket)
+            if (!CheckRegistered(AccessTokenContainer.BuildingKey(appId, appSecret,isAgentConfig)) || getNewTicket)
             {
                 Register(appId, appSecret);
             }
@@ -203,15 +191,16 @@ namespace Senparc.Weixin.Work.Containers
         /// <returns></returns>
         public static JsApiTicketResult GetTicketResult(string appId, string appSecret, bool isAgentConfig, bool getNewTicket = false)
         {
-            var appKey = BuildingKey(appId, appSecret,isAgentConfig);
+            var appKey = AccessTokenContainer.BuildingKey(appId, appSecret,isAgentConfig);
             if (!CheckRegistered(appKey))
             {
                 throw new WeixinWorkException(UN_REGISTER_ALERT);
             }
 
             var jsApiTicketBag = TryGetItem(appKey);
-            lock (jsApiTicketBag.Lock)
+            using (Cache.BeginCacheLock(LockResourceName, appKey))
             {
+                jsApiTicketBag = TryGetItem(appKey);//获锁后重新读取并二次检查过期状态
                 if (getNewTicket || jsApiTicketBag.ExpireTime <= SystemTime.Now)
                 {
                     //已过期，重新获取
@@ -253,8 +242,8 @@ namespace Senparc.Weixin.Work.Containers
             foreach (var isAgentConfig in isAgentConfigArr)
             {
                 //记录注册信息，RegisterFunc委托内的过程会在缓存丢失之后自动重试
-                var appKey = BuildingKey(corpId, corpSecret, isAgentConfig);
-                RegisterFuncCollection[appKey] = async () =>
+                var appKey = AccessTokenContainer.BuildingKey(corpId, corpSecret, isAgentConfig);
+                SetRegistrationCallback(appKey, async () =>
                 {
                     //using (FlushCache.CreateInstance())
                     //{
@@ -269,7 +258,7 @@ namespace Senparc.Weixin.Work.Containers
                     await UpdateAsync(appKey, bag, null).ConfigureAwait(false);
                     return bag;
                     //}
-                };
+                });
                 await RegisterFuncCollection[appKey]().ConfigureAwait(false);
             }
 
@@ -289,7 +278,7 @@ namespace Senparc.Weixin.Work.Containers
         /// <returns></returns>
         public static async Task<string> TryGetTicketAsync(string appId, string appSecret, bool isAgentConfig, bool getNewTicket = false)
         {
-            if (!await CheckRegisteredAsync(BuildingKey(appId, appSecret,isAgentConfig)).ConfigureAwait(false) || getNewTicket)
+            if (!await CheckRegisteredAsync(AccessTokenContainer.BuildingKey(appId, appSecret,isAgentConfig)).ConfigureAwait(false) || getNewTicket)
             {
                 await RegisterAsync(appId, appSecret).ConfigureAwait(false);
             }
@@ -316,7 +305,7 @@ namespace Senparc.Weixin.Work.Containers
         /// <returns></returns>
         public static async Task<JsApiTicketResult> GetTicketResultAsync(string appId, string appSecret, bool isAgentConfig, bool getNewTicket = false)
         {
-            var shortKey = BuildingKey(appId, appSecret, isAgentConfig);
+            var shortKey = AccessTokenContainer.BuildingKey(appId, appSecret, isAgentConfig);
             if (!await CheckRegisteredAsync(shortKey).ConfigureAwait(false))
             {
                 Senparc.Weixin.WeixinTrace.BaseExceptionLog(new Exception($"{UN_REGISTER_ALERT} AppId：{appId}"));
@@ -324,8 +313,9 @@ namespace Senparc.Weixin.Work.Containers
             }
 
             var jsApiTicketBag = await TryGetItemAsync(shortKey).ConfigureAwait(false);
-            //lock (jsApiTicketBag.Lock)
+            using (await Cache.BeginCacheLockAsync(LockResourceName, shortKey).ConfigureAwait(false))
             {
+                jsApiTicketBag = await TryGetItemAsync(shortKey).ConfigureAwait(false);//获锁后重新读取并二次检查过期状态
                 if (getNewTicket || jsApiTicketBag.ExpireTime <= SystemTime.Now)
                 {
                     //已过期，重新获取

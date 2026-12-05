@@ -1,11 +1,11 @@
 ﻿/*----------------------------------------------------------------
-    Copyright (C) 2022 Senparc
+    Copyright (C) 2026 Senparc
     
     文件名：MediaApi.cs
     文件功能描述：多媒体文件接口
     
     
-    创建标识：Senparc - 20150313
+    创建标识：Senparc - 20160707
     
     修改标识：Senparc - 20150313
     修改描述：整理接口
@@ -27,6 +27,8 @@
     修改标识：Senparc - 20180527
     修改描述：v1.6.0-rc1 修复 MediaApi.UploadimgMedia() 方法文件上传问题
 
+    修改标识：Senparc - 20260726
+    修改描述：v3.32.1 支持客户联系附件上传扩展的分部类实现；增加通过 URL 异步上传临时素材接口
 
 ----------------------------------------------------------------*/
 
@@ -52,7 +54,7 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
     /// 多媒体文件接口
     /// </summary>
     [NcApiBind(NeuChar.PlatformType.WeChat_Work, true)]
-    public static class MediaApi
+    public static partial class MediaApi
     {
         #region 同步方法
 
@@ -70,11 +72,10 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
             {
                 var url = string.Format(Config.ApiWorkHost + "/cgi-bin/media/upload?access_token={0}&type={1}", accessToken.AsUrlData(), type.ToString());
                 var fileDictionary = new Dictionary<string, string>();
-                fileDictionary["media"] = media;
-                return CO2NET.HttpUtility.Post.PostFileGetJson<UploadTemporaryResultJson>(CommonDI.CommonSP, url, null, fileDictionary, null, null, null, false, timeOut: timeOut);
+                fileDictionary["name"] = "media";
+                fileDictionary["filename"] = media;
+                return CO2NET.HttpUtility.Post.PostFileGetJson<UploadTemporaryResultJson>(CommonDI.CommonSP, url, null, fileDictionary, timeOut: timeOut);
             }, accessTokenOrAppKey);
-
-
         }
 
         /// <summary>
@@ -96,9 +97,6 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
 
                 return new WorkJsonResult() { errcode = ReturnCode_Work.请求成功, errmsg = "ok" };
             }, accessTokenOrAppKey);
-
-
-
         }
         /// <summary>
         /// 获取临时媒体文件并保存到指定目录中
@@ -171,8 +169,6 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
 
                 return CommonJsonSend.Send<UploadForeverResultJson>(null, url, data, CommonJsonSendType.POST, timeOut);
             }, accessTokenOrAppKey);
-
-
         }
 
         /// <summary>
@@ -190,11 +186,10 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
             {
                 var url = string.Format(Config.ApiWorkHost + "/cgi-bin/material/add_material?agentid={1}&type={2}&access_token={0}", accessToken.AsUrlData(), agentId, type);
                 var fileDictionary = new Dictionary<string, string>();
-                fileDictionary["media"] = media;
-                return Post.PostFileGetJson<UploadForeverResultJson>(CommonDI.CommonSP,url, null, fileDictionary, null, null, null, false, null, timeOut);
+                fileDictionary["name"] = "media";
+                fileDictionary["filename"] = media;
+                return Post.PostFileGetJson<UploadForeverResultJson>(CommonDI.CommonSP, url, null, fileDictionary, null, null, null, timeOut: timeOut);
             }, accessTokenOrAppKey);
-
-
         }
 
         /// <summary>
@@ -215,8 +210,6 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
 
                 return CommonJsonSend.Send<GetForeverMpNewsResult>(null, url, null, CommonJsonSendType.GET);
             }, accessTokenOrAppKey);
-
-
         }
 
         /// <summary>
@@ -259,8 +252,6 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
 
                 return CommonJsonSend.Send<WorkJsonResult>(null, url, null, CommonJsonSendType.GET);
             }, accessTokenOrAppKey);
-
-
         }
 
         /// <summary>
@@ -291,8 +282,6 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
 
                 return CommonJsonSend.Send<UploadForeverResultJson>(null, url, data, CommonJsonSendType.POST, timeOut);
             }, accessTokenOrAppKey);
-
-
         }
 
         /// <summary>
@@ -310,8 +299,6 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
 
                 return CommonJsonSend.Send<GetCountResult>(null, url, null, CommonJsonSendType.GET);
             }, accessTokenOrAppKey);
-
-
         }
 
         /// <summary>
@@ -341,9 +328,8 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
 
                 return CommonJsonSend.Send<BatchGetMaterialResult>(null, url, data, CommonJsonSendType.POST, timeOut);
             }, accessTokenOrAppKey);
-
-
         }
+
         /// <summary>
         /// 上传图文消息内的图片
         /// <para>上传的图片限制：大小不超过2MB，支持JPG,PNG格式，每天上传的图片不能超过100张</para>
@@ -361,12 +347,11 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
                 accessToken.AsUrlData());
 
                 var fileDictionary = new Dictionary<string, string>();
-                fileDictionary["media"] = imgFile;
-                return Post.PostFileGetJson<UploadimgMediaResult>(CommonDI.CommonSP,url, null, fileDictionary, null, timeOut: timeOut);
+                fileDictionary["name"] = "media";
+                fileDictionary["filename"] = imgFile;
+                return Post.PostFileGetJson<UploadimgMediaResult>(CommonDI.CommonSP, url, null, fileDictionary, null, timeOut: timeOut);
 
             }, accessTokenOrAppKey);
-
-
         }
 
         #endregion
@@ -387,11 +372,10 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
             {
                 var url = string.Format(Config.ApiWorkHost + "/cgi-bin/media/upload?access_token={0}&type={1}", accessToken.AsUrlData(), type.ToString());
                 var fileDictionary = new Dictionary<string, string>();
-                fileDictionary["media"] = media;
-                return await Post.PostFileGetJsonAsync<UploadTemporaryResultJson>(CommonDI.CommonSP,url, null, fileDictionary, null, null, null, false, null, timeOut).ConfigureAwait(false);
+                fileDictionary["name"] = "media";
+                fileDictionary["filename"] = media;
+                return await Post.PostFileGetJsonAsync<UploadTemporaryResultJson>(CommonDI.CommonSP, url, null, fileDictionary, timeOut: timeOut).ConfigureAwait(false);
             }, accessTokenOrAppKey).ConfigureAwait(false);
-
-
         }
 
         /// <summary>
@@ -407,11 +391,9 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
             {
                 var url = string.Format(Config.ApiWorkHost + "/cgi-bin/media/get?access_token={0}&media_id={1}",
                 accessToken.AsUrlData(), mediaId.AsUrlData());
-                await CO2NET.HttpUtility.Get.DownloadAsync(CommonDI.CommonSP,url, stream).ConfigureAwait(false);//todo 异常处理
+                await CO2NET.HttpUtility.Get.DownloadAsync(CommonDI.CommonSP, url, stream).ConfigureAwait(false);//todo 异常处理
                 return new WorkJsonResult() { errcode = ReturnCode_Work.请求成功, errmsg = "ok" };
             }, accessTokenOrAppKey).ConfigureAwait(false);
-
-
         }
 
         /// <summary>
@@ -440,8 +422,6 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
 
                 return await Senparc.Weixin.CommonAPIs.CommonJsonSend.SendAsync<UploadForeverResultJson>(null, url, data, CommonJsonSendType.POST, timeOut).ConfigureAwait(false);
             }, accessTokenOrAppKey).ConfigureAwait(false);
-
-
         }
 
         /// <summary>
@@ -459,11 +439,10 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
             {
                 var url = string.Format(Config.ApiWorkHost + "/cgi-bin/material/add_material?agentid={1}&type={2}&access_token={0}", accessToken.AsUrlData(), agentId, type);
                 var fileDictionary = new Dictionary<string, string>();
-                fileDictionary["media"] = media;
-                return await Post.PostFileGetJsonAsync<UploadForeverResultJson>(CommonDI.CommonSP,url, null, fileDictionary, null, null, null, false, null, timeOut).ConfigureAwait(false);
+                fileDictionary["name"] = "media";
+                fileDictionary["filename"] = media;
+                return await Post.PostFileGetJsonAsync<UploadForeverResultJson>(CommonDI.CommonSP, url, null, fileDictionary, timeOut: timeOut).ConfigureAwait(false);
             }, accessTokenOrAppKey).ConfigureAwait(false);
-
-
         }
 
         /// <summary>
@@ -484,7 +463,6 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
 
                 return await Senparc.Weixin.CommonAPIs.CommonJsonSend.SendAsync<GetForeverMpNewsResult>(null, url, null, CommonJsonSendType.GET).ConfigureAwait(false);
             }, accessTokenOrAppKey).ConfigureAwait(false);
-
         }
 
         /// <summary>
@@ -504,12 +482,10 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
                     Config.ApiWorkHost + "/cgi-bin/material/get?access_token={0}&media_id={1}&agentid={2}",
                     accessToken.AsUrlData(), mediaId.AsUrlData(), agentId);
 
-                await Senparc.CO2NET.HttpUtility.Get.DownloadAsync(CommonDI.CommonSP,url, stream).ConfigureAwait(false);//todo 异常处理
+                await Senparc.CO2NET.HttpUtility.Get.DownloadAsync(CommonDI.CommonSP, url, stream).ConfigureAwait(false);//todo 异常处理
 
                 return new WorkJsonResult() { errcode = ReturnCode_Work.请求成功, errmsg = "ok" };
             }, accessTokenOrAppKey).ConfigureAwait(false);
-
-
         }
 
         /// <summary>
@@ -530,8 +506,6 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
 
                 return await Senparc.Weixin.CommonAPIs.CommonJsonSend.SendAsync<WorkJsonResult>(null, url, null, CommonJsonSendType.GET).ConfigureAwait(false);
             }, accessTokenOrAppKey).ConfigureAwait(false);
-
-
         }
 
         /// <summary>
@@ -562,8 +536,6 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
 
                 return await Senparc.Weixin.CommonAPIs.CommonJsonSend.SendAsync<UploadForeverResultJson>(null, url, data, CommonJsonSendType.POST, timeOut).ConfigureAwait(false);
             }, accessTokenOrAppKey).ConfigureAwait(false);
-
-
         }
 
         /// <summary>
@@ -581,8 +553,6 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
 
                 return await Senparc.Weixin.CommonAPIs.CommonJsonSend.SendAsync<GetCountResult>(null, url, null, CommonJsonSendType.GET).ConfigureAwait(false);
             }, accessTokenOrAppKey).ConfigureAwait(false);
-
-
         }
 
         /// <summary>
@@ -612,8 +582,6 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
 
                 return await Senparc.Weixin.CommonAPIs.CommonJsonSend.SendAsync<BatchGetMaterialResult>(null, url, data, CommonJsonSendType.POST, timeOut).ConfigureAwait(false);
             }, accessTokenOrAppKey).ConfigureAwait(false);
-
-
         }
 
         /// <summary>
@@ -631,13 +599,11 @@ namespace Senparc.Weixin.Work.AdvancedAPIs
                 var url = string.Format(Config.ApiWorkHost + "/cgi-bin/media/uploadimg?access_token={0}",
              accessToken.AsUrlData());
 
-
                 var fileDictionary = new Dictionary<string, string>();
-                fileDictionary["media"] = imgFile;
-                return await Post.PostFileGetJsonAsync<UploadimgMediaResult>(CommonDI.CommonSP,url, null, fileDictionary, null, timeOut: timeOut).ConfigureAwait(false);
+                fileDictionary["name"] = "media";
+                fileDictionary["filename"] = imgFile;
+                return await Post.PostFileGetJsonAsync<UploadimgMediaResult>(CommonDI.CommonSP, url, null, fileDictionary, null, timeOut: timeOut).ConfigureAwait(false);
             }, accessTokenOrAppKey).ConfigureAwait(false);
-
-
         }
         #endregion
     }

@@ -1,4 +1,11 @@
-﻿var builder = WebApplication.CreateBuilder(args);
+﻿using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.FileProviders;
+using Senparc.Weixin.RegisterServices;
+using Senparc.Weixin.AspNet;
+using System.IO;
+
+var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -9,7 +16,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddMemoryCache();
 
 //Senparc.Weixin 注册（必须）
-builder.Services.AddSenparcWeixinServices(builder.Configuration);
+builder.Services.AddSenparcWeixin(builder.Configuration);
 
 #endregion
 

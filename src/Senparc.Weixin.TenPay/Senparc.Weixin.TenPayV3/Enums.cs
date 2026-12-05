@@ -1,7 +1,7 @@
 ﻿#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
-Copyright 2022 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
+Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
 except in compliance with the License. You may obtain a copy of the License at
@@ -19,7 +19,7 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
-    Copyright (C) 2022 Senparc
+    Copyright (C) 2026 Senparc
   
     文件名：Enums.cs
     文件功能描述：应答的语种的枚举类
@@ -57,11 +57,20 @@ namespace Senparc.Weixin.TenPayV3
     }
 
     /// <summary>
-    /// 支付请求签名算法类型
+    /// 调起支付的应用类型
     /// </summary>
-    public enum CertType
+    public enum JsApiAppType
     {
-        RSA,
-        SM
+        /// <summary>
+        /// 微信小程序
+        /// </summary>
+        WxOpen,
+
+        /// <summary>
+        /// 原生 App
+        /// </summary>
+        NativeApp
     }
+
 }
+

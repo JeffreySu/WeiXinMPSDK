@@ -1,7 +1,7 @@
 ﻿#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
-Copyright 2022 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
+Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
 except in compliance with the License. You may obtain a copy of the License at
@@ -19,7 +19,7 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
-    Copyright (C) 2022 Senparc
+    Copyright (C) 2026 Senparc
 
     文件名：WeixinRegister.cs
     文件功能描述：Senparc.Weixin 快捷注册流程（包括Thread、TraceLog等）
@@ -60,18 +60,24 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20220224
     修改描述：完善 UseSenparcWeixin() 方法，为 null 值的 senparcWeixinSetting 自动获取值
 
+    修改标识：Senparc - 20230614
+    修改描述：v6.15.10 UseSenparcWeixin() 方法添加 autoCreateApi 参数，用于设置是自动生成微信接口的 API，默认为关闭
+
 ----------------------------------------------------------------*/
 
 #if !NET462
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 #endif
+using Microsoft.Extensions.Configuration;
 using Senparc.CO2NET;
+using Senparc.CO2NET.Cache;
 using Senparc.CO2NET.Helpers;
 using Senparc.CO2NET.RegisterServices;
 using Senparc.Weixin.Cache;
 using Senparc.Weixin.Entities;
 using System;
+using System.Collections.Generic;
 
 namespace Senparc.Weixin
 {
@@ -87,7 +93,7 @@ namespace Senparc.Weixin
         /// <param name="senparcWeixinSetting">微信全局设置参数，必填</param>
         /// <param name="senparcSetting">用于提供 SenparcSetting.Cache_Redis_Configuration 和 Cache_Memcached_Configuration 两个参数，如果不使用这两种分布式缓存可传入null</param>
         /// <returns></returns>
-        public static IRegisterService UseSenparcWeixin(this IRegisterService registerService, SenparcWeixinSetting senparcWeixinSetting, SenparcSetting senparcSetting = null)
+        public static IRegisterService UseSenparcWeixin(this IRegisterService registerService, SenparcWeixinSetting senparcWeixinSetting, SenparcSetting senparcSetting = null, Action<IRegisterService, SenparcWeixinSetting> weixinRegisterConfigure=null)
         {
             senparcWeixinSetting = senparcWeixinSetting ?? new SenparcWeixinSetting();
             senparcSetting = (senparcSetting ?? CO2NET.Config.SenparcSetting) ?? new SenparcSetting();
@@ -170,12 +176,43 @@ namespace Senparc.Weixin
 
             /* 扩展缓存注册结束 */
 
-            //注册 NeuChar
-            Senparc.NeuChar.Register.AddNeuChar();
+            /* 自动注册所有平台开始 */
+            weixinRegisterConfigure?.Invoke(registerService, senparcWeixinSetting);
 
             return registerService;
         }
 
+#if !NET462
+
+        /// <summary>
+        /// 开始 Senparc.Weixin SDK 初始化参数流程
+        /// </summary>
+        /// <param name="app">configuration source</param>
+        /// <param name="senparcSetting">SenparcSetting 对象</param>
+        /// <param name="senparcWeixinSetting">SenparcWeixinSetting 对象</param>
+        /// <param name="globalRegisterConfigure">RegisterService 设置</param>
+        /// <param name="weixinRegisterConfigure">SenparcWeixinSetting RegisterService 设置</param>
+        /// <param name="autoScanExtensionCacheStrategies">是否自动扫描全局的扩展缓存（会增加系统启动时间）</param>
+        /// <param name="extensionCacheStrategiesFunc"><para>需要手动注册的扩展缓存策略</para>
+        /// <para>（LocalContainerCacheStrategy、RedisContainerCacheStrategy、MemcacheContainerCacheStrategy已经自动注册），</para>
+        /// <para>如果设置为 null（注意：不适委托返回 null，是整个委托参数为 null），则自动使用反射扫描所有可能存在的扩展缓存策略</para></param>
+        /// <returns></returns>
+        /// <returns></returns>
+        public static IRegisterService UseSenparcWeixin(this IConfigurationRoot app,
+            SenparcSetting senparcSetting, SenparcWeixinSetting senparcWeixinSetting,
+            Action<IRegisterService/*, SenparcSetting*/> globalRegisterConfigure,
+            Action<IRegisterService, SenparcWeixinSetting> weixinRegisterConfigure,
+             //CO2NET 全局设置
+             bool autoScanExtensionCacheStrategies = false,
+             Func<List<IDomainExtensionCacheStrategy>> extensionCacheStrategiesFunc = null
+            )
+        {
+            //注册 CO2NET 全局
+            var register = app.UseSenparcGlobal(senparcSetting, globalRegisterConfigure, autoScanExtensionCacheStrategies, extensionCacheStrategiesFunc);
+
+            return WeixinRegister.UseSenparcWeixin(register.registerService, senparcWeixinSetting, senparcSetting, weixinRegisterConfigure);
+        }
+#endif
 
         #region v6.6.102+ 新方法
 
@@ -240,3 +277,4 @@ namespace Senparc.Weixin
         #endregion
     }
 }
+

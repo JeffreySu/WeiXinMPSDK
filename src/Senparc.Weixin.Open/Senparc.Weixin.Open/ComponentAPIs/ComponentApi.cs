@@ -1,13 +1,13 @@
 ﻿/*----------------------------------------------------------------
-    Copyright (C) 2022 Senparc
+    Copyright (C) 2026 Senparc
     
-    文件名：OAuthJoinAPI.cs
+    文件名：ComponentApi.cs
     文件功能描述：公众号授权给第三方平台
     
     修改标识：Senparc - 20160520
     修改描述：添加“确认授权”接口
     
-    创建标识：Senparc - 20150430
+    创建标识：Senparc - 20150401
  
     修改标识：Senparc - 20160720
     修改描述：增加其接口的异步方法
@@ -36,6 +36,18 @@
     修改标识：mc7246 - 20220402
     修改描述：v4.13.9 添加试用小程序接口
 
+    修改标识：Senparc - 20230110
+    修改描述：v4.14.14 添加接口：设置第三方平台服务器域名
+
+    修改标识：Senparc - 20230207
+    修改描述：v4.14.15 完善“第三方平台业务域名” #2767 #2789
+
+    修改标识：Senparc - 20230730
+    修改描述：v4.14.25 解决问题：设置第三方平台服务器域名调用url参数错误 #2882
+
+    修改标识：Senparc - 20260725
+    修改描述：v4.24.4 扩展当前授权方选项接口分部实现
+
 ----------------------------------------------------------------*/
 
 /*
@@ -58,7 +70,7 @@ namespace Senparc.Weixin.Open.ComponentAPIs
     /// ComponentApi
     /// </summary>
     [NcApiBind(NeuChar.PlatformType.WeChat_Open, true)]
-    public static class ComponentApi
+    public static partial class ComponentApi
     {
         #region 同步方法
 
@@ -309,6 +321,79 @@ namespace Senparc.Weixin.Open.ComponentAPIs
             return result;
         }
 
+
+        /// <summary>
+        /// 快速注册企业小程序
+        /// </summary>
+        /// <param name="componentAccessToken"></param>
+        /// <param name="entName">企业名（需与工商部门登记信息一致）；如果是“无主体名称个体工商户”则填“个体户+法人姓名”，例如“个体户张三”</param>
+        /// <param name="legalPersonaOpenId">new_version为false时必填，为true时可不填</param>
+        /// <param name="legalPersonaName">new_version为false时必填，为true时可不填</param>
+        /// <param name="action">create：创建任务。query: 查询注册任务的状态</param>
+        /// <param name="entCode">企业代码，只支持统一社会信用代码</param>
+        /// <param name="codeType">new_version为false时必填，为true时可不填</param>
+        /// <param name="componentPhone">第三方联系电话</param>
+        /// <param name="taskId">任务ID，查询时需传入</param>
+        /// <param name="newVersion">接口新旧版本标识，使用该新接口必须填true，不填则为false</param>
+        /// <param name="newVersion"></param>
+        /// <param name="timeOut"></param>
+        /// <returns></returns>
+        public static FastRegisterEnterpriseWeAppResult FastRegisterEnterpriseWeApp(string componentAccessToken, string entName, string legalPersonaOpenId, string legalPersonaName, string action = "create", string entCode = "", CodeType codeType = CodeType.统一社会信用代码, string componentPhone = "", string taskId="", bool newVersion = false, int timeOut = Config.TIME_OUT)
+        {
+            var url = string.Format(
+                Config.ApiMpHost + "/wxa/component/fastregisterenterpriseweapp?action={0}&access_token={1}",
+                action.AsUrlData(),
+                componentAccessToken.AsUrlData());
+
+            //var data;
+            object data;
+            if (action == "create")
+            {
+                if (newVersion)
+                {
+                    data = new
+                    {
+                        name = entName,
+                        code = entCode,
+                        component_phone = componentPhone,
+                        new_version = newVersion
+                    };
+                }
+                else
+                {
+                    data = new
+                    {
+                        name = entName,
+                        code = entCode,
+                        code_type = codeType,
+                        legal_persona_openid = legalPersonaOpenId,
+                        legal_persona_name = legalPersonaName,
+                        component_phone = componentPhone
+                    };
+                }
+            }
+            else
+            {
+                if (newVersion)
+                {
+                    data = new
+                    {
+                        taskid = taskId,
+                        new_version = newVersion
+                    };
+                }
+                else
+                {
+                    data = new
+                    {
+                        taskid = taskId
+                    };
+                }
+            }
+
+            return CommonJsonSend.Send<FastRegisterEnterpriseWeAppResult>(null, url, data, CommonJsonSendType.POST, timeOut);
+        }
+
         /// <summary>
         /// 文档：https://open.weixin.qq.com/cgi-bin/showdocument?action=dir_list&t=resource/res_list&verify=1&id=21538208049W8uwq&token=&lang=zh_CN
         /// 创建(查询)小程序接口
@@ -366,10 +451,11 @@ namespace Senparc.Weixin.Open.ComponentAPIs
         /// <param name="wxUser">个人用户微信号</param>
         /// <param name="taskid">任务id</param>
         /// <param name="action">动作类型：create或query，当为create时，taskid可不传参，当为query时，idName,wxUser可不传参</param>
+        /// <param name="newVersion">接口新旧版本标识，使用该新接口必须填true，不填则为false</param>
         /// <param name="componentPhone">第三方联系电话（方便法人与第三方联系）</param>
         /// <param name="timeOut"></param>
         /// <returns></returns>
-        public static FastRegisterPersonalWeAppResult FastRegisterPersonalWeApp(string componentAccessToken, string idName = "", string wxUser = "", string taskid = "", string action = "create", string componentPhone = "", int timeOut = Config.TIME_OUT)
+        public static FastRegisterPersonalWeAppResult FastRegisterPersonalWeApp(string componentAccessToken, string idName = "", string wxUser = "", string taskid = "", string action = "create", string componentPhone = "", int timeOut = Config.TIME_OUT, bool newVersion = false)
         {
             var url = string.Format(
                 Config.ApiMpHost + "/wxa/component/fastregisterpersonalweapp?action={0}&component_access_token={1}",
@@ -380,19 +466,42 @@ namespace Senparc.Weixin.Open.ComponentAPIs
             object data;
             if (action == "create")
             {
-                data = new
+                if (newVersion)
                 {
-                    idname = idName,
-                    wxuser = wxUser,
-                    component_phone = componentPhone
-                };
+                    data = new
+                    {
+                        wxuser = wxUser,
+                        component_phone = componentPhone,
+                        new_version = newVersion
+                    };
+                }
+                else
+                {
+                    data = new
+                    {
+                        idname = idName,
+                        wxuser = wxUser,
+                        component_phone = componentPhone
+                    };
+                }
             }
             else
             {
-                data = new
+                if (newVersion)
                 {
-                    taskid = taskid
-                };
+                    data = new
+                    {
+                        taskid = taskid,
+                        new_version =newVersion
+                    };
+                }
+                else
+                {
+                    data = new
+                    {
+                        taskid = taskid
+                    };
+                }
             }
 
             return CommonJsonSend.Send<FastRegisterPersonalWeAppResult>(null, url, data, CommonJsonSendType.POST, timeOut);
@@ -437,14 +546,30 @@ namespace Senparc.Weixin.Open.ComponentAPIs
         /// <param name="componentPhone">第三方联系电话</param>
         /// <param name="timeOut"></param>
         /// <returns></returns>
-        public static WxJsonResult VerifyBetaWeApp(string componentAccessToken, string entName, string entCode, string legalPersonaWechat, string legalPersonaName, string legalPersonaIDCard, CodeType codeType = CodeType.统一社会信用代码, string componentPhone = "", int timeOut = Config.TIME_OUT)
+        public static WxJsonResult VerifyBetaWeApp(string componentAccessToken, string entName, string entCode, string legalPersonaWechat, string legalPersonaName, string legalPersonaIDCard, CodeType codeType = CodeType.统一社会信用代码, string componentPhone = "", int timeOut = Config.TIME_OUT, bool newVersion = false)
         {
             var url = string.Format(
                 Config.ApiMpHost + "/wxa/verifybetaweapp?access_token={0}",
                 componentAccessToken.AsUrlData());
 
             //var data;
-            object data = new
+            object data;
+            if (newVersion )
+            {
+                data = new
+                {
+                    verify_info = new
+                    {
+                        enterprise_name = entName,
+                        code = entCode,
+                        component_phone = componentPhone
+                    },
+                    new_version = newVersion
+                };
+            }
+            else
+            {
+                data = new
                 {
                     verify_info = new
                     {
@@ -457,6 +582,7 @@ namespace Senparc.Weixin.Open.ComponentAPIs
                         component_phone = componentPhone
                     }
                 };
+            }
 
             return CommonJsonSend.Send<WxJsonResult>(null, url, data, CommonJsonSendType.POST, timeOut);
         }
@@ -591,6 +717,83 @@ namespace Senparc.Weixin.Open.ComponentAPIs
             fileDictionary["file"] = file;
             return CO2NET.HttpUtility.Post.PostFileGetJson<UploadPrivacyExtFileResult>(serviceProvider ?? CommonDI.CommonSP, url, null, fileDictionary, null, timeOut: timeOut);
         }
+
+        #region 域名管理
+
+        /// <summary>
+        /// 设置第三方平台服务器域名
+        /// <para>本接口用于配置第三方平台小程序服务器域名。</para>
+        /// <para>授权给第三方代开发的小程序，其服务器域名只可以为在第三方平台账号中配置的小程序服务器域名。即调用接口设置小程序服务器域名之前可以调本接口先进行第三方平台小程序服务器域名配置。</para>
+        /// <para>使用过程中如遇到问题，可在开放平台服务商专区发帖交流。</para>
+        /// <para>调试工具：https://developers.weixin.qq.com/apiExplorer?apiName=modifyThirdpartyServerDomain&plat=thirdparty</para>
+        /// <para>文档：https://developers.weixin.qq.com/doc/oplatform/openApi/OpenApiDoc/thirdparty-management/domain-mgnt/modifyThirdpartyServerDomain.html</para>
+        /// </summary>
+        /// <param name="componentAccessToken"></param>
+        /// <param name="action">操作类型。</param>
+        /// <param name="wxa_server_domain">最多可以添加1000个服务器域名，以;隔开。注意：域名不需带有http:// 等协议内容，也不能在域名末尾附加详细的 URI 地址，严格按照类似 www.qq.com 的写法。</param>
+        /// <param name="is_modify_published_together">是否同时修改“全网发布版本的值”。（false：只改“测试版”；true：同时改“测试版”和“全网发布版”）省略时，默认为false。</param>
+        /// <param name="timeOut"></param>
+        /// <returns></returns>
+        public static ModifyWxaServerDomainResult ModifyWxaServerDomain(string componentAccessToken, ModifyWxaServerDomain_Action action, string wxa_server_domain = null, bool? is_modify_published_together = null, int timeOut = Config.TIME_OUT)
+        {
+            var urlFormat = Config.ApiMpHost + "/cgi-bin/component/modify_wxa_server_domain?access_token={0}";
+            var data = new
+            {
+                action = action.ToString(),
+                wxa_server_domain,
+                is_modify_published_together
+            };
+
+            return CommonJsonSend.Send<ModifyWxaServerDomainResult>(componentAccessToken, urlFormat, data, CommonJsonSendType.POST, timeOut, jsonSetting: new CO2NET.Helpers.Serializers.JsonSetting(true));
+        }
+
+        /// <summary>
+        /// 获取第三方平台业务域名校验文件
+        /// <para>本接口用于获取第三方平台小程序业务域名的校验文件。</para>
+        /// <para>使用过程中如遇到问题，可在开放平台服务商专区发帖交流。</para>
+        /// <para>文档：https://developers.weixin.qq.com/doc/oplatform/openApi/OpenApiDoc/thirdparty-management/domain-mgnt/getThirdpartyJumpDomainConfirmFile.html </para>
+        /// </summary>
+        /// <param name="componentAccessToken"></param>
+        /// <param name="action">操作类型。</param>
+        /// <param name="wxa_jump_h5_domain">最多可以添加200个小程序业务域名，以;隔开。注意：域名不需带有http:// 等协议内容，也不能在域名末尾附加详细的 URI 地址，严格按照类似 www.qq.com 的写法。</param>
+        /// <param name="is_modify_published_together">是否同时修改“全网发布版本的值”。（false：只改“测试版”；true：同时改“测试版”和“全网发布版”）省略时，默认为false。</param>
+        /// <param name="timeOut"></param>
+        /// <returns></returns>
+        public static GetDomainConfirmFileResult GetDomainConfirmFile(string componentAccessToken, int timeOut = Config.TIME_OUT)
+        {
+            var urlFormat = Config.ApiMpHost + "/cgi-bin/component/get_domain_confirmfile?access_token={0}";
+            return CommonJsonSend.Send<GetDomainConfirmFileResult>(componentAccessToken, urlFormat, null, CommonJsonSendType.POST, timeOut);
+        }
+
+        /// <summary>
+        /// 设置第三方平台业务域名
+        /// <para>本接口用于配置第三方平台小程序业务域名。</para>
+        /// <para>配置业务域名时，需要将校验文件放置在域名根目录下，例如wx.qq.com，并确保可以访问该文件。可以通过获取第三方小程序业务域名的校验文件接口获取检验文件。</para>
+        /// <para>授权给第三方代开发的小程序，其业务域名只可以为在第三方平台账号中配置的小程序业务域名。即调用接口设置小程序业务域名之前可以调本接口先进行第三方平台小程序业务域名配置。</para>
+        /// <para>使用过程中如遇到问题，可在开放平台服务商专区发帖交流。</para>
+        /// <para>文档：https://developers.weixin.qq.com/doc/oplatform/openApi/OpenApiDoc/thirdparty-management/domain-mgnt/modifyThirdpartyJumpDomain.html</para>
+        /// </summary>
+        /// <param name="componentAccessToken"></param>
+        /// <param name="action">操作类型。</param>
+        /// <param name="wxa_jump_h5_domain">最多可以添加200个小程序业务域名，以;隔开。注意：域名不需带有http:// 等协议内容，也不能在域名末尾附加详细的 URI 地址，严格按照类似 www.qq.com 的写法。</param>
+        /// <param name="is_modify_published_together">是否同时修改“全网发布版本的值”。（false：只改“测试版”；true：同时改“测试版”和“全网发布版”）省略时，默认为false。</param>
+        /// <param name="timeOut"></param>
+        /// <returns></returns>
+        public static ModifyWxaJumpDomainResult ModifyWxaJumpDomain(string componentAccessToken, ModifyWxaJumpDomain_Action action, string wxa_jump_h5_domain = null, bool? is_modify_published_together = null, int timeOut = Config.TIME_OUT)
+        {
+            var urlFormat = Config.ApiMpHost + "/cgi-bin/component/modify_wxa_jump_domain?access_token={0}";
+            var data = new
+            {
+                action = action.ToString(),
+                wxa_jump_h5_domain,
+                is_modify_published_together
+            };
+
+            return CommonJsonSend.Send<ModifyWxaJumpDomainResult>(componentAccessToken, urlFormat, data, CommonJsonSendType.POST, timeOut, jsonSetting: new CO2NET.Helpers.Serializers.JsonSetting(true));
+        }
+
+        #endregion
+
         #endregion
 
 
@@ -815,6 +1018,79 @@ namespace Senparc.Weixin.Open.ComponentAPIs
         }
 
         /// <summary>
+        /// 【异步方法】快速注册企业小程序
+        /// 文档：https://developers.weixin.qq.com/doc/oplatform/openApi/register-management/fast-registration-ent/api_fastregisterenterpriseweapp.html
+        /// </summary>
+        /// <param name="componentAccessToken"></param>
+        /// <param name="entName">企业名（需与工商部门登记信息一致）；如果是“无主体名称个体工商户”则填“个体户+法人姓名”，例如“个体户张三”</param>
+        /// <param name="legalPersonaOpenId">new_version为false时必填，为true时可不填</param>
+        /// <param name="legalPersonaName">new_version为false时必填，为true时可不填</param>
+        /// <param name="action">create：创建任务。query: 查询注册任务的状态</param>
+        /// <param name="entCode">企业代码，只支持统一社会信用代码</param>
+        /// <param name="codeType">new_version为false时必填，为true时可不填</param>
+        /// <param name="componentPhone">第三方联系电话</param>
+        /// <param name="taskId">任务ID，查询时需传入</param>
+        /// <param name="newVersion">接口新旧版本标识，使用该新接口必须填true，不填则为false</param>
+        /// <param name="newVersion"></param>
+        /// <param name="timeOut"></param>
+        /// <returns></returns>
+        public static async Task<FastRegisterEnterpriseWeAppResult> FastRegisterEnterpriseWeAppAsync(string componentAccessToken, string entName, string legalPersonaOpenId, string legalPersonaName, string action = "create", string entCode = "", CodeType codeType = CodeType.统一社会信用代码, string componentPhone = "", string taskId = "", bool newVersion = false, int timeOut = Config.TIME_OUT)
+        {
+            var url = string.Format(
+                Config.ApiMpHost + "/wxa/component/fastregisterenterpriseweapp?action={0}&access_token={1}",
+                action.AsUrlData(),
+                componentAccessToken.AsUrlData());
+
+            //var data;
+            object data;
+            if (action == "create")
+            {
+                if (newVersion)
+                {
+                    data = new
+                    {
+                        name = entName,
+                        code = entCode,
+                        component_phone = componentPhone,
+                        new_version = newVersion
+                    };
+                }
+                else
+                {
+                    data = new
+                    {
+                        name = entName,
+                        code = entCode,
+                        code_type = codeType,
+                        legal_persona_openid = legalPersonaOpenId,
+                        legal_persona_name = legalPersonaName,
+                        component_phone = componentPhone
+                    };
+                }
+            }
+            else
+            {
+                if (newVersion)
+                {
+                    data = new
+                    {
+                        taskid = taskId,
+                        new_version = newVersion
+                    };
+                }
+                else
+                {
+                    data = new
+                    {
+                        taskid = taskId
+                    };
+                }
+            }
+
+            return await CommonJsonSend.SendAsync<FastRegisterEnterpriseWeAppResult>(null, url, data, CommonJsonSendType.POST, timeOut).ConfigureAwait(false);
+        }
+
+        /// <summary>
         /// 【异步方法】创建小程序接口
         /// 文档：https://open.weixin.qq.com/cgi-bin/showdocument?action=dir_list&t=resource/res_list&verify=1&id=21538208049W8uwq&token=&lang=zh_CN
         /// </summary>
@@ -870,10 +1146,11 @@ namespace Senparc.Weixin.Open.ComponentAPIs
         /// <param name="wxUser">个人用户微信号</param>
         /// <param name="taskid">任务id</param>
         /// <param name="action">动作类型：create或query，当为create时，taskid可不传参，当为query时，idName,wxUser可不传参</param>
+        /// <param name="newVersion">接口新旧版本标识，使用该新接口必须填true，不填则为false</param>
         /// <param name="componentPhone">第三方联系电话（方便法人与第三方联系）</param>
         /// <param name="timeOut"></param>
         /// <returns></returns>
-        public static async Task<FastRegisterPersonalWeAppResult> FastRegisterPersonalWeAppAsync(string componentAccessToken, string idName = "", string wxUser = "", string taskid = "", string action = "create", string componentPhone = "", int timeOut = Config.TIME_OUT)
+        public static async Task<FastRegisterPersonalWeAppResult> FastRegisterPersonalWeAppAsync(string componentAccessToken, string idName = "", string wxUser = "", string taskid = "", string action = "create", string componentPhone = "", int timeOut = Config.TIME_OUT, bool newVersion = false)
         {
             var url = string.Format(
                 Config.ApiMpHost + "/wxa/component/fastregisterpersonalweapp?action={0}&component_access_token={1}",
@@ -881,23 +1158,46 @@ namespace Senparc.Weixin.Open.ComponentAPIs
                 componentAccessToken.AsUrlData());
 
             //var data;
-            object data;
-            if (action == "create")
+            object data; if (action == "create")
             {
-                data = new
+                if (newVersion)
                 {
-                    idname = idName,
-                    wxuser = wxUser,
-                    component_phone = componentPhone
-                };
+                    data = new
+                    {
+                        wxuser = wxUser,
+                        component_phone = componentPhone,
+                        new_version = newVersion
+                    };
+                }
+                else
+                {
+                    data = new
+                    {
+                        idname = idName,
+                        wxuser = wxUser,
+                        component_phone = componentPhone
+                    };
+                }
             }
             else
             {
-                data = new
+                if (newVersion)
                 {
-                    taskid = taskid
-                };
+                    data = new
+                    {
+                        taskid = taskid,
+                        new_version = newVersion
+                    };
+                }
+                else
+                {
+                    data = new
+                    {
+                        taskid = taskid
+                    };
+                }
             }
+
 
             return await CommonJsonSend.SendAsync<FastRegisterPersonalWeAppResult>(null, url, data, CommonJsonSendType.POST, timeOut).ConfigureAwait(false);
         }
@@ -941,26 +1241,43 @@ namespace Senparc.Weixin.Open.ComponentAPIs
         /// <param name="componentPhone">第三方联系电话</param>
         /// <param name="timeOut"></param>
         /// <returns></returns>
-        public static async Task<WxJsonResult> VerifyBetaWeAppAsync(string componentAccessToken, string entName, string entCode, string legalPersonaWechat, string legalPersonaName, string legalPersonaIDCard, CodeType codeType = CodeType.统一社会信用代码, string componentPhone = "", int timeOut = Config.TIME_OUT)
+        public static async Task<WxJsonResult> VerifyBetaWeAppAsync(string componentAccessToken, string entName, string entCode, string legalPersonaWechat, string legalPersonaName, string legalPersonaIDCard, CodeType codeType = CodeType.统一社会信用代码, string componentPhone = "", int timeOut = Config.TIME_OUT, bool newVersion = false)
         {
             var url = string.Format(
                 Config.ApiMpHost + "/wxa/verifybetaweapp?access_token={0}",
                 componentAccessToken.AsUrlData());
 
-            //var data;
-            object data = new
+            object data;
+            if (newVersion)
             {
-                verify_info = new
+                data = new
                 {
-                    enterprise_name = entName,
-                    code = entCode,
-                    code_type = codeType,
-                    legal_persona_wechat = legalPersonaWechat,
-                    legal_persona_name = legalPersonaName,
-                    legal_persona_idcard = legalPersonaIDCard,
-                    component_phone = componentPhone
-                }
-            };
+                    verify_info = new
+                    {
+                        enterprise_name = entName,
+                        code = entCode,
+                        component_phone = componentPhone
+                    },
+                    new_version = newVersion
+                };
+            }
+            else
+            {
+                data = new
+                {
+                    verify_info = new
+                    {
+                        enterprise_name = entName,
+                        code = entCode,
+                        code_type = codeType,
+                        legal_persona_wechat = legalPersonaWechat,
+                        legal_persona_name = legalPersonaName,
+                        legal_persona_idcard = legalPersonaIDCard,
+                        component_phone = componentPhone
+                    }
+                };
+            }
+
 
             return await CommonJsonSend.SendAsync<WxJsonResult>(null, url, data, CommonJsonSendType.POST, timeOut).ConfigureAwait(false);
         }
@@ -973,7 +1290,7 @@ namespace Senparc.Weixin.Open.ComponentAPIs
         /// <param name="name"></param>
         /// <param name="timeOut"></param>
         /// <returns></returns>
-        public static async Task< WxJsonResult> SetBetaWeAppNickNameAsync(string componentAccessToken, string name, int timeOut = Config.TIME_OUT)
+        public static async Task<WxJsonResult> SetBetaWeAppNickNameAsync(string componentAccessToken, string name, int timeOut = Config.TIME_OUT)
         {
             var url = string.Format(
                 Config.ApiMpHost + "/wxa/setbetaweappnickname?access_token={0}",
@@ -1097,6 +1414,83 @@ namespace Senparc.Weixin.Open.ComponentAPIs
             fileDictionary["file"] = file;
             return await CO2NET.HttpUtility.Post.PostFileGetJsonAsync<UploadPrivacyExtFileResult>(serviceProvider ?? CommonDI.CommonSP, url, null, fileDictionary, null, timeOut: timeOut);
         }
+
+        #region 域名管理
+
+        /// <summary>
+        /// 设置第三方平台服务器域名
+        /// <para>本接口用于配置第三方平台小程序服务器域名。</para>
+        /// <para>授权给第三方代开发的小程序，其服务器域名只可以为在第三方平台账号中配置的小程序服务器域名。即调用接口设置小程序服务器域名之前可以调本接口先进行第三方平台小程序服务器域名配置。</para>
+        /// <para>使用过程中如遇到问题，可在开放平台服务商专区发帖交流。</para>
+        /// <para>调试工具：https://developers.weixin.qq.com/apiExplorer?apiName=modifyThirdpartyServerDomain&plat=thirdparty</para>
+        /// <para>文档：https://developers.weixin.qq.com/doc/oplatform/openApi/OpenApiDoc/thirdparty-management/domain-mgnt/modifyThirdpartyServerDomain.html</para>
+        /// </summary>
+        /// <param name="componentAccessToken"></param>
+        /// <param name="action">操作类型。</param>
+        /// <param name="wxa_server_domain">最多可以添加1000个服务器域名，以;隔开。注意：域名不需带有http:// 等协议内容，也不能在域名末尾附加详细的 URI 地址，严格按照类似 www.qq.com 的写法。</param>
+        /// <param name="is_modify_published_together">是否同时修改“全网发布版本的值”。（false：只改“测试版”；true：同时改“测试版”和“全网发布版”）省略时，默认为false。</param>
+        /// <param name="timeOut"></param>
+        /// <returns></returns>
+        public static async Task<ModifyWxaServerDomainResult> ModifyWxaServerDomainAsync(string componentAccessToken, ModifyWxaServerDomain_Action action, string wxa_server_domain = null, bool? is_modify_published_together = null, int timeOut = Config.TIME_OUT)
+        {
+            var urlFormat = Config.ApiMpHost + "/cgi-bin/component/modify_wxa_server_domain?access_token={0}";
+            var data = new
+            {
+                action = action.ToString(),
+                wxa_server_domain,
+                is_modify_published_together
+            };
+
+            return await CommonJsonSend.SendAsync<ModifyWxaServerDomainResult>(componentAccessToken, urlFormat, data, CommonJsonSendType.POST, timeOut, jsonSetting: new CO2NET.Helpers.Serializers.JsonSetting(true));
+        }
+
+        /// <summary>
+        /// 获取第三方平台业务域名校验文件
+        /// <para>本接口用于获取第三方平台小程序业务域名的校验文件。</para>
+        /// <para>使用过程中如遇到问题，可在开放平台服务商专区发帖交流。</para>
+        /// <para>文档：https://developers.weixin.qq.com/doc/oplatform/openApi/OpenApiDoc/thirdparty-management/domain-mgnt/getThirdpartyJumpDomainConfirmFile.html </para>
+        /// </summary>
+        /// <param name="componentAccessToken"></param>
+        /// <param name="action">操作类型。</param>
+        /// <param name="wxa_jump_h5_domain">最多可以添加200个小程序业务域名，以;隔开。注意：域名不需带有http:// 等协议内容，也不能在域名末尾附加详细的 URI 地址，严格按照类似 www.qq.com 的写法。</param>
+        /// <param name="is_modify_published_together">是否同时修改“全网发布版本的值”。（false：只改“测试版”；true：同时改“测试版”和“全网发布版”）省略时，默认为false。</param>
+        /// <param name="timeOut"></param>
+        /// <returns></returns>
+        public static async Task<GetDomainConfirmFileResult> GetDomainConfirmFileAsync(string componentAccessToken, int timeOut = Config.TIME_OUT)
+        {
+            var urlFormat = Config.ApiMpHost + "/cgi-bin/component/get_domain_confirmfile?access_token={0}";
+            return await CommonJsonSend.SendAsync<GetDomainConfirmFileResult>(componentAccessToken, urlFormat, null, CommonJsonSendType.POST, timeOut);
+        }
+
+        /// <summary>
+        /// 设置第三方平台业务域名
+        /// <para>本接口用于配置第三方平台小程序业务域名。</para>
+        /// <para>配置业务域名时，需要将校验文件放置在域名根目录下，例如wx.qq.com，并确保可以访问该文件。可以通过获取第三方小程序业务域名的校验文件接口获取检验文件。</para>
+        /// <para>授权给第三方代开发的小程序，其业务域名只可以为在第三方平台账号中配置的小程序业务域名。即调用接口设置小程序业务域名之前可以调本接口先进行第三方平台小程序业务域名配置。</para>
+        /// <para>使用过程中如遇到问题，可在开放平台服务商专区发帖交流。</para>
+        /// <para>文档：https://developers.weixin.qq.com/doc/oplatform/openApi/OpenApiDoc/thirdparty-management/domain-mgnt/modifyThirdpartyJumpDomain.html</para>
+        /// </summary>
+        /// <param name="componentAccessToken"></param>
+        /// <param name="action">操作类型。</param>
+        /// <param name="wxa_jump_h5_domain">最多可以添加200个小程序业务域名，以;隔开。注意：域名不需带有http:// 等协议内容，也不能在域名末尾附加详细的 URI 地址，严格按照类似 www.qq.com 的写法。</param>
+        /// <param name="is_modify_published_together">是否同时修改“全网发布版本的值”。（false：只改“测试版”；true：同时改“测试版”和“全网发布版”）省略时，默认为false。</param>
+        /// <param name="timeOut"></param>
+        /// <returns></returns>
+        public static async Task<ModifyWxaJumpDomainResult> ModifyWxaJumpDomainAsync(string componentAccessToken, ModifyWxaJumpDomain_Action action, string wxa_jump_h5_domain = null, bool? is_modify_published_together = null, int timeOut = Config.TIME_OUT)
+        {
+            var urlFormat = Config.ApiMpHost + "/cgi-bin/component/modify_wxa_jump_domain?access_token={0}";
+            var data = new
+            {
+                action = action.ToString(),
+                wxa_jump_h5_domain,
+                is_modify_published_together
+            };
+
+            return await CommonJsonSend.SendAsync<ModifyWxaJumpDomainResult>(componentAccessToken, urlFormat, data, CommonJsonSendType.POST, timeOut, jsonSetting: new CO2NET.Helpers.Serializers.JsonSetting(true));
+        }
+
+        #endregion
+
         #endregion
     }
 }

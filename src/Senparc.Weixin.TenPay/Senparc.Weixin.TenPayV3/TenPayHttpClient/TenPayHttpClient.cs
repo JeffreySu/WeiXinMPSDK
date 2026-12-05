@@ -1,7 +1,7 @@
 ﻿#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
-Copyright 2022 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
+Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
 except in compliance with the License. You may obtain a copy of the License at
@@ -19,18 +19,23 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
-    Copyright (C) 2022 Senparc
+    Copyright (C) 2026 Senparc
   
     文件名：TenPayHttpClient.cs
     文件功能描述：TenPayHttpClient
     
     
-    创建标识：Senparc - 20210920
+    创建标识：Senparc - 20220224
 
     修改标识：Senparc - 20220511
     修改描述：v0.6.2.2 TenPayHttpClient 赋值问题
 
-    
+    修改标识：Senparc - 20260718
+    修改描述：v2.4.1 隔离请求头与超时控制并完善响应资源释放
+
+    修改标识：Senparc - 20260718
+    修改描述：v2.5.0 为支付请求传播取消并确定性释放响应资源
+
 ----------------------------------------------------------------*/
 
 using Client.TenPayHttpClient.Signer;
@@ -48,9 +53,11 @@ using Senparc.Weixin.TenPayV3.TenPayHttpClient.Verifier;
 using System;
 using System.IO;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Senparc.Weixin.TenPayV3.TenPayHttpClient
@@ -60,17 +67,17 @@ namespace Senparc.Weixin.TenPayV3.TenPayHttpClient
     {
         private readonly SenparcHttpClient _httpClient;
         private ISenparcWeixinSettingForTenpayV3 _tenpayV3Setting;
-        private readonly CertType _certType;
+        //private CertType CertType => _tenpayV3Setting.EncryptionType == "SM" ? CertType.SM : CertType.RSA;
 
         /// <summary>
         /// 构造函数
         /// </summary>
         /// <param name="senparcWeixinSettingForTenpayV3"></param>
-        public BasePayApis2(SenparcHttpClient httpClient, ISenparcWeixinSettingForTenpayV3 senparcWeixinSettingForTenpayV3 = null, CertType certType = CertType.RSA)
+        public BasePayApis2(SenparcHttpClient httpClient, ISenparcWeixinSettingForTenpayV3 senparcWeixinSettingForTenpayV3 = null/*, CertType certType = CertType.RSA*/)
         {
             this._httpClient = httpClient;
             _tenpayV3Setting = senparcWeixinSettingForTenpayV3 ?? Senparc.Weixin.Config.SenparcWeixinSetting.TenpayV3Setting;
-            this._certType = certType;
+            //this._certType = certType;
         }
 
         /// <summary>
@@ -95,7 +102,7 @@ namespace Senparc.Weixin.TenPayV3.TenPayHttpClient
         {
             var url = ReturnPayApiUrl(Senparc.Weixin.Config.TenPayV3Host + "/{0}v3/pay/transactions/jsapi");
 
-            HttpClient hc = null;//注入
+            //HttpClient hc = null;//注入
             TenPayHttpClient tenPayApiRequest = new(_httpClient, _tenpayV3Setting);
             return await tenPayApiRequest.SendAsync<JsApiReturnJson>(url, data, timeOut);
         }
@@ -103,39 +110,41 @@ namespace Senparc.Weixin.TenPayV3.TenPayHttpClient
 
     public class TenPayHttpClient
     {
+        private static readonly Newtonsoft.Json.JsonSerializerSettings RequestJsonSerializerSettings = new()
+        {
+            NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore
+        };
         private readonly SenparcHttpClient _httpClient;
         private ISenparcWeixinSettingForTenpayV3 _tenpayV3Setting;
         private readonly HttpClient _client;
         private readonly ISigner _signer;
         private readonly IVerifier _verifier;
+        private CertType CertType => _tenpayV3Setting.EncryptionType.Value;
 
-        public TenPayHttpClient(SenparcHttpClient httpClient, ISenparcWeixinSettingForTenpayV3 senparcWeixinSettingForTenpayV3 = null, CertType certType = CertType.RSA)
+        public TenPayHttpClient(SenparcHttpClient httpClient, ISenparcWeixinSettingForTenpayV3 senparcWeixinSettingForTenpayV3 = null)
         {
             this._httpClient = httpClient;
             this._client = this._httpClient.Client;
             _tenpayV3Setting = senparcWeixinSettingForTenpayV3 ?? Senparc.Weixin.Config.SenparcWeixinSetting.TenpayV3Setting;
 
+            if (!_tenpayV3Setting.EncryptionType.HasValue)
+            {
+                throw new Senparc.Weixin.Exceptions.WeixinException("没有设置证书加密类型（EncryptionType）");
+            }
+
             //从工厂获得签名和验签的方法类
-            _signer = TenPayCertFactory.GetSigner(certType);
-            _verifier = TenPayCertFactory.GetVerifier(certType);
+            _signer = TenPayCertFactory.GetSigner(CertType);
+            _verifier = TenPayCertFactory.GetVerifier(CertType);
 
-            #region 配置UA
-
-            //ACCEPT header
-            _client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-            _client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("*/*"));
-
-            //User-Agent header
-            var userAgentValues = UserAgentValues.Instance;
-            _client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Senparc.Weixin.TenPayV3-C#", userAgentValues.TenPayV3Version));
-            _client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue($"(Senparc.Weixin {userAgentValues.SenparcWeixinVersion})"));
-            _client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(".NET", userAgentValues.RuntimeVersion));
-            _client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue($"({userAgentValues.OSVersion})"));
-
-            #endregion
         }
 
-        public async Task<T> SendAsync<T>(string url, object data, int timeOut = Senparc.Weixin.Config.TIME_OUT, ApiRequestMethod requestMethod = ApiRequestMethod.POST, bool checkSign = true, Func<T> createDefaultInstance = null)
+        public Task<T> SendAsync<T>(string url, object data, int timeOut = Senparc.Weixin.Config.TIME_OUT, ApiRequestMethod requestMethod = ApiRequestMethod.POST, bool checkSign = true, Func<T> createDefaultInstance = null)
+                   where T : ReturnJsonBase/*, new()*/
+        {
+            return SendAsync(url, data, CancellationToken.None, timeOut, requestMethod, checkSign, createDefaultInstance);
+        }
+
+        public async Task<T> SendAsync<T>(string url, object data, CancellationToken cancellationToken, int timeOut = Senparc.Weixin.Config.TIME_OUT, ApiRequestMethod requestMethod = ApiRequestMethod.POST, bool checkSign = true, Func<T> createDefaultInstance = null)
                    where T : ReturnJsonBase/*, new()*/
         {
             T result = null;
@@ -143,14 +152,17 @@ namespace Senparc.Weixin.TenPayV3.TenPayHttpClient
 
             try
             {
-                var request = new HttpRequestMessage(method, url);
+                if (timeOut <= 0 && timeOut != Timeout.Infinite)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(timeOut), "超时时间必须大于 0，或使用 Timeout.Infinite。 ");
+                }
 
-                //设置超时时间
-                _client.Timeout = TimeSpan.FromMilliseconds(timeOut);
+                using var request = new HttpRequestMessage(method, url);
+                SetRequestHeaders(request);
 
                 //设置请求 Json 字符串
                 string jsonString = data != null
-                    ? data.ToJson(false, new Newtonsoft.Json.JsonSerializerSettings() { NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore })
+                    ? data.ToJson(false, RequestJsonSerializerSettings)
                     : "";
                 WeixinTrace.SendApiPostDataLog(url, jsonString); //记录Post的Json数据
                 request.Content = new StringContent(jsonString, Encoding.UTF8, mediaType: "application/json");
@@ -160,7 +172,13 @@ namespace Senparc.Weixin.TenPayV3.TenPayHttpClient
                 request.Headers.Add("Authorization", $"WECHATPAY2-{_signer.GetAlgorithm()} {authorization}");
 
                 // 发送请求
-                var responseMessage = await _client.SendAsync(request);
+                using var timeoutCancellationTokenSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                if (timeOut != Timeout.Infinite)
+                {
+                    timeoutCancellationTokenSource.CancelAfter(timeOut);
+                }
+
+                using var responseMessage = await _client.SendAsync(request, timeoutCancellationTokenSource.Token).ConfigureAwait(false);
 
                 //获取响应结果
                 string content = await responseMessage.Content.ReadAsStringAsync();//TODO:如果不正确也要返回详情
@@ -177,7 +195,7 @@ namespace Senparc.Weixin.TenPayV3.TenPayHttpClient
 
                     if (checkSign)
                     {
-                        result.VerifySignSuccess = await VerifyResponseMessage(responseMessage, content);
+                        result.VerifySignSuccess = await VerifyResponseMessage(responseMessage, content, cancellationToken).ConfigureAwait(false);
                     }
                 }
                 else
@@ -188,6 +206,10 @@ namespace Senparc.Weixin.TenPayV3.TenPayHttpClient
                 result.ResultCode = resutlCode;
 
                 return result;
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
             }
             catch (Exception ex)
             {
@@ -200,6 +222,18 @@ namespace Senparc.Weixin.TenPayV3.TenPayHttpClient
 
                 return result;
             }
+        }
+
+        private static void SetRequestHeaders(HttpRequestMessage request)
+        {
+            request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+            request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("*/*"));
+
+            var userAgentValues = UserAgentValues.Instance;
+            request.Headers.UserAgent.Add(new ProductInfoHeaderValue("Senparc.Weixin.TenPayV3-C#", userAgentValues.TenPayV3Version));
+            request.Headers.UserAgent.Add(new ProductInfoHeaderValue($"(Senparc.Weixin {userAgentValues.SenparcWeixinVersion})"));
+            request.Headers.UserAgent.Add(new ProductInfoHeaderValue(".NET", userAgentValues.RuntimeVersion));
+            request.Headers.UserAgent.Add(new ProductInfoHeaderValue($"({userAgentValues.OSVersion})"));
         }
 
         protected HttpMethod GetHttpMethod(ApiRequestMethod requestMethod)
@@ -236,7 +270,15 @@ namespace Senparc.Weixin.TenPayV3.TenPayHttpClient
             return $"mchid=\"{_tenpayV3Setting.TenPayV3_MchId}\",nonce_str=\"{nonce}\",timestamp=\"{timestamp}\",serial_no=\"{_tenpayV3Setting.TenPayV3_SerialNumber}\",signature=\"{signature}\"";
         }
 
-        protected async Task<bool> VerifyResponseMessage(HttpResponseMessage responseMessage, string content)
+        /// <summary>
+        /// 验证响应签名。保留历史二参数签名，供已编译的派生类型继续调用。
+        /// </summary>
+        protected Task<bool> VerifyResponseMessage(HttpResponseMessage responseMessage, string content)
+        {
+            return VerifyResponseMessage(responseMessage, content, CancellationToken.None);
+        }
+
+        protected async Task<bool> VerifyResponseMessage(HttpResponseMessage responseMessage, string content, CancellationToken cancellationToken)
         {
             var wechatpayTimestamp = responseMessage.Headers.GetValues("Wechatpay-Timestamp").First();
             var wechatpayNonce = responseMessage.Headers.GetValues("Wechatpay-Nonce").First();
@@ -245,8 +287,8 @@ namespace Senparc.Weixin.TenPayV3.TenPayHttpClient
 
             try
             {
-                var pubKey = await TenPayV3InfoCollection.GetAPIv3PublicKeyAsync(this._tenpayV3Setting, wechatpaySerial);
-                return _verifier.Verify(wechatpayTimestamp, wechatpayNonce, wechatpaySignatureBase64, content, pubKey);
+                var pubKey = await TenPayV3InfoCollection.GetAPIv3PublicKeyAsync(this._tenpayV3Setting, wechatpaySerial, cancellationToken).ConfigureAwait(false);
+                return _verifier.Verify(wechatpayTimestamp, wechatpayNonce, wechatpaySignatureBase64, content, pubKey, this._tenpayV3Setting.TenPayV3_TenPayPubKeyEnable);
             }
             catch (Exception ex)
             {

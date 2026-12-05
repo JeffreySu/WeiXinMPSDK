@@ -19,7 +19,7 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
-    Copyright (C) 2022 Senparc
+    Copyright (C) 2026 Senparc
     
     文件名：SenparcWeixinSettingItem.cs
     文件功能描述：Senparc.Weixin SDK 中单个公众号配置信息
@@ -41,10 +41,14 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
 ----------------------------------------------------------------*/
 
+using Senparc.Weixin.Exceptions;
+using Senparc.Weixin.Helpers;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace Senparc.Weixin.Entities
@@ -52,9 +56,10 @@ namespace Senparc.Weixin.Entities
     /// <summary>
     /// Senparc.Weixin SDK 中单个公众号配置信息
     /// </summary>
-    public record class SenparcWeixinSettingItem : ISenparcWeixinSettingForMP, ISenparcWeixinSettingForWxOpen, ISenparcWeixinSettingForWork, 
-                                                   ISenparcWeixinSettingForOldTenpay, ISenparcWeixinSettingForTenpayV3, 
-                                                   ISenparcWeixinSettingForOpen, ISenparcWeixinSettingForExtension
+    public record class SenparcWeixinSettingItem : ISenparcWeixinSettingForMP,
+        ISenparcWeixinSettingForWxOpen, ISenparcWeixinSettingForWork,
+        ISenparcWeixinSettingForOldTenpay, ISenparcWeixinSettingForTenpayV3,
+        ISenparcWeixinSettingForOpen, ISenparcWeixinSettingForExtension
     {
         /// <summary>
         /// 唯一标识
@@ -126,6 +131,9 @@ namespace Senparc.Weixin.Entities
             TenPayV3_APIv3Key = setting.TenPayV3_APIv3Key;
             TenPayV3_PrivateKey = setting.TenPayV3_PrivateKey;
             TenPayV3_SerialNumber = setting.TenPayV3_SerialNumber;
+
+            TenPayV3_TenPayPubKey = setting.TenPayV3_TenPayPubKey;
+
             TenPayV3_WxOpenTenpayNotify = setting.TenPayV3_WxOpenTenpayNotify;
         }
 
@@ -148,8 +156,6 @@ namespace Senparc.Weixin.Entities
             SenparcWechatAgentKey = setting.SenparcWechatAgentKey;
         }
         #endregion
-
-
 
         #region 公众号
 
@@ -292,11 +298,24 @@ namespace Senparc.Weixin.Entities
         public virtual string TenPayV3_TenpayNotify { get; set; }
 
         #region 新版微信支付 V3 新增
+        private string _tenPayV3_PrivateKey;
         /// <summary>
         /// 微信支付（V3）证书私钥
         /// <para>获取途径：apiclient_key.pem</para>
         /// </summary>
-        public virtual string TenPayV3_PrivateKey { get; set; }
+        public virtual string TenPayV3_PrivateKey
+        {
+            get
+            {
+                return TenPayHelper.TryGetPrivateKeyFromFile(ref _tenPayV3_PrivateKey);
+            }
+            set
+            {
+
+                _tenPayV3_PrivateKey = value;
+            }
+        }
+
         /// <summary>
         /// 微信支付（V3）证书序列号
         /// <para>查看地址：https://pay.weixin.qq.com/index.php/core/cert/api_cert#/api-cert-manage</para>
@@ -305,7 +324,42 @@ namespace Senparc.Weixin.Entities
         /// <summary>
         /// APIv3 密钥。在微信支付后台设置：https://pay.weixin.qq.com/index.php/core/cert/api_cert#/
         /// </summary>
-        public string TenPayV3_APIv3Key { get; set; }
+        public virtual string TenPayV3_APIv3Key { get; set; }
+
+
+        private string _tenPayV3_WeixinPubKey;
+        /// <summary>
+        /// 微信支付（V3）公钥证书（替换平台证书）
+        /// </summary>
+        public virtual string TenPayV3_TenPayPubKey
+        {
+            get
+            {
+                return TenPayHelper.TryGetPublicKeyFromFile(ref _tenPayV3_WeixinPubKey);
+            }
+            set
+            {
+                _tenPayV3_WeixinPubKey = value;
+            }
+        }
+
+        /// <summary>
+        /// 微信支付（V3）公钥证书序列号（替换平台证书）
+        /// </summary>
+        public virtual string TenPayV3_TenPayPubKeyID { get; set; }
+
+        /// <summary>
+        /// 微信支付（V3）公钥证书 是否启用
+        /// </summary>
+        public virtual bool TenPayV3_TenPayPubKeyEnable
+        {
+            get
+            {
+                return !string.IsNullOrWhiteSpace(TenPayV3_TenPayPubKey) && !string.IsNullOrWhiteSpace(TenPayV3_TenPayPubKeyID);
+            }
+            set { }
+
+        }
         #endregion
 
         /// <summary>
@@ -313,7 +367,15 @@ namespace Senparc.Weixin.Entities
         /// </summary>
         public virtual string TenPayV3_WxOpenTenpayNotify { get; set; }
 
+        /// <summary>
+        /// 设置HTTP头Authrization的加密认证类型
+        /// </summary>
+        public virtual CertType? EncryptionType { get; set; }
 
+        /// <summary>
+        /// 设置HTTP头Authrization的认证类型
+        /// </summary>
+        public virtual string AuthrizationType { get; set; }
         #endregion
 
         #endregion
@@ -348,3 +410,4 @@ namespace Senparc.Weixin.Entities
         #endregion
     }
 }
+

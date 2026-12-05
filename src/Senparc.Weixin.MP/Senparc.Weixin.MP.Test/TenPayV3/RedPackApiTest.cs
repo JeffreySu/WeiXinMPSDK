@@ -1,7 +1,7 @@
 ﻿#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
-Copyright 2022 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
+Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
 except in compliance with the License. You may obtain a copy of the License at
@@ -30,7 +30,7 @@ using System.Threading.Tasks;
 namespace Senparc.Weixin.MP.Test.RedPackApiTest
 {
     [TestClass]
-    class RedPackApiTest : CommonApiTest
+    public class RedPackApiTest : CommonApiTest
     {
         [TestMethod]
         public void SendNormalRedPackTest()

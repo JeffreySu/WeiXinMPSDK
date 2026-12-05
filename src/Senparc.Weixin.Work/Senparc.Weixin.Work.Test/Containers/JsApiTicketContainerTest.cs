@@ -1,7 +1,7 @@
 ﻿#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
-Copyright 2022 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
+Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
 except in compliance with the License. You may obtain a copy of the License at
@@ -54,7 +54,7 @@ namespace Senparc.Weixin.Work.Test.CommonAPIs
                 Assert.AreEqual(ticketResult.ticket, ticket);
 
                 ticket = JsApiTicketContainer.TryGetTicket(base._corpId, base._corpSecret, true);
-                Assert.AreEqual(ticketResult.ticket, ticket);//现在微信服务器有Ticket缓存，短时间内一致
+                Assert.AreNotEqual(ticketResult.ticket, ticket);//现在微信服务器有Ticket缓存，短时间内一致（2024年测试，已实现实时刷新）
                 Console.WriteLine(ticketResult.ticket);
             }
 
@@ -74,3 +74,4 @@ namespace Senparc.Weixin.Work.Test.CommonAPIs
 
     }
 }
+

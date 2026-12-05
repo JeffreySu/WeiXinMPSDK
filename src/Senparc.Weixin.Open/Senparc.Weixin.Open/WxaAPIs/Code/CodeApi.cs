@@ -1,7 +1,7 @@
 ﻿#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
-Copyright 2022 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
+Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
 except in compliance with the License. You may obtain a copy of the License at
@@ -19,7 +19,7 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
-    Copyright (C) 2022 Senparc
+    Copyright (C) 2026 Senparc
     
     文件名：CodeApi.cs
     文件功能描述：代码管理
@@ -45,6 +45,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：mc7246 - 20210930
     修改描述：v4.11.500 添加第三方代码提审资料上传接口
 
+    修改标识：JaneConan - 20241103
+    修改描述：v4.20.6 fix wxa ap is get qr code async Issue #3089, PR #3090
+
 ----------------------------------------------------------------*/
 
 
@@ -59,10 +62,11 @@ using System.IO;
 using Senparc.CO2NET.Extensions;
 using Senparc.NeuChar;
 using Senparc.Weixin.Entities;
+using Senparc.Weixin.Open.WxaAPIs.Code;
 
 namespace Senparc.Weixin.Open.WxaAPIs
 {
-    [NcApiBind(NeuChar.PlatformType.WeChat_Open,true)]
+    [NcApiBind(NeuChar.PlatformType.WeChat_Open, true)]
     public class CodeApi
     {
         #region 同步方法
@@ -96,12 +100,13 @@ namespace Senparc.Weixin.Open.WxaAPIs
         /// <summary>
         /// 获取小程序的体验二维码
         /// </summary>
-        /// <param name="accessToken">从第三方平台获取到的该小程序授权</param>
+        /// <param name="accessToken">从第三方平台获取到的该小程序授权。第三方平台接口调用凭证authorizer_access_token，该参数为 URL 参数，非 Body 参数。（必填）</param>
+        /// <param name="path">指定二维码扫码后直接进入指定页面并可同时带上参数。（可选） </param>
         /// <param name="timeOut"></param>
         [NcApiBind(NeuChar.PlatformType.WeChat_OfficialAccount, "CodeApi.GetQRCode", true, ApiRequestMethod = CO2NET.WebApi.ApiRequestMethod.Get)]
-        public static CodeResultJson GetQRCode(string accessToken, Stream stream, int timeOut = Config.TIME_OUT)
+        public static CodeResultJson GetQRCode(string accessToken, string path, Stream stream, int timeOut = Config.TIME_OUT)
         {
-            var url = string.Format(Config.ApiMpHost + "/wxa/get_qrcode?access_token={0}", accessToken.AsUrlData());
+            var url = string.Format(Config.ApiMpHost + "/wxa/get_qrcode?access_token={0}&path={1}", accessToken.AsUrlData(), path.AsUrlData());
 
             Get.Download(CommonDI.CommonSP, url, stream);
             return new CodeResultJson()
@@ -149,9 +154,11 @@ namespace Senparc.Weixin.Open.WxaAPIs
         /// <param name="feedback_info">反馈内容，至多 200 字</param>
         /// <param name="feedback_stuff">用 | 分割的 media_id 列表，至多 5 张图片, 可以通过新增临时素材接口上传而得到</param>
         /// <param name="ugc_declare">用户生成内容场景（UGC）信息安全声明</param>
+        /// <param name="privacy_api_not_use">用于声明是否不使用“代码中检测出但是未配置的隐私相关接口”</param>
+        /// <param name="order_path">订单中心path</param>
         /// <param name="timeOut"></param>
         /// <returns></returns>
-        public static GetAuditResultJson SubmitAudit(string accessToken, List<SubmitAuditPageInfo> item_list, SubmitAuditPreviewInfo preview_info = null, string version_desc = "", string feedback_info = "", string feedback_stuff = "", SubmitAuditUgcDeclareInfo ugc_declare = null, int timeOut = Config.TIME_OUT)
+        public static GetAuditResultJson SubmitAudit(string accessToken, List<SubmitAuditPageInfo> item_list, SubmitAuditPreviewInfo preview_info = null, string version_desc = "", string feedback_info = "", string feedback_stuff = "", SubmitAuditUgcDeclareInfo ugc_declare = null, bool privacy_api_not_use = false, string order_path = null, int timeOut = Config.TIME_OUT)
         {
             var url = string.Format(Config.ApiMpHost + "/wxa/submit_audit?access_token={0}", accessToken.AsUrlData());
 
@@ -164,7 +171,9 @@ namespace Senparc.Weixin.Open.WxaAPIs
                 version_desc = version_desc,
                 feedback_info = feedback_info,
                 feedback_stuff = feedback_stuff,
-                ugc_declare = ugc_declare
+                ugc_declare = ugc_declare,
+                privacy_api_not_use = privacy_api_not_use,
+                order_path = order_path
             };
 
             return CommonJsonSend.Send<GetAuditResultJson>(null, url, data, CommonJsonSendType.POST, timeOut);
@@ -203,7 +212,7 @@ namespace Senparc.Weixin.Open.WxaAPIs
 
             return CommonJsonSend.Send<GetAuditResultJson>(null, url, null, CommonJsonSendType.GET, timeOut);
         }
-		
+
         /// <summary>
         /// 小程序审核撤回
         /// 注意：单个帐号每天审核撤回次数最多不超过 1 次，一个月不超过 10 次
@@ -217,7 +226,7 @@ namespace Senparc.Weixin.Open.WxaAPIs
             object data = new { };
             return CommonJsonSend.Send<CodeResultJson>(null, url, data, CommonJsonSendType.GET, timeOut);
         }
-		
+
         /// <summary>
         /// 发布已通过审核的小程序
         /// </summary>
@@ -261,11 +270,12 @@ namespace Senparc.Weixin.Open.WxaAPIs
         /// <para>文档：https://developers.weixin.qq.com/doc/oplatform/Third-party_Platforms/2.0/api/code/get_history_version.html</para>
         /// </summary>
         /// <param name="accessToken">从第三方平台获取到的该小程序授权</param>
+        /// <param name="appVersion"></param>
         /// <param name="timeOut"></param>
         /// <returns></returns>
-        public static CodeResultJson RevertCodeRelease(string accessToken, int timeOut = Config.TIME_OUT)
+        public static CodeResultJson RevertCodeRelease(string accessToken, string appVersion, int timeOut = Config.TIME_OUT)
         {
-            var url = string.Format(Config.ApiMpHost + "/wxa/revertcoderelease?access_token={0}", accessToken.AsUrlData());
+            var url = string.Format(Config.ApiMpHost + "/wxa/revertcoderelease?access_token={0}&app_version={1}", accessToken.AsUrlData(), appVersion.AsUrlData());
 
             return CommonJsonSend.Send<CodeResultJson>(null, url, null, CommonJsonSendType.GET, timeOut);
         }
@@ -373,7 +383,8 @@ namespace Senparc.Weixin.Open.WxaAPIs
         {
             var url = string.Format(Config.ApiMpHost + "/wxa/speedupaudit?access_token={0}", accessToken.AsUrlData());
 
-            object data = new {
+            object data = new
+            {
                 auditid = auditid
             };
 
@@ -397,6 +408,21 @@ namespace Senparc.Weixin.Open.WxaAPIs
         }
 
 
+        /// <summary>
+        /// 提审素材上传接口
+        /// 文档 https://developers.weixin.qq.com/doc/oplatform/Third-party_Platforms/2.0/api/code/submit_audit.html
+        /// </summary>
+        /// <param name="accessToken"></param>
+        /// <param name="timeOut"></param>
+        /// <returns></returns>
+        public static UploadMediaResult UploadMedia(string accessToken, Stream fileStream, int timeOut = Config.TIME_OUT)
+        {
+            var url = string.Format(Config.ApiMpHost + "/wxa/uploadmedia?access_token={0}", accessToken.AsUrlData());
+
+            fileStream.Seek(0, SeekOrigin.Begin);
+
+            return CO2NET.HttpUtility.Post.PostGetJson<UploadMediaResult>(CommonDI.CommonSP, url, null, fileStream, timeOut: timeOut);
+        }
         #endregion
 
 
@@ -438,7 +464,7 @@ namespace Senparc.Weixin.Open.WxaAPIs
         {
             var url = string.Format(Config.ApiMpHost + "/wxa/get_qrcode?access_token={0}", accessToken.AsUrlData());
 
-            await Get.DownloadAsync(CommonDI.CommonSP,url, stream).ConfigureAwait(false);
+            await Get.DownloadAsync(CommonDI.CommonSP, url, stream).ConfigureAwait(false);
             return new CodeResultJson()
             {
                 errcode = ReturnCode.请求成功
@@ -485,9 +511,11 @@ namespace Senparc.Weixin.Open.WxaAPIs
         /// <param name="feedback_info">反馈内容，至多 200 字</param>
         /// <param name="feedback_stuff">用 | 分割的 media_id 列表，至多 5 张图片, 可以通过新增临时素材接口上传而得到</param>
         /// <param name="ugc_declare">用户生成内容场景（UGC）信息安全声明</param>
+        /// <param name="privacy_api_not_use">用于声明是否不使用“代码中检测出但是未配置的隐私相关接口”</param>
+        /// <param name="order_path">订单中心path</param>
         /// <param name="timeOut"></param>
         /// <returns></returns>
-        public static async Task<GetAuditResultJson> SubmitAuditAsync(string accessToken, List<SubmitAuditPageInfo> item_list, SubmitAuditPreviewInfo preview_info= null, string version_desc = "", string feedback_info = "", string feedback_stuff = "", SubmitAuditUgcDeclareInfo ugc_declare=null, int timeOut = Config.TIME_OUT)
+        public static async Task<GetAuditResultJson> SubmitAuditAsync(string accessToken, List<SubmitAuditPageInfo> item_list, SubmitAuditPreviewInfo preview_info = null, string version_desc = "", string feedback_info = "", string feedback_stuff = "", SubmitAuditUgcDeclareInfo ugc_declare = null, bool privacy_api_not_use = false, string order_path = null, int timeOut = Config.TIME_OUT)
         {
             var url = string.Format(Config.ApiMpHost + "/wxa/submit_audit?access_token={0}", accessToken.AsUrlData());
 
@@ -500,7 +528,9 @@ namespace Senparc.Weixin.Open.WxaAPIs
                 version_desc = version_desc,
                 feedback_info = feedback_info,
                 feedback_stuff = feedback_stuff,
-                ugc_declare = ugc_declare
+                ugc_declare = ugc_declare,
+                privacy_api_not_use = privacy_api_not_use,
+                order_path = order_path
             };
 
             return await CommonJsonSend.SendAsync<GetAuditResultJson>(null, url, data, CommonJsonSendType.POST, timeOut).ConfigureAwait(false);
@@ -547,7 +577,7 @@ namespace Senparc.Weixin.Open.WxaAPIs
 
             return await CommonJsonSend.SendAsync<GetAuditResultJson>(null, url, data, CommonJsonSendType.GET, timeOut).ConfigureAwait(false);
         }
-		
+
         /// <summary>
         /// 小程序审核撤回
         /// 注意：单个帐号每天审核撤回次数最多不超过 1 次，一个月不超过 10 次
@@ -561,7 +591,7 @@ namespace Senparc.Weixin.Open.WxaAPIs
             object data = new { };
             return await CommonJsonSend.SendAsync<CodeResultJson>(null, url, data, CommonJsonSendType.GET, timeOut).ConfigureAwait(false);
         }
-		
+
         /// <summary>
         /// 发布已通过审核的小程序
         /// </summary>
@@ -608,9 +638,9 @@ namespace Senparc.Weixin.Open.WxaAPIs
         /// <param name="accessToken">从第三方平台获取到的该小程序授权</param>
         /// <param name="timeOut"></param>
         /// <returns></returns>
-        public static async Task<CodeResultJson> RevertCodeReleaseAsync(string accessToken, int timeOut = Config.TIME_OUT)
+        public static async Task<CodeResultJson> RevertCodeReleaseAsync(string accessToken, string appVersion, int timeOut = Config.TIME_OUT)
         {
-            var url = string.Format(Config.ApiMpHost + "/wxa/revertcoderelease?access_token={0}", accessToken.AsUrlData());
+            var url = string.Format(Config.ApiMpHost + "/wxa/revertcoderelease?access_token={0}&app_version={1}", accessToken.AsUrlData(), appVersion.AsUrlData());
 
             return await CommonJsonSend.SendAsync<CodeResultJson>(null, url, null, CommonJsonSendType.GET, timeOut).ConfigureAwait(false);
         }
@@ -741,6 +771,23 @@ namespace Senparc.Weixin.Open.WxaAPIs
             return await Post.PostFileGetJsonAsync<UploadMediaResult>(CommonDI.CommonSP, url, null, fileDictionary, null, timeOut: timeOut).ConfigureAwait(false);
         }
 
+        /// <summary>
+        /// 提审素材上传接口
+        /// 文档 https://developers.weixin.qq.com/doc/oplatform/Third-party_Platforms/2.0/api/code/submit_audit.html
+        /// </summary>
+        /// <param name="accessToken"></param>
+        /// <param name="file"></param>
+        /// <param name="timeOut"></param>
+        /// <returns></returns>
+        public static async Task<UploadMediaResult> UploadMediaAsync(string accessToken, Stream fileStream, int timeOut = Config.TIME_OUT)
+        {
+            var url = string.Format(Config.ApiMpHost + "/wxa/uploadmedia?access_token={0}", accessToken.AsUrlData());
+
+            fileStream.Seek(0, SeekOrigin.Begin);
+            return await CO2NET.HttpUtility.Post.PostGetJsonAsync<UploadMediaResult>(CommonDI.CommonSP, url, null, fileStream, timeOut: timeOut).ConfigureAwait(false);
+        }
+
         #endregion
     }
 }
+

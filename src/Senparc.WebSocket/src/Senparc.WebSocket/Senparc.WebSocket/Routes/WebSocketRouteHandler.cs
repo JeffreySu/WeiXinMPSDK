@@ -1,5 +1,5 @@
 ﻿/*----------------------------------------------------------------
-    Copyright (C) 2022 Senparc
+    Copyright (C) 2026 Senparc
 
     文件名：WebSocketRouteHandler.cs
     文件功能描述：WebSocketRouteHandler，处理WebSocket请求
@@ -42,3 +42,4 @@ namespace Senparc.WebSocket
     }
 #endif
 }
+

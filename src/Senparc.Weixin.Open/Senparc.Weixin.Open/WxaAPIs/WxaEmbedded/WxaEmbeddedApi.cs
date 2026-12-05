@@ -1,7 +1,7 @@
 ﻿#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
-Copyright 2022 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
+Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
 except in compliance with the License. You may obtain a copy of the License at
@@ -19,13 +19,16 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
-    Copyright (C) 2022 Senparc
-  
+    Copyright (C) 2026 Senparc
+
     文件名：WxaEmbeddedApi.cs
     文件功能描述：半屏小程序管理接口
-    
-    
+
+
     创建标识：mc7246 - 20220706
+
+    修改标识：Senparc - 20260724
+    修改描述：v4.24.4 补齐开放平台基础管理、流量主代运营和微信云托管接口
 
 ----------------------------------------------------------------*/
 
@@ -151,7 +154,7 @@ namespace Senparc.Weixin.Open.WxaAPIs
         /// <returns></returns>
         public static WxJsonResult SetAuthorize(string accessToken, int flag)
         {
-            var url = $"{Config.ApiMpHost}/wxaapi/wxaembedded/get_own_list?access_token={accessToken.AsUrlData()}";
+            var url = $"{Config.ApiMpHost}/wxaapi/wxaembedded/set_authorize?access_token={accessToken.AsUrlData()}";
 
             var data = new
             {
@@ -268,7 +271,7 @@ namespace Senparc.Weixin.Open.WxaAPIs
         /// <returns></returns>
         public static async Task<WxJsonResult> SetAuthorizeAsync(string accessToken, int flag)
         {
-            var url = $"{Config.ApiMpHost}/wxaapi/wxaembedded/get_own_list?access_token={accessToken.AsUrlData()}";
+            var url = $"{Config.ApiMpHost}/wxaapi/wxaembedded/set_authorize?access_token={accessToken.AsUrlData()}";
 
             var data = new
             {

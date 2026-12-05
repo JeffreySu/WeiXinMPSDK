@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>2026.10.24</Version>
+    <Version>2026.12.4</Version>
     <LangVersion>10.0</LangVersion>
     <AssemblyName>Senparc.Weixin.All</AssemblyName>
     <RootNamespace>Senparc.Weixin.All</RootNamespace>
@@ -120,6 +120,7 @@
 		[2026-09-30] v2026.9.30 Work v3.32.5 修复获取审批申请单详情反序列化异常
 		1、GetApprovalDetailResult_AttendanceDateRange 的 new_begin/new_end 由对象改为 long 时间戳，与官方文档保持一致 / Issue #3339
 		[2026-10-24] v2026.10.24 TenPayV3 v2.6.2 修复订单查询优惠出资字段的数字类型反序列化
+		[2026-12-04] v2026.12.4 Work v3.32.5 标签列表 tagid 改为整数，并兼容数字字符串反序列化（类型变更）
 	</PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>

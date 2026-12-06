@@ -44,7 +44,6 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20180618
     修改描述：v5.0.1 引入 Senparc.CO2NET v0.1.1，BrowserUtility.GetUserAgent() 返回原始字符串，不再返回大写
 
-
     修改标识：Senparc - 20261206
     修改描述：v1.7.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/

@@ -55,7 +55,6 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20201013
     修改描述：v1.2.0 CreateMd5Sign() 方法提供企业微信签名方法
 
-
     修改标识：Senparc - 20261206
     修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/

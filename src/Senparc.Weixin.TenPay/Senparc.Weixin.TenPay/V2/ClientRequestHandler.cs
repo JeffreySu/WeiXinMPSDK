@@ -15,10 +15,18 @@ and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
+----------------------------------------------------------------*/
+#endregion Apache License Version 2.0
+
+/*----------------------------------------------------------------
+    文件名：ClientRequestHandler.cs
+    文件功能描述：ClientRequestHandler.cs 的微信相关功能实现
+
+    创建标识：Senparc - 20140807
+
     修改标识：Senparc - 20261206
     修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
-#endregion Apache License Version 2.0
 
 using System;
 using System.Collections;

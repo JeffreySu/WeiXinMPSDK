@@ -71,7 +71,6 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20211207
     修改描述：v16.17.2 优化永久素材上传接口，提供素材类型枚举：UploadForeverMediaType
 
-
     修改标识：Senparc - 20261206
     修改描述：v16.26.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/

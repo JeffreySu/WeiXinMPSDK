@@ -29,7 +29,6 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20250820
     修改描述：1.5.0.1-preview.3 优化 ApiItemList 的缓存
 
-
     修改标识：Senparc - 20261206
     修改描述：v1.7.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/

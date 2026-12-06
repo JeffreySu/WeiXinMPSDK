@@ -20,5 +20,5 @@ namespace Senparc.Weixin.Sample.CommonService.CustomMessageHandler
             return Task.FromResult<IResponseMessageBase>(null);
         }
     }
-    #endif
 }
+#endif

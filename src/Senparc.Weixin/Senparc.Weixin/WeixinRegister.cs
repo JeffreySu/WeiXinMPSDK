@@ -29,7 +29,6 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20180516
     修改描述：优化 RegisterService
 
-
     修改标识：Senparc - 20180607
     修改描述：Register 改名为 WeixinRegister
 

@@ -38,7 +38,6 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260725
     修改描述：v1.19.0 提取同步/异步共享请求与响应逻辑
 
-
     修改标识：Senparc - 20261206
     修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/

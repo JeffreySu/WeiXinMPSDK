@@ -33,7 +33,6 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260726
     修改描述：v1.19.0 使用 System.Text.Json 源生成元数据序列化 H5 支付场景参数；增强微信支付请求模型的 Native AOT 序列化兼容能力
 
-
     修改标识：Senparc - 20261206
     修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/

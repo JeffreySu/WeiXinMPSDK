@@ -32,7 +32,6 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20161219
     修改描述：v4.11.2 修改SideInWeixinBrowser判断逻辑
 
-
     修改标识：Senparc - 20261206
     修改描述：v7.18.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/

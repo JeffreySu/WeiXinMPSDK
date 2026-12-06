@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>1.2.4</Version>
+    <Version>1.3.0</Version>
     <AssemblyName>Senparc.WebSocket</AssemblyName>
     <RootNamespace>Senparc.WebSocket</RootNamespace>
     <GeneratePackageOnBuild Condition=" '$(Configuration)' == 'Release' ">true</GeneratePackageOnBuild>
@@ -53,6 +53,8 @@
 		[2026-07-31] v1.2.4 升级 CO2NET 基础依赖
 		1、升级 Senparc.CO2NET 至 4.2.0
 		2、同步 WebSocket 模块与新版基础组件的兼容能力
+		[2026-12-06] v1.3.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
+		1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
     </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>

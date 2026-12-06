@@ -14,17 +14,16 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
-  
+
     文件名：WorkRedPackApi.cs
     文件功能描述：企业红包接口
-    
-    
+
+
     创建标识：Senparc - 20170925
 
     修改标识：Senparc - 20181226
@@ -39,6 +38,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260725
     修改描述：v1.19.0 提取同步/异步共享请求与响应逻辑
 
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;

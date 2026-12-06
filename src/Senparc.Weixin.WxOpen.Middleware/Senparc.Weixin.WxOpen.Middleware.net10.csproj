@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>1.5.7</Version>
+    <Version>1.6.0</Version>
     <AssemblyName>Senparc.Weixin.WxOpen.Middleware</AssemblyName>
     <RootNamespace>Senparc.Weixin.WxOpen.Middleware</RootNamespace>
     <GeneratePackageOnBuild Condition=" '$(Configuration)' == 'Release' ">true</GeneratePackageOnBuild>
@@ -35,6 +35,8 @@
 			2、其他现代目标显式锁定 System.Security.Cryptography.Xml 8.0.4
 			[2026-07-31] v1.5.6 Dependency update from Senparc.Weixin.WxOpen to 3.28.2 and Senparc.Weixin to 6.25.1
 			[2026-08-05] v1.5.7 Dependency update from Senparc.Weixin.WxOpen to 3.28.3
+			[2026-12-06] v1.6.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
+			1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
     </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
     <PackageId>Senparc.Weixin.WxOpen.Middleware</PackageId>

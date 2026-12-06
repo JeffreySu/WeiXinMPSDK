@@ -14,19 +14,18 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
- 
+
     文件名：TenPayV3Util.cs
     文件功能描述：微信支付V3配置文件
-    
-    
+
+
     创建标识：Senparc - 20150211
-    
+
     修改标识：Senparc - 20150303
     修改描述：整理接口
 
@@ -36,13 +35,16 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20170516
     修改描述：v14.4.8 1、完善TenPayLibV3.GetNoncestr()方法
                       2、优化BuildRandomStr()方法
-             
+
     修改标识：Senparc - 20170522
     修改描述：v14.4.9 修改TenPayUtil.GetNoncestr()方法，将编码由GBK改为UTF8
 
     修改标识：Senparc - 20180331
     修改描述：v14.4.9 修改TenPayUtil.GetNoncestr()方法，将编码由GBK改为UTF8
 
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;

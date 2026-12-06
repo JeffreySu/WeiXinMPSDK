@@ -14,7 +14,6 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
@@ -30,6 +29,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20191007
     修改描述：AddSenparcWeixinServices() 方法自动包含 AddSenparcGlobalServices() 注册过程
 
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.7.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using Microsoft.Extensions.Configuration;
@@ -89,7 +91,7 @@ namespace Senparc.Weixin.AspNet.RegisterServices
             //这样可以避免阻塞主线程，提升启动性能
             var weixinSettingSection = configuration.GetSection("SenparcWeixinSetting");
             var tenPayV3Section = weixinSettingSection.GetSection("TenpayV3Setting");
-            
+
             //检查是否配置了 TenPay 证书
             var certPath = tenPayV3Section["TenPayV3_CertPath"];
             if (!string.IsNullOrEmpty(certPath))
@@ -97,10 +99,10 @@ namespace Senparc.Weixin.AspNet.RegisterServices
                 var certSecret = tenPayV3Section["TenPayV3_CertSecret"];
                 var mchId = tenPayV3Section["TenPayV3_MchId"];
                 var subMchId = tenPayV3Section["TenPayV3_SubMchId"];
-                
+
                 // 生成 key（与 TenPayHelper.GetRegisterKey 逻辑一致）
                 var key = TenPayHelper.GetRegisterKey(mchId, subMchId);
-                
+
                 //注册证书 HttpClient
                 services.AddCertHttpClient(key, certSecret, certPath, env);
             }

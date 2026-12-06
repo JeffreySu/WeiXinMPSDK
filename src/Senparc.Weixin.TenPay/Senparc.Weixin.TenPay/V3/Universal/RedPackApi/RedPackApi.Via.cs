@@ -14,13 +14,12 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
-  
+
     文件名：RedPackApi.Via.cs
     文件功能描述：RedPackApi.cs 的部分类，用于存放服务商的接口
 
@@ -36,6 +35,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260718
     修改描述：v1.18.3 统一红包请求资源释放与证书处理
 
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using Senparc.Weixin.TenPay;

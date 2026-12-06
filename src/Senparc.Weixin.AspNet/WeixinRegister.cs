@@ -14,17 +14,16 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
-    
+
     文件名：FreePublishGetArticleResultJson.cs
     文件功能描述：获取已发布文章 返回结果
 
-    
+
     创建标识：Senparc - 20200105
 
     修改标识：Senparc - 20220224
@@ -36,6 +35,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20240629
     修改描述：v1.2.3 UseSenparcWeixin() 方法添加 useSenparcWeixin 参数，用于指定是否自动执行 register.UseSenparcWeixin() 方法
 
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.7.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 

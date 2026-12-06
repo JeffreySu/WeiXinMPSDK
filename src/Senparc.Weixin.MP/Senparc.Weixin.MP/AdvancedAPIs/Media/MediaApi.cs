@@ -14,7 +14,6 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
@@ -41,13 +40,13 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
     修改标识：Senparc - 20150407
     修改描述：上传永久视频接口修改
-    
+
     修改标识：Senparc - 20160703
     修改描述：修改接口http为https
- 
+
     修改标识：Senparc - 20160719
     修改描述：增加其接口的异步方法
-   
+
     修改标识：Senparc - 20170305
     修改描述：v14.3.131 为MediaApi.Get()方法提供ApiHandlerWapper.TryCommonApi()方法支持，可以传入AppId
 
@@ -72,6 +71,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20211207
     修改描述：v16.17.2 优化永久素材上传接口，提供素材类型枚举：UploadForeverMediaType
 
+
+    修改标识：Senparc - 20261206
+    修改描述：v16.26.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 /*

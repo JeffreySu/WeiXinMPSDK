@@ -14,7 +14,6 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
@@ -41,9 +40,12 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
     修改标识：Senparc - 20180917
     修改描述：v6.1.1 还原上一个版本 v6.0.4 的修改
-    
+
     修改标识：Senparc - 20190123
     修改描述：v6.3.6 支持在子程序环境下获取 OAuth 回调地址
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.7.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;

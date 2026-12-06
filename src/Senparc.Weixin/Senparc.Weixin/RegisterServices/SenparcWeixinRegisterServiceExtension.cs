@@ -14,7 +14,6 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
@@ -36,6 +35,8 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260523
     修改描述：补充更新日志，完善文件头修改记录
 
+    修改标识：Senparc - 20261206
+    修改描述：v6.26.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using Microsoft.Extensions.Configuration;
@@ -92,7 +93,7 @@ namespace Senparc.Weixin.RegisterServices
                 //直接从 Configuration 读取设置，不需要构建 ServiceProvider
                 var weixinSettingSection = configuration.GetSection("SenparcWeixinSetting");
                 var tenPayV3Section = weixinSettingSection.GetSection("TenpayV3Setting");
-                
+
                 //检查是否配置了 TenPay 证书
                 var certPath = tenPayV3Section["TenPayV3_CertPath"];
                 if (!string.IsNullOrEmpty(certPath))
@@ -100,10 +101,10 @@ namespace Senparc.Weixin.RegisterServices
                     var certSecret = tenPayV3Section["TenPayV3_CertSecret"];
                     var mchId = tenPayV3Section["TenPayV3_MchId"];
                     var subMchId = tenPayV3Section["TenPayV3_SubMchId"];
-                    
+
                     // 生成 key（与 TenPayHelper.GetRegisterKey 逻辑一致）
                     var key = TenPayHelper.GetRegisterKey(mchId, subMchId);
-                    
+
                     //注册证书 HttpClient
                     services.AddCertHttpClient(key, certSecret, certPath);
                 }
@@ -211,7 +212,7 @@ namespace Senparc.Weixin.RegisterServices
                             // .NET 9.0 兼容性改进：使用更灵活的证书加载标志
                             // MachineKeySet 在某些平台上可能失败，添加 Exportable 标志以提高兼容性
                             X509KeyStorageFlags storageFlags;
-                            
+
                             // .NET 9.0+: 使用更兼容的标志组合
                             // Exportable 允许私钥导出，提高跨平台兼容性
                             // DefaultKeySet 让系统选择合适的密钥存储位置
@@ -221,7 +222,7 @@ namespace Senparc.Weixin.RegisterServices
                                 // 仅在 Windows 上使用 MachineKeySet
                                 storageFlags |= X509KeyStorageFlags.MachineKeySet;
                             }
-                            
+
                             var cert = new X509Certificate2(certPath, certPassword, storageFlags);
                             var checkValidationResult = false;
                             //serviceCollection.AddHttpClient<SenparcHttpClient>(certName)
@@ -235,7 +236,7 @@ namespace Senparc.Weixin.RegisterServices
                                         // .NET 9.0+ 兼容性改进：
                                         // 1. 显式支持 TLS 1.2 和 TLS 1.3
                                         httpClientHandler.SslProtocols = System.Security.Authentication.SslProtocols.Tls12 | System.Security.Authentication.SslProtocols.Tls13;
-                                        
+
                                         // 2. 确保证书选择回调正确处理客户端证书
                                         httpClientHandler.ClientCertificateOptions = System.Net.Http.ClientCertificateOption.Manual;
 

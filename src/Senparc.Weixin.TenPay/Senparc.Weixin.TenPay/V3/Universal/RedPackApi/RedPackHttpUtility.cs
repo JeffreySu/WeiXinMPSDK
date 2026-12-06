@@ -12,7 +12,6 @@
 
     修改标识：Senparc - 20260725
     修改描述：v1.19.0 增加红包证书请求的异步执行与取消传播
-
 ----------------------------------------------------------------*/
 
 #region Apache License Version 2.0
@@ -32,6 +31,9 @@ and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 

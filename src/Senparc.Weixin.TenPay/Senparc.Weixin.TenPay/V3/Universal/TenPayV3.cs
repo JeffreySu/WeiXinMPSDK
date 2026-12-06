@@ -14,19 +14,18 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
- 
+
     文件名：TenPayV3.cs
     文件功能描述：微信支付V3接口
-    
-    
+
+
     创建标识：Senparc - 20140807
-    
+
     修改标识：Senparc - 20150303
     修改描述：整理接口
 
@@ -35,7 +34,7 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
     修改标识：Senparc - 20160720
     修改描述：增加其接口的异步方法
-              
+
     修改标识：Senparc - 20161202
     修改描述：v14.3.109 命名空间由Senparc.Weixin.MP.AdvancedAPIs改为Senparc.Weixin.MP.TenPayLibV3
 
@@ -68,17 +67,17 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
     修改标识：Senparc - 20170215
     修改描述：v14.3.126 增加 DownloadBill和DownloadBillAsync方法重载
-    
+
     修改标识：Senparc - 20170508
     修改描述：v14.4.6 1、修复企业付款接口无法指定证书的问题（TenpayV3.Transfers）
                       2、添加CertPost()及配套异步方法
-    
+
     修改标识：Senparc - 20170815
     修改描述：v14.4.6 增加 ReverseAsync 方法重载
-    
+
     修改标识：Senparc - 20170815
     修改描述：v14.6.1 撤销订单接口（TenPayV3.Reverse()）添加证书设置
-        
+
     修改标识：Senparc - 20170916
     修改描述：v14.7.0 TenPayV3的接口添加对 UseSandBoxPay 的判断，可以自动使用沙箱
 
@@ -90,7 +89,7 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
     修改标识：Senparc - 20190521
     修改描述：v1.4.0 .NET Core 添加多证书注册功能
- 
+
     修改标识：hesi815 - 20200318
     修改描述：v1.5.401 实现分账接口，添加方法：MultiProfitSharing()、ProfitSharingFinish()、ProfitSharingAddReceiver()、ProfitSharingRemoveReceiver()、ProfitSharingQuery()
 
@@ -100,6 +99,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260725
     修改描述：v1.19.0 新增企业付款异步入口并确定性释放证书与请求流
 
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 /*

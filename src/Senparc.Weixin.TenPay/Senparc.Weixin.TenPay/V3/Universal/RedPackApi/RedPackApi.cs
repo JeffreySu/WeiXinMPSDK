@@ -14,17 +14,16 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
-  
+
     文件名：RedPackApi.cs
     文件功能描述：普通红包发送和红包查询Api（暂缺裂变红包发送）
-    
-    
+
+
     创建标识：Yu XiaoChou - 20160107
 
     修改标识：Senparc - 20161024
@@ -61,6 +60,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260718
     修改描述：v1.18.3 通过资源安全 HTTP 辅助类执行红包请求
 
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;
@@ -383,7 +385,7 @@ PROCESSING	请求已受理，请稍后使用原单号查询发放结果	二十�
             packageReqHandler.SetParameter("wishing", wishingWord);               //红包祝福语
             packageReqHandler.SetParameter("act_name", actionName);   //活动名称
             packageReqHandler.SetParameter("remark", remark);   //备注信息
-            
+
             //比普通红包多的部分
             if (scene.HasValue)
             {

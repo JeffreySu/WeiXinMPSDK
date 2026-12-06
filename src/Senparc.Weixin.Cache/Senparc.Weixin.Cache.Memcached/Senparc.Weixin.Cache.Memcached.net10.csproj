@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>2.19.6</Version>
+    <Version>2.20.0</Version>
     <AssemblyName>Senparc.Weixin.Cache.Memcached</AssemblyName>
     <RootNamespace>Senparc.Weixin.Cache.Memcached</RootNamespace>
     <Description>
@@ -66,6 +66,8 @@
 			2、保持微信缓存接口与最新 Memcached 实现兼容
 			3、显式锁定 Newtonsoft.Json 13.0.4
 			[2026-07-31] v2.19.6 Dependency update from Senparc.Weixin to 6.25.1
+			[2026-12-06] v2.20.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
+			1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
     </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
     <!--<Product>Senparc.Weixin.Cache.Memcached.dll</Product>-->

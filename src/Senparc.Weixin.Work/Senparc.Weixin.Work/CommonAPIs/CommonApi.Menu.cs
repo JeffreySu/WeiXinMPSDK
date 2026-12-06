@@ -1,15 +1,15 @@
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
-    
+
     文件名：CommonApi.Menu.cs
     文件功能描述：自定义菜单API
-    
-    
+
+
     创建标识：Senparc - 20150313
-    
+
     修改标识：Senparc - 20150313
     修改描述：整理接口
- 
+
     修改标识：Senparc - 20150313
     修改描述：开放代理请求超时时间
 
@@ -22,6 +22,8 @@
     修改标识：Senparc - 20220306
     修改描述：添加 CreateMenuAsync() 异步方法
 
+    修改标识：Senparc - 20261206
+    修改描述：v3.33.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 /*
@@ -468,7 +470,7 @@ namespace Senparc.Weixin.Work.CommonAPIs
             return await ApiHandlerWapper.TryCommonApiAsync(async accessToken =>
             {
                 var urlFormat = string.Format(Config.ApiWorkHost + "/cgi-bin/menu/create?access_token={0}&agentid={1}", accessToken.AsUrlData(), agentId);
-                
+
                 return await CommonJsonSend.SendAsync<WorkJsonResult>(accessToken, urlFormat, buttonData, CommonJsonSendType.POST, timeOut: timeOut);
 
             }, accessTokenOrAppKey);

@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <LangVersion>12.0</LangVersion>
-    <Version>1.20.1</Version>
+    <Version>1.21.0</Version>
     <AssemblyName>Senparc.Weixin.TenPay</AssemblyName>
     <RootNamespace>Senparc.Weixin.TenPay</RootNamespace>
     <GeneratePackageOnBuild Condition=" '$(Configuration)' == 'Release' ">true</GeneratePackageOnBuild>
@@ -73,6 +73,8 @@
             [2026-07-31] v1.20.1 升级 CO2NET AspNet 依赖
             1、升级 Senparc.CO2NET.AspNet 至 2.1.4
             2、同步 Senparc.Weixin 6.25.1 并保持微信支付 V2 Web 适配兼容性
+            [2026-12-06] v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
+            1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
     </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>

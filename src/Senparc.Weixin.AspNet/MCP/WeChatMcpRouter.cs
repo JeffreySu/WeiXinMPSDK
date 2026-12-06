@@ -14,22 +14,24 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
-    
+
     文件名：WeChatMcpRouter.cs
     文件功能描述：微信 McpRouter
-    
-    
+
+
     创建标识：Senparc - 20250814
-  
+
     修改标识：Senparc - 20250820
     修改描述：1.5.0.1-preview.3 优化 ApiItemList 的缓存
 
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.7.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 
@@ -99,7 +101,7 @@ namespace Senparc.Weixin.AspNet.MCP
         {
 
             var items = await GetApiItems();
-            
+
             var apiItems = items
                                 .Where(z => z.Category == platformName)
                                 .Select(z => z.FullMethodName.Substring(0, z.FullMethodName.LastIndexOf(".")))

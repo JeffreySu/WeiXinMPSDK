@@ -6,10 +6,10 @@
 
 
     创建标识：Senparc - 20170509
-    
+
     修改标识：Senparc - 20170509
     修改描述：v4.5.0 添加SenparcOAuthAttribute，自动进行OAuth授权
-    
+
     修改标识：Senparc - 20181226
     修改描述：v7.2.2 修改 DateTime 为 DateTimeOffset
 
@@ -17,6 +17,8 @@
     修改描述：v7.2.8 升级 OAuth 重定向功能，改为永久重定向（301)
 
 
+    修改标识：Senparc - 20261206
+    修改描述：v7.18.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;

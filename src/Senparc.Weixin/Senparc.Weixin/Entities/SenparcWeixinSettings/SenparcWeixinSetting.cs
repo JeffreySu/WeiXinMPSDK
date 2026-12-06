@@ -1,15 +1,15 @@
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
-    
+
     文件名：SenparcWeixinSetting.cs
     文件功能描述：Senparc.Weixin JSON 配置
-    
-    
+
+
     创建标识：Senparc - 20170302
 
     修改标识：Senparc - 20180622
     修改描述：v5.0.3.1 SenparcWeixinSetting 添加 Cache_Memcached_Configuration 属性
-    
+
     修改标识：Senparc - 20180622
     修改描述：v5.0.6.2 WeixinRegister.UseSenparcWeixin() 方法去除 isDebug 参数，提供扩展缓存自动扫描添加功能
 
@@ -25,6 +25,8 @@
     修改标识：Senparc - 20191004
     修改描述：添加 SenparcWeixinSetting.MpSetting 等一系列属性，用于快速筛选（限定）不同模块的指定参数
 
+    修改标识：Senparc - 20261206
+    修改描述：v6.26.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;

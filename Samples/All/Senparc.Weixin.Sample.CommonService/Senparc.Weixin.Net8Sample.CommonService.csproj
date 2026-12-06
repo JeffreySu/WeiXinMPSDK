@@ -10,6 +10,8 @@
     </PropertyGroup>
     <ItemGroup>
         <Compile Remove="Properties\**" />
+        <Compile Remove="AI\MessageHandlers\CustomMessageHandler_AI.cs" />
+        <Compile Remove="AI\MessageHandlers\ChatStore.cs" />
         <EmbeddedResource Remove="Properties\**" />
         <None Remove="Properties\**" />
     </ItemGroup>
@@ -21,19 +23,18 @@
         <PackageReference Include="Senparc.AI.Kernel" Version="0.29.0" />
         <PackageReference Include="Senparc.NeuChar" Version="3.0.0" />
         <PackageReference Include="Microsoft.AspNetCore.SignalR" Version="1.1.0" />
+        <PackageReference Include="Senparc.WebSocket" Version="1.2.1" />
+        <PackageReference Include="Senparc.Weixin.Cache.Memcached" Version="2.19.3" />
+        <PackageReference Include="Senparc.Weixin.Cache.Redis" Version="2.21.3" />
+        <PackageReference Include="Senparc.Weixin.MP" Version="16.25.0" />
+        <PackageReference Include="Senparc.Weixin.Open" Version="4.24.3" />
+        <PackageReference Include="Senparc.Weixin.TenPay" Version="1.18.3" />
+        <PackageReference Include="Senparc.Weixin.Work" Version="3.32.0" />
+        <PackageReference Include="Senparc.Weixin.WxOpen" Version="3.28.0" />
         <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
         <PackageReference Include="System.Diagnostics.FileVersionInfo" Version="4.3.0" />
         <PackageReference Include="ZXing.Net" Version="0.16.9" />
     </ItemGroup>
     <ItemGroup>
-        <ProjectReference Include="..\..\..\src\Senparc.WebSocket\src\Senparc.WebSocket\Senparc.WebSocket\Senparc.WebSocket.net8.csproj" />
-        <ProjectReference Include="..\..\..\src\Senparc.Weixin.Cache\Senparc.Weixin.Cache.Memcached\Senparc.Weixin.Cache.Memcached.net8.csproj" />
-        <ProjectReference Include="..\..\..\src\Senparc.Weixin.Cache\Senparc.Weixin.Cache.Redis\Senparc.Weixin.Cache.Redis.net8.csproj" />
-        <ProjectReference Include="..\..\..\src\Senparc.Weixin.MP\Senparc.Weixin.MP\Senparc.Weixin.MP.net8.csproj" />
-        <ProjectReference Include="..\..\..\src\Senparc.Weixin.Open\Senparc.Weixin.Open\Senparc.Weixin.Open.net8.csproj" />
-        <ProjectReference Include="..\..\..\src\Senparc.Weixin.TenPay\Senparc.Weixin.TenPay\Senparc.Weixin.TenPay.net8.csproj" />
-        <ProjectReference Include="..\..\..\src\Senparc.Weixin.Work\Senparc.Weixin.Work\Senparc.Weixin.Work.net8.csproj" />
-        <ProjectReference Include="..\..\..\src\Senparc.Weixin.WxOpen\src\Senparc.Weixin.WxOpen\Senparc.Weixin.WxOpen\Senparc.Weixin.WxOpen.net8.csproj" />
-        <ProjectReference Include="..\..\..\src\Senparc.Weixin\Senparc.Weixin\Senparc.Weixin.net8.csproj" />
     </ItemGroup>
 </Project>

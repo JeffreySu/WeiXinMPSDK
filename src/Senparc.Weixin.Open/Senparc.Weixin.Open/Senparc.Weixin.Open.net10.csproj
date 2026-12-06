@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>4.24.6</Version>
+    <Version>4.25.0</Version>
     <AssemblyName>Senparc.Weixin.Open</AssemblyName>
     <RootNamespace>Senparc.Weixin.Open</RootNamespace>
     <GeneratePackageOnBuild Condition=" '$(Configuration)' == 'Release' ">true</GeneratePackageOnBuild>
@@ -223,6 +223,8 @@
 		8、补齐当前官方目录的授权方选项、开放平台账号绑定状态及二维码校验文件接口
 		[2026-07-31] v4.24.5 Dependency update from Senparc.Weixin to 6.25.1
 		[2026-10-24] v4.24.6 修复开放平台接口枚举字符串响应反序列化并保持原有数字输出
+		[2026-12-06] v4.25.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
+		1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
     </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>

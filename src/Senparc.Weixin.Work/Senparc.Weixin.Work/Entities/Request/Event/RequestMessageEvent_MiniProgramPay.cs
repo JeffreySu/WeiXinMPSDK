@@ -58,15 +58,10 @@ namespace Senparc.Weixin.Work.Entities
 
         /// <summary>
         /// 使用“对外收款”应用回调配置中的 EncodingAESKey 解密业务资源。
-        /// .NET Framework 与 netstandard2.0 不提供平台 AES-GCM 实现，将抛出
-        /// <see cref="PlatformNotSupportedException"/>；这些目标仍可接收完整加密通知模型。
+        /// .NET 10 使用平台 AES-GCM 实现解密业务资源。
         /// </summary>
         public string DecryptResource(string encodingAesKey)
         {
-#if NET462 || NETSTANDARD2_0
-            throw new PlatformNotSupportedException(
-                "当前目标框架不提供 AES-GCM。请在 netstandard2.1、netcoreapp3.1 或更新目标中解密通知资源。");
-#else
             if (string.IsNullOrEmpty(encodingAesKey) || encodingAesKey.Length != 43)
             {
                 throw new ArgumentException("EncodingAESKey 必须为 43 个字符。", nameof(encodingAesKey));
@@ -100,11 +95,7 @@ namespace Senparc.Weixin.Work.Entities
             {
                 var nonce = Encoding.UTF8.GetBytes(resource.nonce);
                 var associatedData = Encoding.UTF8.GetBytes(resource.associated_data ?? string.Empty);
-#if NET8_0_OR_GREATER
                 using (var aesGcm = new AesGcm(key, tagSize))
-#else
-                using (var aesGcm = new AesGcm(key))
-#endif
                 {
                     aesGcm.Decrypt(nonce, ciphertext, tag, plaintext, associatedData);
                 }
@@ -119,7 +110,6 @@ namespace Senparc.Weixin.Work.Entities
                 CryptographicOperations.ZeroMemory(tag);
                 CryptographicOperations.ZeroMemory(plaintext);
             }
-#endif
         }
 
         /// <summary>解密并反序列化业务资源。</summary>

@@ -27,7 +27,7 @@ namespace Senparc.Weixin.TenPayV3.TenPayHttpClient.Tests
                 var certType = CertType.SM;
                 var result = TenPayCertFactory.GetSigner(certType);
                 Assert.IsInstanceOfType(result, typeof(SM3WithSM2Signer));
-                Assert.AreEqual("SM3-SM2", result.GetAlgorithm());
+                Assert.AreEqual("SM2-WITH-SM3", result.GetAlgorithm());
             }
         }
 

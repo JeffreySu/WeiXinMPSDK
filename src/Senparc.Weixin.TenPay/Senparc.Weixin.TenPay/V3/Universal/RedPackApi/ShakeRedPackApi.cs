@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -46,9 +46,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Xml;
 
-#if !NET462
 using System.Net.Http;
-#endif
 
 namespace Senparc.Weixin.TenPay.V3
 {
@@ -73,15 +71,11 @@ namespace Senparc.Weixin.TenPay.V3
         {
             // .NET 9.0 兼容性改进：使用更灵活的证书加载标志
             X509KeyStorageFlags storageFlags;
-            #if NET9_0_OR_GREATER
             storageFlags = X509KeyStorageFlags.Exportable | X509KeyStorageFlags.PersistKeySet;
             if (System.OperatingSystem.IsWindows())
             {
                 storageFlags |= X509KeyStorageFlags.MachineKeySet;
             }
-            #else
-            storageFlags = X509KeyStorageFlags.PersistKeySet | X509KeyStorageFlags.MachineKeySet;
-            #endif
             return new X509Certificate2(certPath, password, storageFlags);
         }
 

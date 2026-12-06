@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -376,19 +376,11 @@ namespace Senparc.Weixin.MP.AdvancedAPIs
                     hasFormData: false,
                     contentType: "application/json");
 
-#if NET462
-                result.content_type = response?.Result?.ContentType;
-                using (var responseStream = response?.Result?.GetResponseStream())
-                {
-                    responseStream?.CopyTo(stream);
-                }
-#else
                 result.content_type = response?.Result?.Content?.Headers?.ContentType?.ToString();
                 using (var responseStream = response?.Result?.Content?.ReadAsStreamAsync().GetAwaiter().GetResult())
                 {
                     responseStream?.CopyTo(stream);
                 }
-#endif
             }
 
             return result;
@@ -928,16 +920,6 @@ namespace Senparc.Weixin.MP.AdvancedAPIs
                     timeOut: timeOut,
                     contentType: "application/json").ConfigureAwait(false);
 
-#if NET462
-                result.content_type = response?.Result?.ContentType;
-                using (var responseStream = response?.Result?.GetResponseStream())
-                {
-                    if (responseStream != null)
-                    {
-                        await responseStream.CopyToAsync(stream).ConfigureAwait(false);
-                    }
-                }
-#else
                 var httpContent = response?.Result?.Content;
                 result.content_type = httpContent?.Headers?.ContentType?.ToString();
                 if (httpContent != null)
@@ -947,7 +929,6 @@ namespace Senparc.Weixin.MP.AdvancedAPIs
                         await responseStream.CopyToAsync(stream).ConfigureAwait(false);
                     }
                 }
-#endif
             }
 
             return result;

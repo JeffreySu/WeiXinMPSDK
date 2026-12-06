@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -39,15 +39,12 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 ----------------------------------------------------------------*/
 
 
-#if !NET462
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-#if NET8_0_OR_GREATER
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
-#endif
 using Senparc.CO2NET;
 using Senparc.CO2NET.AspNet;
 using Senparc.CO2NET.Cache;
@@ -100,7 +97,6 @@ namespace Senparc.Weixin.AspNet
         }
 
 
-#if NET8_0_OR_GREATER
         #region MCP Router
 
 
@@ -147,8 +143,6 @@ namespace Senparc.Weixin.AspNet
         }
 
         #endregion
-#endif
     }
 }
-#endif
 

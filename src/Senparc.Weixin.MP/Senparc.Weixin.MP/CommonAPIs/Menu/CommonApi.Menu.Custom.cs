@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -68,9 +68,6 @@ using System.Threading.Tasks;
 using Senparc.Weixin.CommonAPIs;
 using Senparc.CO2NET.Helpers;
 
-#if NET462
-using System.Web.Script.Serialization;
-#endif
 
 
 namespace Senparc.Weixin.MP.CommonAPIs
@@ -238,12 +235,7 @@ namespace Senparc.Weixin.MP.CommonAPIs
                 try
                 {
 
-#if NET462
-                    JavaScriptSerializer js = new JavaScriptSerializer();
-                    var jsonResult = js.Deserialize<GetMenuResultFull>(jsonString);
-#else
                     var jsonResult = Newtonsoft.Json.JsonConvert.DeserializeObject<GetMenuResultFull>(jsonString);
-#endif
 
                     if (jsonResult.menu == null || jsonResult.menu.button == null)
                     {

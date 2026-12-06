@@ -1,4 +1,4 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
 
     文件名：MemcachedApplicationBuilderExtensions.cs
@@ -9,7 +9,6 @@
 
 ----------------------------------------------------------------*/
 
-#if !NET462
 using Enyim.Caching;
 using Microsoft.Extensions.Logging;
 using System;
@@ -29,4 +28,3 @@ namespace Microsoft.AspNetCore.Builder
         }
     }
 }
-#endif

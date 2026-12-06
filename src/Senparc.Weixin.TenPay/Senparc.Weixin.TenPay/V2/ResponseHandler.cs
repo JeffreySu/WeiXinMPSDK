@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -42,11 +42,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
 using Senparc.CO2NET.Helpers;
-#if NET462
-using System.Web;
-#else
 using Microsoft.AspNetCore.Http;
-#endif
 
 namespace Senparc.Weixin.TenPay.V2
 {
@@ -95,11 +91,7 @@ namespace Senparc.Weixin.TenPay.V2
         /// </summary>
         protected string Content;
 
-#if NET462
-        private string Charset = "gb2312";
-#else
         private int Charset = 936;
-#endif
 
         /// <summary>
         /// 参与签名的参数列表
@@ -121,43 +113,6 @@ namespace Senparc.Weixin.TenPay.V2
         /// <param name="httpContext"></param>
         public ResponseHandler(HttpContext httpContext)
         {
-#if NET462
-            Parameters = new Hashtable();
-            XmlMap = new Hashtable();
-
-            this.HttpContext = httpContext ?? HttpContext.Current;
-            NameValueCollection collection;
-            //post data
-            if (this.HttpContext.Request.HttpMethod == "POST")
-            {
-                collection = this.HttpContext.Request.Form;
-                foreach (string k in collection)
-                {
-                    string v = (string)collection[k];
-                    this.SetParameter(k, v);
-                }
-            }
-            //query string
-            collection = this.HttpContext.Request.QueryString;
-            foreach (string k in collection)
-            {
-                string v = (string)collection[k];
-                this.SetParameter(k, v);
-            }
-            if (this.HttpContext.Request.InputStream.Length > 0)
-            {
-                XmlDocument xmlDoc = new Senparc.CO2NET.ExtensionEntities.XmlDocument_XxeFixed();
-                xmlDoc.XmlResolver = null;
-                xmlDoc.Load(this.HttpContext.Request.InputStream);
-                XmlNode root = xmlDoc.SelectSingleNode("xml");
-                XmlNodeList xnl = root.ChildNodes;
-
-                foreach (XmlNode xnf in xnl)
-                {
-                    XmlMap.Add(xnf.Name, xnf.InnerText);
-                }
-            }
-#else
             Parameters = new Hashtable();
             XmlMap = new Hashtable();
 
@@ -191,7 +146,6 @@ namespace Senparc.Weixin.TenPay.V2
                     XmlMap.Add(xnf.Name, xnf.InnerText);
                 }
             }
-#endif
 
         }
 
@@ -373,11 +327,7 @@ namespace Senparc.Weixin.TenPay.V2
 
         protected virtual string GetCharset()
         {
-#if NET462
-            return this.HttpContext.Request.ContentEncoding.BodyName;
-#else
             return Encoding.UTF8.WebName;
-#endif
         }
     }
 }

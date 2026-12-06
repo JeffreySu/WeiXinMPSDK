@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -16,12 +16,10 @@ namespace Senparc.Weixin
         {
             get
             {
-#if !NET462
                 if (_commonSP == null)
                 {
                     _commonSP = Senparc.CO2NET.SenparcDI.GetServiceProvider();
                 }
-#endif
                 return _commonSP;
             }
             set

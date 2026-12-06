@@ -29,7 +29,7 @@ namespace Senparc.Weixin.Open.Test
         [TestMethod]
         public void GetRequestEntityTest()
         {
-            var dt = DateTimeHelper.BaseTime.AddTicks(((long)1413192605 + 8 * 60 * 60) * 10000000);
+            var dt = DateTimeOffset.FromUnixTimeSeconds(1413192605);
             {
                 //component_verify_ticket
                 var doc = XDocument.Parse(component_verify_ticketText);

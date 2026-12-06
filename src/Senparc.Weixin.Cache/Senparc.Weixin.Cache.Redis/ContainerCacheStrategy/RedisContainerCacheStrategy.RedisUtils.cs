@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -138,9 +138,6 @@ namespace Senparc.Weixin.Cache.Redis
             _cache.HashSet(cacheKey, value.ToHashEntries());
             //_cache.SetEntry(cacheKey, obj);
 
-#if DEBUG
-            var value1 = _cache.HashGetAll(cacheKey);//正常情况下可以得到 //_cache.GetValue(cacheKey);
-#endif
         }
 
         public void RemoveFromCache(string key)

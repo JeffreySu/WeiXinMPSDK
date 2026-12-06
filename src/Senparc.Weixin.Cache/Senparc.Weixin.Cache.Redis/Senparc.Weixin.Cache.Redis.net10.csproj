@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net462;netstandard2.0;netstandard2.1;netcoreapp3.1;net10.0</TargetFrameworks>
+    <TargetFramework>net10.0</TargetFramework>
     <Version>2.21.5</Version>
     <AssemblyName>Senparc.Weixin.Cache.Redis</AssemblyName>
     <RootNamespace>Senparc.Weixin.Cache.Redis</RootNamespace>
@@ -94,18 +94,6 @@
     <ErrorReport>prompt</ErrorReport>
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net462|AnyCPU'">
-    <OutputPath>..\..\BuildOutPut\</OutputPath>
-    <DocumentationFile>..\..\BuildOutPut\net462\Senparc.Cache.Redis.xml</DocumentationFile>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|netstandard2.0|AnyCPU'">
-    <OutputPath>..\..\BuildOutPut\</OutputPath>
-    <DocumentationFile>..\..\BuildOutPut\netstandard2.0\Senparc.Cache.Redis.xml</DocumentationFile>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|netstandard2.1|AnyCPU'">
-    <OutputPath>..\..\BuildOutPut\</OutputPath>
-    <DocumentationFile>..\..\BuildOutPut\netstandard2.1\Senparc.Cache.Redis.xml</DocumentationFile>
-  </PropertyGroup>
   <ItemGroup>
     <None Include="..\..\Senparc.Weixin\icon.jpg" Pack="true" Visible="false" PackagePath="" />
   </ItemGroup>
@@ -128,10 +116,7 @@
     <!--<PackageReference Include="BinaryFormatter" Version="2.1.4" />-->
     <PackageReference Include="Senparc.CO2NET.Cache.Redis" Version="5.3.0" />
   </ItemGroup>
-  <ItemGroup Condition=" '$(TargetFramework)' == 'net462' ">
-    <!--<PackageReference Include="StackExchange.Redis" Version="1.2.6" />-->
-  </ItemGroup>
-  <!--<ItemGroup Condition=" '$(TargetFramework)' != 'net462'">
+  <!--<ItemGroup>
     <PackageReference Include="StackExchange.Redis" Version="2.0.600" />
   </ItemGroup>-->
   <ItemGroup>

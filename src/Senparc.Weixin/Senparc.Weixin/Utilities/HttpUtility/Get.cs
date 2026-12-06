@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -69,9 +69,6 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Text;
-#if NET462
-using System.Web.Script.Serialization;
-#endif
 using Senparc.Weixin.Entities;
 using Senparc.Weixin.Exceptions;
 using System.Text.RegularExpressions;

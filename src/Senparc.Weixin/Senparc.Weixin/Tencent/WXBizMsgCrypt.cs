@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -281,11 +281,7 @@ namespace Senparc.Weixin.Tencent
             string hash = "";
             try
             {
-#if NET462
-                using (var sha = new SHA1CryptoServiceProvider())
-#else
                 using (var sha = SHA1.Create())
-#endif
                 {
                     enc = new ASCIIEncoding();
                     byte[] dataToHash = enc.GetBytes(raw);

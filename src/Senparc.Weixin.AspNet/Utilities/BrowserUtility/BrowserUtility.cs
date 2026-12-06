@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -51,9 +51,7 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 using System;
 using System.Web;
 
-#if !NET462
 using Microsoft.AspNetCore.Http;
-#endif
 
 namespace Senparc.Weixin.BrowserUtility
 {
@@ -68,11 +66,7 @@ namespace Senparc.Weixin.BrowserUtility
         /// </summary>
         /// <param name="httpContext">HttpContextBase对象</param>
         /// <returns>true：在微信内置浏览器内。false：不在微信内置浏览器内。</returns>
-#if NET462
-        public static bool SideInWeixinBrowser(this HttpContextBase httpContext)
-#else
         public static bool SideInWeixinBrowser(this HttpContext httpContext)
-#endif
         {
             string userAgent = CO2NET.Utilities.BrowserUtility.GetUserAgent(httpContext.Request).ToUpper();
             //判断是否在微信浏览器内部
@@ -87,11 +81,7 @@ namespace Senparc.Weixin.BrowserUtility
         /// </summary>
         /// <param name="httpContext">HttpContextBase对象</param>
         /// <returns>true：在微信内置浏览器内。false：不在微信内置浏览器内。</returns>
-#if NET462
-        public static bool SideInWeixinMiniProgram(this HttpContextBase httpContext)
-#else
         public static bool SideInWeixinMiniProgram(this HttpContext httpContext)
-#endif
         {
             string userAgent = CO2NET.Utilities.BrowserUtility.GetUserAgent(httpContext.Request).ToUpper();
             //判断是否在微信小程序的 web-view 组件内部

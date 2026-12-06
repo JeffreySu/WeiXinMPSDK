@@ -1,4 +1,4 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     文件名：Cryptography.cs
     文件功能描述：加解密算法
     
@@ -122,11 +122,7 @@ namespace Senparc.Weixin.Work.Tencent
         private static String AES_encrypt(String Input, byte[] Iv, byte[] Key)
         {
             SymmetricAlgorithm aes;
-#if NET462
-            aes = new RijndaelManaged();
-#else
             aes = Aes.Create();
-#endif
             using (aes)
             {
                 //秘钥的大小，以位为单位
@@ -154,11 +150,7 @@ namespace Senparc.Weixin.Work.Tencent
         private static String AES_encrypt(byte[] Input, byte[] Iv, byte[] Key)
         {
             SymmetricAlgorithm aes;
-#if NET462
-            aes = new RijndaelManaged();
-#else
             aes = Aes.Create();
-#endif
             using (aes)
             {
                 //秘钥的大小，以位为单位
@@ -229,11 +221,7 @@ namespace Senparc.Weixin.Work.Tencent
         private static byte[] AES_decrypt(String Input, byte[] Iv, byte[] Key)
         {
             SymmetricAlgorithm aes;
-#if NET462
-            aes = new RijndaelManaged();
-#else
             aes = Aes.Create();
-#endif
             using (aes)
             {
                 aes.KeySize = 256;

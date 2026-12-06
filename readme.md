@@ -222,10 +222,9 @@ app.UseMessageHandlerForMp("/WeixinAsync",
 * [📊 项目运营统计](#-项目运营统计)
 * [📎 License](#-license)
 
-本库包含了 .NET Framework/.NET Standard 2.0+/.NET Core 3.1/.NET 6/.NET 7/.NET 8/.NET 10 等多个版本的源代码（核心逻辑完全一致）：
+本仓库的 Senparc.Weixin.* 核心源码、单元测试和 NuGet 发布项目统一以 .NET 10 为目标框架。旧版 .NET Framework / .NET Core Sample 和遗产项目仍保留在对应目录中，但不再作为核心库的构建或发布目标：
 
-* 使用 Visual Studio 2022 打开 Demo（支持所有版本）：.NET 10.0 - [Senparc.Weixin.Sample.Net10.sln](https://github.com/JeffreySu/WeiXinMPSDK/tree/Developer-.NET10/Samples/All/net10-mvc)（包含源码引用推荐）
-* 使用 Visual Studio 2022 打开 Demo（支持所有版本）：.NET 8.0 - [Senparc.Weixin.Sample.Net8.sln](https://github.com/JeffreySu/WeiXinMPSDK/tree/Developer/Samples/All/net8-mvc)（包含源码引用推荐）
+* 推荐使用 .NET CLI 打开并编译 .NET 10 Demo：[Senparc.Weixin.Sample.Net10.sln](https://github.com/JeffreySu/WeiXinMPSDK/tree/Developer-PureNet10/Samples/All/net10-mvc)（包含源码引用）
 * 使用 Visual Studio 2019 或更高版本打开 .NET Framework Demo：[Senparc.Weixin.MP.Sample.Net45.sln](https://github.com/JeffreySu/WeiXinMPSDK/tree/Developer/Samples/All/net45-mvc/)（不包含源码，仅引用类库）
 * 使用 Visual Studio 2019 或更高版本打开命令行 Console Demo（.NET Core）：[Senparc.Weixin.MP.Sample.Consoles.vs2019.sln](https://github.com/JeffreySu/WeiXinMPSDK/tree/Developer/Samples/All/console)
 
@@ -233,24 +232,24 @@ app.UseMessageHandlerForMp("/WeixinAsync",
 
 | # | 模块功能                                            | DLL                                             | Nuget                          | 支持 .NET 版本 
 |---|----------------------------------------------------|-------------------------------------------------|---------------------------------------|--------------------------------------
-| 1| 基础库                                               |Senparc.Weixin.dll                               | [![Senparc.Weixin][1.1]][1.2]<br>[![Senparc.Weixin][nuget-img-base]][nuget-url-base]  |         ![.NET 4.5][net46Y]    ![.NET Standard 2.0/2.1][core20Y]     ![.NET 10.0][net10]  ![.NET 10.0][net10] 
-| 2| 微信公众号 /<br> JSSDK / 摇周边<br> 等等 |Senparc.Weixin.MP.dll                           | [![MP][2.1]][2.2]<br>[![MP][nuget-img-mp]][nuget-url-mp]  |          ![.NET 4.5][net46Y]    ![.NET Standard 2.0/2.1][core20Y]     ![.NET 10.0][net10]  
-| 3| [微信小程序<br>（支持小游戏）<br>（独立项目）](https://github.com/JeffreySu/WxOpen)  |Senparc.Weixin.WxOpen.dll  |  [![WxOpen][9.1]][9.2]<br>[![WxOpen][nuget-img-wxopen]][nuget-url-wxopen] |       ![.NET 4.5][net46Y]  ![.NET Standard 2.0/2.1][core20Y]     ![.NET 10.0][net10]  
-| 4| 微信支付                                             |Senparc.Weixin.TenPay.dll  |  [![TenPay][12.1]][12.2]<br>[![TenPay][nuget-img-tenpay]][nuget-url-tenpay] |       ![.NET 4.5][net46Y]  ![.NET Standard 2.0/2.1][core20Y]     ![.NET 10.0][net10]  
-| 5| 微信支付 V3                                         |Senparc.Weixin.TenPayV3.dll  |  [![TenPayV3][13.1]][13.2]<br>[![TenPay][nuget-img-tenpayv3]][nuget-url-tenpayv3] |       ![.NET 4.5][net46N]  ![.NET Standard 2.0/2.1][core20Y]     ![.NET 10.0][net10]  
-| 6| ASP.NET MVC 扩展<br>               |Senparc.Weixin.MP.MVC.dll                 | [![MP.MVC][3.1]][3.2]<br>[![Mvc][nuget-img-mvc]][nuget-url-mvc] |        ![.NET 4.5][net46Y] ![.NET Standard 2.0/2.1][core20Y]     ![.NET 10.0][net10]  
-| 7| 微信企业号<br>（官方已停更）                                           |Senparc.Weixin.QY.dll                            | [![QY][4.1]][4.2]<br>[![QY][nuget-img-qy]][nuget-url-qy]  |      ![.NET 4.5][net46Y] ![.NET Standard 2.0/2.1][core20Y]     ![.NET 10.0][net10]  
-| 9| 企业微信                                             |Senparc.Weixin.Work.dll                          | [![Work][5.1]][5.2]<br>[![Work][nuget-img-work]][nuget-url-work]  |          ![.NET 4.5][net46Y]    ![.NET Standard 2.0/2.1][core20Y]     ![.NET 10.0][net10]  
-| 9| 微信开放平台                                         |Senparc.Weixin.Open.dll                          | [![Open][6.1]][6.2]<br>[![Open][nuget-img-open]][nuget-url-open]|         ![.NET 4.5][net46Y]    ![.NET Standard 2.0/2.1][core20Y]     ![.NET 10.0][net10]  
-| 10| Redis 分布式缓存                                     |Senparc.Weixin.Cache.<br>Redis.dll               | [![Cache.Redis][7.1]][7.2]<br>[![Redis][nuget-img-redis]][nuget-url-redis] |           ![.NET 4.5][net46Y]    ![.NET Standard 2.0/2.1][core20Y]     ![.NET 10.0][net10]  
-| 11| Memcached <br> 分布式缓存                            |Senparc.Weixin.Cache.<br>Memcached.dll           | [![Cache.Memcached][8.1]][8.2]<br>[![MC][nuget-img-mc]][nuget-url-mc] |         ![.NET 4.5][net46Y]    ![.NET Standard 2.0/2.1][core20Y]     ![.NET 10.0][net10]  
-| 12| [WebSocket <br>（独立项目）](https://github.com/JeffreySu/Senparc.WebSocket)    |Senparc.WebSocket.dll |  [![Senparc.WebSocket][10.1]][10.2]<br>[![WebSocket][nuget-img-ws]][nuget-url-ws]  |          ![.NET 4.5][net46Y]    ![.NET Standard 2.0/2.1][core20Y]     ![.NET 10.0][net10]  
-| 13| All In One 集成库       |Senparc.Weixin.All.dll                               | [![Senparc.Weixin.All][14.1]][14.2]<br>[![Senparc.Weixin.All][nuget-img-base]][nuget-url-base]  |         ![.NET 4.5][net46N]    ![.NET Standard 2.0/2.1][core20Y]     ![.NET 10.0][net10] 
+| 1| 基础库                                               |Senparc.Weixin.dll                               | [![Senparc.Weixin][1.1]][1.2]<br>[![Senparc.Weixin][nuget-img-base]][nuget-url-base]  |         ![.NET 10.0][net10]
+| 2| 微信公众号 /<br> JSSDK / 摇周边<br> 等等 |Senparc.Weixin.MP.dll                           | [![MP][2.1]][2.2]<br>[![MP][nuget-img-mp]][nuget-url-mp]  |         ![.NET 10.0][net10]
+| 3| [微信小程序<br>（支持小游戏）<br>（独立项目）](https://github.com/JeffreySu/WxOpen)  |Senparc.Weixin.WxOpen.dll  |  [![WxOpen][9.1]][9.2]<br>[![WxOpen][nuget-img-wxopen]][nuget-url-wxopen] |       ![.NET 10.0][net10]
+| 4| 微信支付                                             |Senparc.Weixin.TenPay.dll  |  [![TenPay][12.1]][12.2]<br>[![TenPay][nuget-img-tenpay]][nuget-url-tenpay] |       ![.NET 10.0][net10]
+| 5| 微信支付 V3                                         |Senparc.Weixin.TenPayV3.dll  |  [![TenPayV3][13.1]][13.2]<br>[![TenPay][nuget-img-tenpayv3]][nuget-url-tenpayv3] |       ![.NET 10.0][net10]
+| 6| ASP.NET MVC 扩展<br>               |Senparc.Weixin.MP.MVC.dll                 | [![MP.MVC][3.1]][3.2]<br>[![Mvc][nuget-img-mvc]][nuget-url-mvc] |        ![.NET 10.0][net10]
+| 7| 微信企业号<br>（官方已停更）                                           |Senparc.Weixin.QY.dll                            | [![QY][4.1]][4.2]<br>[![QY][nuget-img-qy]][nuget-url-qy]  |      ![.NET 10.0][net10]
+| 9| 企业微信                                             |Senparc.Weixin.Work.dll                          | [![Work][5.1]][5.2]<br>[![Work][nuget-img-work]][nuget-url-work]  |         ![.NET 10.0][net10]
+| 9| 微信开放平台                                         |Senparc.Weixin.Open.dll                          | [![Open][6.1]][6.2]<br>[![Open][nuget-img-open]][nuget-url-open]|         ![.NET 10.0][net10]
+| 10| Redis 分布式缓存                                     |Senparc.Weixin.Cache.<br>Redis.dll               | [![Cache.Redis][7.1]][7.2]<br>[![Redis][nuget-img-redis]][nuget-url-redis] |           ![.NET 10.0][net10]
+| 11| Memcached <br> 分布式缓存                            |Senparc.Weixin.Cache.<br>Memcached.dll           | [![Cache.Memcached][8.1]][8.2]<br>[![MC][nuget-img-mc]][nuget-url-mc] |         ![.NET 10.0][net10]
+| 12| [WebSocket <br>（独立项目）](https://github.com/JeffreySu/Senparc.WebSocket)    |Senparc.WebSocket.dll |  [![Senparc.WebSocket][10.1]][10.2]<br>[![WebSocket][nuget-img-ws]][nuget-url-ws]  |         ![.NET 10.0][net10]
+| 13| All In One 集成库       |Senparc.Weixin.All.dll                               | [![Senparc.Weixin.All][14.1]][14.2]<br>[![Senparc.Weixin.All][nuget-img-base]][nuget-url-base]  |         ![.NET 10.0][net10]
 
 #### 图例
-| ![.NET 4.6][net46Y] | ![.NET Standard 2.x][core20Y] | ![.NET 10.0][net10]  
-|--|--|--|
-| .NET Framework 4.6.2+      |  .NET Standard 2.0 / 2.1  |  .NET 10.0，向下兼容 .NET 5.0-9.0 |
+| ![.NET 10.0][net10] |
+|--|
+| .NET 10.0 |
 
 > [!WARNING]
 > 1. 自 2019 年 5 月 1 日起，.NET Framework 3.5 及 4.0 停止更新，最后一个 .NET Framework 3.5 + 4.0 稳定版[点击这里](https://github.com/JeffreySu/WeiXinMPSDK/releases/tag/v16.6.15)。<br>
@@ -607,13 +606,13 @@ namespace Senparc.Weixin.MP.Sample.CustomerMessageHandler
 -->
 
 
-## 👩‍🏫 如何使用 .NET Core 开发
+## 👩‍🏫 如何使用 .NET 10 开发
 
-> 当前分支包含了 .NET Framework 4.6.2+ 及 .NET 6.0/7.0/8.0/10.0 的全版本代码（已经不更新的版本请查看 [release](https://github.com/JeffreySu/WeiXinMPSDK/releases) 快照）。<br>
-> 其中 .NET Framework 的 Demo 位于 `/src/Samples/All/net45-mvc` 目录下，<br>
-> 【推荐】.NET 10.0（向下兼容 .NET 5.0、6.0、7.0、8.0 及 .NET Core 3.1 等更低版本） 的 Demo 位于 `/Samples/All/net10-mvc` 目录下。<br>
-> .NET 10.0（向下兼容 .NET 5.0、6.0、7.0、8.0 及 .NET Core 3.1 等更低版本） 的 Demo 位于 `/Samples/All/net10-mvc` 目录下。<br><br>
-> 注意：以上 Sample 中，`net10-mvc` 中的 Sample 直接引用了每个模块的源码，使用 `Release` 编译后可生成兼容不同版本的 Senaprc.Weixin SDK 库。
+> 当前分支的 Senparc.Weixin.* 核心源码和 NuGet 包仅面向 .NET 10.0；不再生成 .NET Framework、.NET Standard 2.0/2.1 或 .NET Core 3.x 资产。<br>
+> 旧版 .NET Framework 和 .NET Core Sample 仅作为历史遗产保留，不属于本分支的核心构建或发布范围。<br>
+> 【推荐】.NET 10.0 Demo 位于 `/Samples/All/net10-mvc` 目录下，macOS、Linux 和 Windows 均可使用 .NET CLI 编译。<br>
+> 在仓库根目录执行 `dotnet build src/Senparc.Weixin.All/Senparc.Weixin.All.net10.csproj -c Release` 可构建完整包依赖图；Release 构建会将 NuGet 包生成到 `/src/BuildOutPut/`。<br><br>
+> `net10-mvc` Sample 直接引用每个模块的 .NET 10 源码。
 
 ## ↕️ 使用Nuget安装到项目中
 

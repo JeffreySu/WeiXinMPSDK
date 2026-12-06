@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -74,12 +74,7 @@ using Senparc.CO2NET.Helpers;
 using Senparc.Weixin.Helpers.Serializers;
 using System.Text.Json.Serialization.Metadata;
 
-#if NET462
-using System.Web.Script.Serialization;
-using Senparc.Weixin.HttpUtility;
-#else
 using System.Net.Http;
-#endif
 
 namespace Senparc.Weixin.HttpUtility
 {

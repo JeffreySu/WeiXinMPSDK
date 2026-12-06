@@ -1,4 +1,4 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
 
     文件名：Register.cs
@@ -9,7 +9,6 @@
 
 ----------------------------------------------------------------*/
 
-#if !NET462
 using Microsoft.Extensions.DependencyInjection;
 using Senparc.CO2NET.RegisterServices;
 using System;
@@ -38,4 +37,3 @@ namespace Senparc.WebSocket
         }
     }
 }
-#endif

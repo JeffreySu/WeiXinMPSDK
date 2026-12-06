@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -35,11 +35,7 @@ using System.Collections;
 using System.Text;
 using Senparc.CO2NET.Helpers;
 
-#if NET462
-using System.Web;
-#else
 using Microsoft.AspNetCore.Http;
-#endif
 
 
 namespace Senparc.Weixin.TenPay.V2

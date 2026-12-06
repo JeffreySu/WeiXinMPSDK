@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -49,9 +49,6 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using Senparc.CO2NET.Helpers;
-#if NET462
-using System.Web.Script.Serialization;
-#endif
 using Senparc.Weixin.Exceptions;
 using Senparc.Weixin.Helpers;
 using Senparc.Weixin.WxOpen.Containers;
@@ -128,11 +125,7 @@ namespace Senparc.Weixin.WxOpen.Helpers
 
         private static byte[] AES_Decrypt(String Input, byte[] Iv, byte[] Key, int keySize = 128)
         {
-#if NET462
-            RijndaelManaged aes = new RijndaelManaged();
-#else
             SymmetricAlgorithm aes = Aes.Create();
-#endif
             aes.KeySize = keySize;//原始：256
             aes.BlockSize = 128;
             aes.Mode = CipherMode.CBC;

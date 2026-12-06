@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -37,11 +37,7 @@ namespace Senparc.Weixin.TenPay.V2
         {
             string UrlEncode = "";
 
-#if NET462
-            UrlEncode = System.Web.HttpUtility.UrlEncode(con, Encoding.UTF8);
-#else
             UrlEncode = WebUtility.UrlEncode(con);
-#endif
             UrlEncode = UrlEncode.Replace("+", "%20");
             return UrlEncode;
         }

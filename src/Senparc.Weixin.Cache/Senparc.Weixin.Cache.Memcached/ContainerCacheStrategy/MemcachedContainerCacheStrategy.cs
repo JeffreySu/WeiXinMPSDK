@@ -1,4 +1,4 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
 
     文件名：MemcachedContainerCacheStrategy.cs
@@ -34,10 +34,8 @@ using System.Threading.Tasks;
 using Senparc.CO2NET.Cache;
 using Senparc.CO2NET.Cache.Memcached;
 using Senparc.Weixin.Containers;
-#if !NET462
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-#endif
 
 namespace Senparc.Weixin.Cache.Memcached
 {

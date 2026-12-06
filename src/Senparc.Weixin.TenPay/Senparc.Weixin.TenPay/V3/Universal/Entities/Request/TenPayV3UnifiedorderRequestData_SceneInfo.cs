@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -39,9 +39,6 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 //统一支付文档：https://pay.weixin.qq.com/wiki/doc/api/H5.php?chapter=9_1 
 //H5统一支付文档：https://pay.weixin.qq.com/wiki/doc/api/H5.php?chapter=9_20&index=1
 
-#if NET45
-using Senparc.CO2NET.Extensions;
-#endif
 
 namespace Senparc.Weixin.TenPay.V3
 {
@@ -106,17 +103,6 @@ namespace Senparc.Weixin.TenPay.V3
         /// <returns></returns>
         public override string ToString()
         {
-#if NET45
-            if (store_info != null)
-            {
-                return new { store_info = store_info }.ToJson();
-            }
-
-            if (h5_info != null)
-            {
-                return new { h5_info = h5_info }.ToJson();
-            }
-#else
             if (store_info != null)
             {
                 return TenPayJsonSerializer.Serialize(new StoreInfoJson { store_info = store_info });
@@ -141,7 +127,6 @@ namespace Senparc.Weixin.TenPay.V3
             {
                 return TenPayJsonSerializer.SerializeCustomH5Info(h5_info);
             }
-#endif
 
             return "";
         }

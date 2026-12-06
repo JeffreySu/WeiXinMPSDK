@@ -518,15 +518,7 @@ namespace Senparc.Weixin.Work.AdvancedAPIs.MsgAudit
         {
             get
             {
-#if NET462
-                var platform = Environment.OSVersion.Platform;
-                return platform == PlatformID.Win32NT ||
-                       platform == PlatformID.Win32Windows ||
-                       platform == PlatformID.Win32S ||
-                       platform == PlatformID.WinCE;
-#else
                 return RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
-#endif
             }
         }
 
@@ -537,11 +529,7 @@ namespace Senparc.Weixin.Work.AdvancedAPIs.MsgAudit
         {
             get
             {
-#if NET462
-                return Environment.OSVersion.Platform == PlatformID.Unix;
-#else
                 return RuntimeInformation.IsOSPlatform(OSPlatform.Linux);
-#endif
             }
         }
     }

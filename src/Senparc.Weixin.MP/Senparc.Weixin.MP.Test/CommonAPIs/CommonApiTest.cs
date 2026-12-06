@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -40,9 +40,7 @@ using Senparc.CO2NET.Cache.Redis;
 using Senparc.CO2NET.RegisterServices;
 using Senparc.CO2NET;
 using Senparc.Weixin.Entities;
-#if NETCOREAPP2_0_OR_GREATER || NET6_0_OR_GREATER
 using Microsoft.AspNetCore.Hosting;
-#endif
 using Moq;
 using Senparc.WeixinTests;
 using Senparc.CO2NET.Extensions;
@@ -60,20 +58,12 @@ namespace Senparc.Weixin.MP.Test.CommonAPIs
             {
                 if (_appConfig == null)
                 {
-#if NETCOREAPP2_0_OR_GREATER || NET6_0_OR_GREATER
                     var filePath = Path.Combine(Senparc.CO2NET.Config.RootDirectoryPath, "Config",/*"../../../Config"*/ "test.config");
-#else
-                    var filePath = "../../Config/test.config";
-#endif
                     if (File.Exists(filePath))
                     {
-#if NETCOREAPP2_0_OR_GREATER || NET6_0_OR_GREATER
                         //var stream = new FileStream(filePath, FileMode.Open);
                         var doc = XDocument.Load(filePath);
                         //stream.Dispose();
-#else
-                        var doc = XDocument.Load(filePath);
-#endif
                         _appConfig = new
                         {
                             AppId = doc.Root.Element("AppId").Value,

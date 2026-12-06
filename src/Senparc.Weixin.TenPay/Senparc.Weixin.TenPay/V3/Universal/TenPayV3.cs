@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -129,89 +129,6 @@ namespace Senparc.Weixin.TenPay.V3
     {
         #region 私有方法
 
-#if NET462
-        /// <summary>
-        /// 带证书提交
-        /// </summary>
-        /// <param name="cert">证书绝对路径</param>
-        /// <param name="certPassword">证书密码</param>
-        /// <param name="data">数据</param>
-        /// <param name="url">Url</param>
-        /// <param name="timeOut">超时时间（毫秒）</param>
-        /// <returns></returns>
-        private static string CertPost(string cert, string certPassword, string data, string url, int timeOut = Config.TIME_OUT)
-        {
-            string password = certPassword;
-            var dataBytes = Encoding.UTF8.GetBytes(data);
-            using (MemoryStream ms = new MemoryStream(dataBytes))
-            {
-                //调用证书
-                // .NET 9.0 兼容性改进：使用更灵活的证书加载标志
-                X509KeyStorageFlags storageFlags;
-                #if NET9_0_OR_GREATER
-                storageFlags = X509KeyStorageFlags.Exportable | X509KeyStorageFlags.PersistKeySet;
-                if (System.OperatingSystem.IsWindows())
-                {
-                    storageFlags |= X509KeyStorageFlags.MachineKeySet;
-                }
-                #else
-                storageFlags = X509KeyStorageFlags.PersistKeySet | X509KeyStorageFlags.MachineKeySet;
-                #endif
-                using (X509Certificate2 cer = new X509Certificate2(cert, certPassword, storageFlags))
-                {
-                    string responseContent = RequestUtility.HttpPost(
-                        CommonDI.CommonSP,
-                        url,
-                        postStream: ms,
-                        cer: cer,
-                        timeOut: timeOut);
-
-                    return responseContent;
-                }
-            }
-        }
-
-
-        /// <summary>
-        /// 【异步方法】带证书提交
-        /// </summary>
-        /// <param name="cert">证书绝对路径</param>
-        /// <param name="certPassword">证书密码</param>
-        /// <param name="data">数据</param>
-        /// <param name="url">Url</param>
-        /// <returns></returns>
-        private static async Task<string> CertPostAsync(string cert, string certPassword, string data, string url, int timeOut = Config.TIME_OUT)
-        {
-            string password = certPassword;
-            var dataBytes = Encoding.UTF8.GetBytes(data);
-            using (MemoryStream ms = new MemoryStream(dataBytes))
-            {
-                //调用证书
-                // .NET 9.0 兼容性改进：使用更灵活的证书加载标志
-                X509KeyStorageFlags storageFlags;
-                #if NET9_0_OR_GREATER
-                storageFlags = X509KeyStorageFlags.Exportable | X509KeyStorageFlags.PersistKeySet;
-                if (System.OperatingSystem.IsWindows())
-                {
-                    storageFlags |= X509KeyStorageFlags.MachineKeySet;
-                }
-                #else
-                storageFlags = X509KeyStorageFlags.PersistKeySet | X509KeyStorageFlags.MachineKeySet;
-                #endif
-                using (X509Certificate2 cer = new X509Certificate2(cert, certPassword, storageFlags))
-                {
-                    string responseContent = await RequestUtility.HttpPostAsync(
-                        CommonDI.CommonSP,
-                        url,
-                        postStream: ms,
-                        cer: cer,
-                        timeOut: timeOut).ConfigureAwait(false);
-
-                    return responseContent;
-                }
-            }
-        }
-#else
         /// <summary>
         /// 带证书提交
         /// </summary>
@@ -264,7 +181,6 @@ namespace Senparc.Weixin.TenPay.V3
                 return responseContent;
             }
         }
-#endif
         /// <summary>
         /// 返回可用的微信支付地址（自动判断是否使用沙箱）
         /// </summary>
@@ -487,9 +403,6 @@ namespace Senparc.Weixin.TenPay.V3
         public static ProfitSharingResult ProfitSharing
             (
             IServiceProvider serviceProvider, TenpayV3ProtfitSharingRequestData dataInfo,
-#if NET462
-           string cert, string certPassword,
-#endif
             int timeOut = Config.TIME_OUT
             )
         {
@@ -499,11 +412,7 @@ namespace Senparc.Weixin.TenPay.V3
             //using (MemoryStream ms = new MemoryStream(dataBytes))
             //{
             //调用证书
-#if NET462
-            string responseContent = CertPost(cert, certPassword, data, urlFormat, timeOut);
-#else
             string responseContent = CertPost_NetCore(serviceProvider, dataInfo.MchId, dataInfo.SubMchId, data, urlFormat, timeOut);
-#endif
             return new ProfitSharingResult(responseContent);
         }
 
@@ -519,9 +428,6 @@ namespace Senparc.Weixin.TenPay.V3
         /// <returns></returns>
         public static ProfitSharingResult MultiProfitSharing(
             IServiceProvider serviceProvider, TenpayV3ProtfitSharingRequestData dataInfo,
-#if NET462
-            string cert, string certPassword,
-#endif
             int timeOut = Config.TIME_OUT
         )
         {
@@ -531,11 +437,7 @@ namespace Senparc.Weixin.TenPay.V3
             //using (MemoryStream ms = new MemoryStream(dataBytes))
             //{
             //调用证书
-#if NET462
-            string responseContent = CertPost(cert, certPassword, data, urlFormat, timeOut);
-#else
             string responseContent = CertPost_NetCore(serviceProvider, dataInfo.MchId, dataInfo.SubMchId, data, urlFormat, timeOut);
-#endif
             return new ProfitSharingResult(responseContent);
         }
 
@@ -550,9 +452,6 @@ namespace Senparc.Weixin.TenPay.V3
         /// <returns></returns>
         public static ProfitSharingResult ProfitSharingFinish(
             IServiceProvider serviceProvider, TenpayV3ProtfitSharingFinishRequestData dataInfo,
-#if NET462
-            string cert, string certPassword,
-#endif
             int timeOut = Config.TIME_OUT)
         {
             var urlFormat = ReurnPayApiUrl(Senparc.Weixin.Config.TenPayV3Host + "/secapi/{0}pay/profitsharingfinish");
@@ -561,11 +460,7 @@ namespace Senparc.Weixin.TenPay.V3
             //using (MemoryStream ms = new MemoryStream(dataBytes))
             //{
             //调用证书
-#if NET462
-            string responseContent = CertPost(cert, certPassword, data, urlFormat, timeOut);
-#else
             string responseContent = CertPost_NetCore(serviceProvider, dataInfo.MchId, dataInfo.SubMchId, data, urlFormat, timeOut);
-#endif
             return new ProfitSharingResult(responseContent);
         }
 
@@ -687,9 +582,6 @@ namespace Senparc.Weixin.TenPay.V3
         public static ReverseResult Reverse(
             IServiceProvider serviceProvider,
             TenPayV3ReverseRequestData dataInfo,
-#if NET462
-            string cert, string certPassword,
-#endif
             int timeOut = Config.TIME_OUT)
         {
             var urlFormat = ReurnPayApiUrl(Senparc.Weixin.Config.TenPayV3Host + "/{0}secapi/pay/reverse");
@@ -698,11 +590,7 @@ namespace Senparc.Weixin.TenPay.V3
             //using (MemoryStream ms = new MemoryStream(dataBytes))
             //{
             //调用证书
-#if NET462
-            string responseContent = CertPost(cert, certPassword, data, urlFormat, timeOut);
-#else
             string responseContent = CertPost_NetCore(serviceProvider, dataInfo.MchId, dataInfo.SubMchId, data, urlFormat, timeOut);
-#endif
             return new ReverseResult(responseContent);
             //  }
         }
@@ -726,9 +614,6 @@ namespace Senparc.Weixin.TenPay.V3
         public static RefundResult Refund(
             IServiceProvider serviceProvider,
             TenPayV3RefundRequestData dataInfo,
-#if NET462
-            string cert, string certPassword,
-#endif
             int timeOut = Config.TIME_OUT)
         {
             //退款结果通知：https://pay.weixin.qq.com/wiki/doc/api/native.php?chapter=9_16&index=11
@@ -745,11 +630,7 @@ namespace Senparc.Weixin.TenPay.V3
             using (MemoryStream ms = new MemoryStream(dataBytes))
             {
                 //调用证书
-#if NET462
-                string responseContent = CertPost(cert, certPassword, data, urlFormat, timeOut);
-#else
                 string responseContent = CertPost_NetCore(serviceProvider, dataInfo.MchId, dataInfo.SubMchId, data, urlFormat, timeOut);
-#endif
                 return new RefundResult(responseContent);
             }
         }
@@ -913,18 +794,11 @@ namespace Senparc.Weixin.TenPay.V3
         public static TransfersResult Transfers(
             IServiceProvider serviceProvider,
             TenPayV3TransfersRequestData dataInfo,
-#if NET462
-            string cert, string certPassword,
-#endif
             int timeOut = Config.TIME_OUT)
         {
             var urlFormat = ReurnPayApiUrl(Senparc.Weixin.Config.TenPayV3Host + "/{0}mmpaymkttransfers/promotion/transfers");
             var data = dataInfo.PackageRequestHandler.ParseXML();
-#if NET462
-            string responseContent = CertPost(cert, certPassword, data, urlFormat, timeOut);
-#else
             string responseContent = CertPost_NetCore(serviceProvider, dataInfo.MchId, dataInfo.SubMchId, data, urlFormat, timeOut);
-#endif
             return new TransfersResult(responseContent);
         }
 
@@ -939,18 +813,11 @@ namespace Senparc.Weixin.TenPay.V3
         public static TransfersResult PayToWorker(
             IServiceProvider serviceProvider,
             TenPayV3PayToWorkerRequestData dataInfo,
-#if NET462
-            string cert, string certPassword,
-#endif
             int timeOut = Config.TIME_OUT)
         {
             var urlFormat = ReurnPayApiUrl(Senparc.Weixin.Config.TenPayV3Host + "/mmpaymkttransfers/promotion/paywwsptrans2pocket");
             var data = dataInfo.PackageRequestHandler.ParseXML();
-#if NET462
-            string responseContent = CertPost(cert, certPassword, data, urlFormat, timeOut);
-#else
             string responseContent = CertPost_NetCore(serviceProvider, dataInfo.MchId, dataInfo.SubMchId, data, urlFormat, timeOut);
-#endif
             return new TransfersResult(responseContent);
         }
 
@@ -985,20 +852,13 @@ namespace Senparc.Weixin.TenPay.V3
         public static GetTransferInfoResult GetTransferInfo(
             IServiceProvider serviceProvider,
             TenPayV3GetTransferInfoRequestData dataInfo,
-#if NET462
-            string cert, string certPassword,
-#endif
             int timeOut = Config.TIME_OUT)
         {
             //文档：https://pay.weixin.qq.com/wiki/doc/api/tools/mch_pay.php?chapter=14_3
             var urlFormat = ReurnPayApiUrl(Senparc.Weixin.Config.TenPayV3Host + "/{0}mmpaymkttransfers/gettransferinfo");
 
             var data = dataInfo.PackageRequestHandler.ParseXML();
-#if NET462
-            string responseContent = CertPost(cert, certPassword, data, urlFormat, timeOut);
-#else
             string responseContent = CertPost_NetCore(serviceProvider, dataInfo.MchId, dataInfo.SubMchId, data, urlFormat, timeOut);
-#endif
             return new GetTransferInfoResult(responseContent);
         }
 
@@ -1013,19 +873,12 @@ namespace Senparc.Weixin.TenPay.V3
         public static GetTransferInfoResult QueryPayLog(
             IServiceProvider serviceProvider,
             TenPayV3GetTransferInfoRequestData dataInfo,
-#if NET462
-            string cert, string certPassword,
-#endif
             int timeOut = Config.TIME_OUT)
         {
             var urlFormat = ReurnPayApiUrl(Senparc.Weixin.Config.TenPayV3Host + "/mmpaymkttransfers/promotion/querywwsptrans2pocket");
 
             var data = dataInfo.PackageRequestHandler.ParseXML();
-#if NET462
-            string responseContent = CertPost(cert, certPassword, data, urlFormat, timeOut);
-#else
             string responseContent = CertPost_NetCore(serviceProvider, dataInfo.MchId, dataInfo.SubMchId, data, urlFormat, timeOut);
-#endif
             return new GetTransferInfoResult(responseContent);
         }
 
@@ -1149,9 +1002,6 @@ namespace Senparc.Weixin.TenPay.V3
         public static async Task<RefundResult> RefundAsync(
             IServiceProvider serviceProvider,
             TenPayV3RefundRequestData dataInfo,
-#if NET462
-            string cert, string certPassword,
-#endif
             int timeOut = Config.TIME_OUT)
         {
             var data = dataInfo.PackageRequestHandler.ParseXML();
@@ -1163,11 +1013,7 @@ namespace Senparc.Weixin.TenPay.V3
             //本地或者服务器的证书位置（证书在微信支付申请成功发来的通知邮件中）
             //string cert = cert;// @"F:\apiclient_cert.p12";
             //私钥（在安装证书时设置）
-#if NET462
-            string responseContent = CertPost(cert, certPassword, data, urlFormat, timeOut);
-#else
             string responseContent = await CertPost_NetCoreAsync(serviceProvider, dataInfo.MchId, dataInfo.SubMchId, data, urlFormat, timeOut).ConfigureAwait(false);
-#endif
             return new RefundResult(responseContent);
         }
 
@@ -1290,9 +1136,6 @@ namespace Senparc.Weixin.TenPay.V3
         public static async Task<ReverseResult> ReverseAsync(
             IServiceProvider serviceProvider,
             TenPayV3ReverseRequestData dataInfo,
-#if NET462
-            string cert, string certPassword,
-#endif
             int timeOut = Config.TIME_OUT)
         {
             var urlFormat = ReurnPayApiUrl(Senparc.Weixin.Config.TenPayV3Host + "/{0}secapi/pay/reverse");
@@ -1301,11 +1144,7 @@ namespace Senparc.Weixin.TenPay.V3
             //using (MemoryStream ms = new MemoryStream(dataBytes))
             //{
             //调用证书
-#if NET462
-            string responseContent = CertPost(cert, certPassword, data, urlFormat, timeOut);
-#else
             string responseContent = await CertPost_NetCoreAsync(serviceProvider, dataInfo.MchId, dataInfo.SubMchId, data, urlFormat, timeOut).ConfigureAwait(false);
-#endif
             return new ReverseResult(responseContent);
             //}
         }
@@ -1477,18 +1316,11 @@ namespace Senparc.Weixin.TenPay.V3
         public static async Task<TransfersResult> TransfersAsync(
             IServiceProvider serviceProvider,
             TenPayV3TransfersRequestData dataInfo,
-#if NET462
-            string cert, string certPassword,
-#endif
             int timeOut = Config.TIME_OUT)
         {
             var urlFormat = ReurnPayApiUrl(Senparc.Weixin.Config.TenPayV3Host + "/{0}mmpaymkttransfers/promotion/transfers");
             var data = dataInfo.PackageRequestHandler.ParseXML();
-#if NET462
-            string responseContent = await CertPostAsync(cert, certPassword, data, urlFormat, timeOut).ConfigureAwait(false);
-#else
             string responseContent = await CertPost_NetCoreAsync(serviceProvider, dataInfo.MchId, dataInfo.SubMchId, data, urlFormat, timeOut).ConfigureAwait(false);
-#endif
             return new TransfersResult(responseContent);
         }
 
@@ -1497,27 +1329,16 @@ namespace Senparc.Weixin.TenPay.V3
         /// </summary>
         /// <param name="serviceProvider">服务提供者。</param>
         /// <param name="dataInfo">企业付款请求数据。</param>
-#if NET462
-        /// <param name="cert">证书绝对路径。</param>
-        /// <param name="certPassword">证书密码。</param>
-#endif
         /// <param name="timeOut">超时时间（毫秒）。</param>
         /// <returns>企业付款结果。</returns>
         public static async Task<TransfersResult> PayToWorkerAsync(
             IServiceProvider serviceProvider,
             TenPayV3PayToWorkerRequestData dataInfo,
-#if NET462
-            string cert, string certPassword,
-#endif
             int timeOut = Config.TIME_OUT)
         {
             var urlFormat = ReurnPayApiUrl(Senparc.Weixin.Config.TenPayV3Host + "/mmpaymkttransfers/promotion/paywwsptrans2pocket");
             var data = dataInfo.PackageRequestHandler.ParseXML();
-#if NET462
-            string responseContent = await CertPostAsync(cert, certPassword, data, urlFormat, timeOut).ConfigureAwait(false);
-#else
             string responseContent = await CertPost_NetCoreAsync(serviceProvider, dataInfo.MchId, dataInfo.SubMchId, data, urlFormat, timeOut).ConfigureAwait(false);
-#endif
             return new TransfersResult(responseContent);
         }
 
@@ -1550,18 +1371,11 @@ namespace Senparc.Weixin.TenPay.V3
         public static async Task<GetTransferInfoResult> GetTransferInfoAsync(
             IServiceProvider serviceProvider,
             TenPayV3GetTransferInfoRequestData dataInfo,
-#if NET462
-            string cert, string certPassword,
-#endif
             int timeOut = Config.TIME_OUT)
         {
             var urlFormat = ReurnPayApiUrl(Senparc.Weixin.Config.TenPayV3Host + "/{0}mmpaymkttransfers/gettransferinfo");
             var data = dataInfo.PackageRequestHandler.ParseXML();
-#if NET462
-            string responseContent = await CertPostAsync(cert, certPassword, data, urlFormat, timeOut).ConfigureAwait(false);
-#else
             string responseContent = await CertPost_NetCoreAsync(serviceProvider, dataInfo.MchId, dataInfo.SubMchId, data, urlFormat, timeOut).ConfigureAwait(false);
-#endif
             return new GetTransferInfoResult(responseContent);
         }
 
@@ -1570,27 +1384,16 @@ namespace Senparc.Weixin.TenPay.V3
         /// </summary>
         /// <param name="serviceProvider">服务提供者。</param>
         /// <param name="dataInfo">付款记录查询请求数据。</param>
-#if NET462
-        /// <param name="cert">证书绝对路径。</param>
-        /// <param name="certPassword">证书密码。</param>
-#endif
         /// <param name="timeOut">超时时间（毫秒）。</param>
         /// <returns>付款记录查询结果。</returns>
         public static async Task<GetTransferInfoResult> QueryPayLogAsync(
             IServiceProvider serviceProvider,
             TenPayV3GetTransferInfoRequestData dataInfo,
-#if NET462
-            string cert, string certPassword,
-#endif
             int timeOut = Config.TIME_OUT)
         {
             var urlFormat = ReurnPayApiUrl(Senparc.Weixin.Config.TenPayV3Host + "/mmpaymkttransfers/promotion/querywwsptrans2pocket");
             var data = dataInfo.PackageRequestHandler.ParseXML();
-#if NET462
-            string responseContent = await CertPostAsync(cert, certPassword, data, urlFormat, timeOut).ConfigureAwait(false);
-#else
             string responseContent = await CertPost_NetCoreAsync(serviceProvider, dataInfo.MchId, dataInfo.SubMchId, data, urlFormat, timeOut).ConfigureAwait(false);
-#endif
             return new GetTransferInfoResult(responseContent);
         }
 

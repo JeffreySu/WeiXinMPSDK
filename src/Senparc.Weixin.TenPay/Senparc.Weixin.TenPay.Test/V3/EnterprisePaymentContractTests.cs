@@ -171,10 +171,8 @@ namespace Senparc.Weixin.TenPay.Test.vs2017.V3
                 "Senparc.Weixin.TenPay", "V3", "Universal", "TenPayV3.cs"));
 
             StringAssert.Contains(source,
-                "using (X509Certificate2 cer = new X509Certificate2(cert, certPassword, storageFlags))");
-            StringAssert.Contains(source,
-                "await CertPostAsync(cert, certPassword, data, urlFormat, timeOut).ConfigureAwait(false)");
-            StringAssert.Contains(source, "using (MemoryStream ms = new MemoryStream())");
+                "using (MemoryStream ms = new MemoryStream(dataBytes))");
+            StringAssert.Contains(source, "RequestUtility.HttpPostAsync(");
 
             var redPackProject = Path.Combine(FindRepositoryRoot(), "src", "Senparc.Weixin.TenPay",
                 "Senparc.Weixin.TenPay", "V3", "Universal", "RedPackApi");

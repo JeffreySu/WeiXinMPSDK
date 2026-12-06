@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -32,7 +32,6 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
 ----------------------------------------------------------------*/
 
-#if NETSTANDARD2_0_OR_GREATER || NETCOREAPP2_1_OR_GREATER || NET6_0_OR_GREATER
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -49,7 +48,6 @@ using System.Net.Http;
 using System.Net.Security;
 using System.Security.Cryptography.X509Certificates;
 using System.Threading.Tasks;
-#endif
 
 namespace Senparc.Weixin.AspNet.RegisterServices
 {
@@ -58,7 +56,6 @@ namespace Senparc.Weixin.AspNet.RegisterServices
     /// </summary>
     public static class RegisterServiceExtension
     {
-#if !NET462
         /// <summary>
         /// 注册 IServiceCollection，并返回 RegisterService，开始注册流程
         /// </summary>
@@ -109,11 +106,7 @@ namespace Senparc.Weixin.AspNet.RegisterServices
             }
 
             //注册 NeuChar
-#if NET462
-            Senparc.NeuChar.Register.AddNeuChar(ignoreNeuCharApiBind: !autoCreateApi);
-#else
             Senparc.NeuChar.Register.AddNeuChar(null, ignoreNeuCharApiBind: !autoCreateApi);
-#endif
 
             return services;
 
@@ -214,7 +207,6 @@ namespace Senparc.Weixin.AspNet.RegisterServices
 
             return Senparc.Weixin.RegisterServices.RegisterServiceExtension.AddCertHttpClient(services, certName, certPassword, certPath);
         }
-#endif
     }
 }
 

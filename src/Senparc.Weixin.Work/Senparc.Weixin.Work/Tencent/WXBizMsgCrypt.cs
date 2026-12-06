@@ -1,4 +1,4 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     文件名：WXBizMsgCrypt.cs
     文件功能描述：加解密算法
 
@@ -349,11 +349,7 @@ namespace Senparc.Weixin.Work.Tencent
             string hash = "";
             try
             {
-#if NET462
-                using (var sha = new SHA1CryptoServiceProvider())
-#else
                 using (var sha = SHA1.Create())
-#endif
                 {
                     enc = new ASCIIEncoding();
                     byte[] dataToHash = enc.GetBytes(raw);

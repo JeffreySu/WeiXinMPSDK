@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -48,7 +48,6 @@ namespace Senparc.WeixinTests.Cache
             Console.WriteLine(jsonString);
         }
 
-#if !NETCOREAPP2_1
         /// <summary>
         /// 对比序列化到JSON以及二进制序列化的效率
         /// </summary>
@@ -151,7 +150,6 @@ namespace Senparc.WeixinTests.Cache
 
             //结果：Newtonsoft.JSON 效率更高，三个结果时间基本上1:2:3
         }
-#endif
     }
 }
 

@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -36,13 +36,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
 ----------------------------------------------------------------*/
 
-#if !NET462
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
-#if NETSTANDARD2_0
-using Microsoft.AspNetCore.Http.Internal;
-#endif
 
 namespace Microsoft.AspNetCore.Http
 {
@@ -71,11 +67,7 @@ namespace Microsoft.AspNetCore.Http
         /// <returns></returns>
         public async Task Invoke(HttpContext context)
         {
-#if NETSTANDARD2_0
-            context.Request.EnableRewind();
-#else
             context.Request.EnableBuffering();//.NET Core 3.0 不再使用 EnableRewind()，改为 EnableBuffering()：https://github.com/aspnet/AspNetCore/issues/12505
-#endif
             await _next(context).ConfigureAwait(false);
         }
     }
@@ -96,4 +88,3 @@ namespace Microsoft.AspNetCore.Http
         }
     }
 }
-#endif

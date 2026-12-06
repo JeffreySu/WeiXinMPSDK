@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -51,13 +51,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Senparc.CO2NET.Extensions;
-#if NET462
-using System.Web;
-#else
 using System.Net.Http;
 using System.Net.Http.Headers;
 using Microsoft.AspNetCore.Http;
-#endif
 using Senparc.Weixin.Exceptions;
 
 namespace Senparc.Weixin.AspNetHttpUtility
@@ -73,28 +69,9 @@ namespace Senparc.Weixin.AspNetHttpUtility
         /// <param name="httpContext"></param>
         /// <param name="oauthCallbackUrl"></param>
         /// <returns></returns>
-#if NET462
-        public static string GenerateOAuthCallbackUrl(HttpContextBase httpContext, string oauthCallbackUrl)
-#else
         public static string GenerateOAuthCallbackUrl(HttpContext httpContext, string oauthCallbackUrl)
-#endif
         {
 
-#if NET462
-
-            if (httpContext.Request.Url == null)
-            {
-                throw new WeixinNullReferenceException("httpContext.Request.Url 不能为null！", httpContext.Request);
-            }
-
-            var returnUrl = httpContext.Request.Url.ToString();
-            var urlData = httpContext.Request.Url;
-            var scheme = urlData.Scheme;//协议
-            var host = urlData.Host;//主机名（不带端口）
-            var port = urlData.Port;//端口
-            string schemeUpper = scheme.ToUpper();//协议（大写）
-            string baseUrl = httpContext.Request.ApplicationPath;//子站点应用路径
-#else
             if (httpContext.Request == null)
             {
                 throw new WeixinNullReferenceException("httpContext.Request 不能为null！", httpContext);
@@ -110,7 +87,6 @@ namespace Senparc.Weixin.AspNetHttpUtility
             var port = urlData.Host.Port ?? -1;//端口（因为从.NET Framework移植，因此不直接使用urlData.Host）
             string schemeUpper = scheme.ToUpper();//协议（大写）
             string baseUrl = httpContext.Request.PathBase;//子站点应用路径
-#endif
 
             //授权回调字符串
             var callbackUrl = Senparc.Weixin.HttpUtility.UrlUtility.GenerateOAuthCallbackUrl(scheme, host, port, baseUrl, returnUrl, oauthCallbackUrl);

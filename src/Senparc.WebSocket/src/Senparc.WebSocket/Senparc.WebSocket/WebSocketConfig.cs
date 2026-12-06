@@ -1,4 +1,4 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
 
     文件名：WebSocketRouteConfig.cs
@@ -15,11 +15,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-#if NET462
-using System.Web.Routing;
-#else
 using Microsoft.AspNetCore.Routing;
-#endif
 
 namespace Senparc.WebSocket
 {
@@ -30,17 +26,6 @@ namespace Senparc.WebSocket
     {
         internal static Func<WebSocketMessageHandler> WebSocketMessageHandlerFunc { get; set; }
 
-#if NET462
-        /// <summary>
-        /// 注册WebSocket路由规则
-        /// </summary>
-        /// <param name="routes"></param>
-        public static void RegisterRoutes(RouteCollection routes)
-        {
-            var route = new WebSocketRoute("SenparcWebSocket", new WebSocketRouteHandler());
-            routes.Add("SenparcWebSocketRoute", route);//SenparcWebSocket/{app}
-        }
-#endif
 
         /// <summary>
         /// 注册WebSocketMessageHandler

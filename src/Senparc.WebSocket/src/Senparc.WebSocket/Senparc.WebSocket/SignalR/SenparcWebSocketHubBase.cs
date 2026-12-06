@@ -1,4 +1,4 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
 
     文件名：SenparcWebSocketHubBase.cs
@@ -9,7 +9,6 @@
 
 ----------------------------------------------------------------*/
 
-#if !NET462
 using Microsoft.AspNetCore.SignalR;
 using Senparc.WebSocket.Exceptions;
 using System;
@@ -65,4 +64,3 @@ namespace Senparc.WebSocket.SignalR
         }
     }
 }
-#endif

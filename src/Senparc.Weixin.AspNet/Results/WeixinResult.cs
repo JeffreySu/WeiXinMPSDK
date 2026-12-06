@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -39,14 +39,9 @@ using System.Linq;
 using System.Text;
 using Senparc.Weixin.Entities;
 using Senparc.NeuChar.MessageHandlers;
-#if NET462
-using System.Web.Mvc;
-using System.Web;
-#else
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-#endif
 
 namespace Senparc.Weixin.AspNet.MvcExtension
 {
@@ -102,11 +97,7 @@ namespace Senparc.Weixin.AspNet.MvcExtension
             set { base.Content = value; }
         }
 
-#if NET462
-        public override void ExecuteResult(ControllerContext context)
-#else
         public override void ExecuteResult(ActionContext context)
-#endif
         {
             if (base.Content == null)
             {
@@ -122,16 +113,10 @@ namespace Senparc.Weixin.AspNet.MvcExtension
                 }
                 else
                 {
-#if NET462
-                    context.HttpContext.Response.ClearContent();
-                    context.HttpContext.Response.ContentType = "text/xml";
-                    _messageHandlerDocument.FinalResponseDocument.Save(context.HttpContext.Response.OutputStream);
-#else
                     //context.HttpContext.Response.ClearContent();
                     context.HttpContext.Response.ContentType = "text/xml";
                     _messageHandlerDocument.FinalResponseDocument.Save(context.HttpContext.Response.Body);
 
-#endif
                 }
             }
 

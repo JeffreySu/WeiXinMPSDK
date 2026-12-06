@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -52,12 +52,8 @@ using Senparc.CO2NET.Trace;
 using Senparc.CO2NET;
 using System.IO;
 
-#if NET462
-using System.Web;
-#else
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
-#endif
 
 namespace Senparc.Weixin.TenPay.V3
 {
@@ -119,51 +115,10 @@ namespace Senparc.Weixin.TenPay.V3
         /// <param name="httpContext"></param>
         public ResponseHandler(HttpContext httpContext)
         {
-#if NET462
             Parameters = new Hashtable();
-
-            this.HttpContext = httpContext ?? HttpContext.Current;
-            NameValueCollection collection;
-            //post data
-            if (this.HttpContext.Request.HttpMethod == "POST")
-            {
-                collection = this.HttpContext.Request.Form;
-                foreach (string k in collection)
-                {
-                    string v = (string)collection[k];
-                    this.SetParameter(k, v);
-                }
-            }
-            //query string
-            collection = this.HttpContext.Request.QueryString;
-            foreach (string k in collection)
-            {
-                string v = (string)collection[k];
-                this.SetParameter(k, v);
-            }
-            if (this.HttpContext.Request.InputStream.Length > 0)
-            {
-                XmlDocument xmlDoc = new Senparc.CO2NET.ExtensionEntities.XmlDocument_XxeFixed();
-                xmlDoc.XmlResolver = null;
-                xmlDoc.Load(this.HttpContext.Request.InputStream);
-                XmlNode root = xmlDoc.SelectSingleNode("xml");
-                XmlNodeList xnl = root.ChildNodes;
-
-                foreach (XmlNode xnf in xnl)
-                {
-                    this.SetParameter(xnf.Name, xnf.InnerText);
-                }
-            }
-#else
-            Parameters = new Hashtable();
-
-            //#if NETSTANDARD2_0 || NETSTANDARD2_1
-            //            HttpContext = httpContext ?? throw new WeixinException(".net standard 2.0 环境必须传入HttpContext的实例");
-            //#else
 
             var serviceProvider = SenparcDI.GetServiceProvider();
             HttpContext = httpContext ?? serviceProvider.GetService<IHttpContextAccessor>()?.HttpContext;
-            //#endif
 
             //post data
             if (HttpContext.Request.Method.ToUpper() == "POST" && HttpContext.Request.HasFormContentType)
@@ -220,7 +175,6 @@ namespace Senparc.Weixin.TenPay.V3
                 }
 
             }
-#endif
         }
 
 
@@ -313,11 +267,7 @@ namespace Senparc.Weixin.TenPay.V3
 
         protected virtual string GetCharset()
         {
-#if NET462
-            return this.HttpContext.Request.ContentEncoding.BodyName;
-#else
             return Encoding.UTF8.WebName;
-#endif
         }
 
         /// <summary>

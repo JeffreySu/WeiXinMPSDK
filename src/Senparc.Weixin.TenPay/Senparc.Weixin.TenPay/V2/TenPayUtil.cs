@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -88,19 +88,11 @@ namespace Senparc.Weixin.TenPay.V2
 
                 try
                 {
-#if NET462
-                    return System.Web.HttpUtility.UrlEncode(instr, Encoding.GetEncoding(charset));
-#else
                     return WebUtility.UrlEncode(instr);
-#endif
                 }
                 catch (Exception ex)
                 {
-#if NET462
-                    return System.Web.HttpUtility.UrlEncode(instr, Encoding.GetEncoding("GB2312"));
-#else
                     return WebUtility.UrlEncode(instr);
-#endif
                 }
 
                 //return res;
@@ -123,19 +115,11 @@ namespace Senparc.Weixin.TenPay.V2
 
                 try
                 {
-#if NET462
-                    return System.Web.HttpUtility.UrlDecode(instr, Encoding.GetEncoding(charset));
-#else
                     return WebUtility.UrlDecode(instr);
-#endif
                 }
                 catch (Exception ex)
                 {
-#if NET462
-                    return System.Web.HttpUtility.UrlDecode(instr, Encoding.GetEncoding("GB2312"));
-#else
                     return WebUtility.UrlDecode(instr);
-#endif
                 }
 
                 //return res;
@@ -149,11 +133,7 @@ namespace Senparc.Weixin.TenPay.V2
         /// <returns></returns>
         public static UInt32 UnixStamp()
         {
-//#if NET462
-//            TimeSpan ts = DateTime.Now - TimeZone.CurrentTimeZone.ToLocalTime(new DateTime(1970, 1, 1));
-//#else
             TimeSpan ts = SystemTime.Now - new DateTimeOffset(1970, 1, 1, 0, 0, 0, 0, TimeSpan.Zero);
-//#endif
             return Convert.ToUInt32(ts.TotalSeconds);
         }
 

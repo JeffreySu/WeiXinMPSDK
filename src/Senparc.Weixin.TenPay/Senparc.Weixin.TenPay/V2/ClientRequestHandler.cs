@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -23,11 +23,7 @@ using System.Collections;
 using System.Text;
 using Senparc.CO2NET.Helpers;
 
-#if NET462
-using System.Web;
-#else
 using Microsoft.AspNetCore.Http;
-#endif
 
 namespace Senparc.Weixin.TenPay.V2
 {
@@ -37,11 +33,7 @@ namespace Senparc.Weixin.TenPay.V2
         {
             Parameters = new Hashtable();
 
-#if NET462
-            this.HttpContext = httpContext ?? HttpContext.Current;
-#else
             this.HttpContext = httpContext ?? new DefaultHttpContext();
-#endif
         }
 
         /// <summary>
@@ -232,11 +224,7 @@ namespace Senparc.Weixin.TenPay.V2
 
         protected virtual string GetCharset()
         {
-#if NET462
-            return this.HttpContext.Request.ContentEncoding.BodyName;
-#else
             return Encoding.UTF8.WebName;
-#endif
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2018 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -340,7 +340,6 @@ namespace Senparc.Weixin.MP.AdvancedAPIs
 
         #endregion
 
-#if !NET35 && !NET40
         #region 异步方法
 
         /// <summary>
@@ -636,7 +635,6 @@ namespace Senparc.Weixin.MP.AdvancedAPIs
         }
 
         #endregion
-#endif
 
     }
 }

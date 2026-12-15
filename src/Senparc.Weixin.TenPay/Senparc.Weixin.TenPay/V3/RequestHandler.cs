@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -14,19 +14,18 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
- 
+
     文件名：RequestHandler.cs
     文件功能描述：微信支付V3 请求处理
-    
-    
+
+
     创建标识：Senparc - 20150211
-    
+
     修改标识：Senparc - 20150303
     修改描述：整理接口
 
@@ -49,13 +48,15 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改描述：v15.2.4 微信支付 RequestHandler 增加 HMAC-SHA256 加密方式
 
     -- 迁移至 Senparc.Weixin.TenPay 独立模块 -- 
-    
+
     修改标识：Senparc - 20190214
     修改描述：v1.2.0 CreateMd5Sign() 方法提供企业微信签名方法
-    
+
     修改标识：Senparc - 20201013
     修改描述：v1.2.0 CreateMd5Sign() 方法提供企业微信签名方法
 
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;
@@ -64,11 +65,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Senparc.CO2NET.Helpers;
 
-#if NET462
-using System.Web;
-#else
 using Microsoft.AspNetCore.Http;
-#endif
 using Senparc.Weixin.Helpers;
 
 
@@ -101,11 +98,7 @@ namespace Senparc.Weixin.TenPay.V3
         public RequestHandler(HttpContext httpContext)
         {
             Parameters = new Hashtable();
-#if NET462
-            this.HttpContext = httpContext ?? HttpContext.Current;
-#else
             this.HttpContext = httpContext ?? new DefaultHttpContext();
-#endif
 
         }
         /// <summary>
@@ -342,21 +335,12 @@ namespace Senparc.Weixin.TenPay.V3
 
         protected virtual string GetCharset()
         {
-#if NET462
-            if (this.HttpContext == null)//构造函数已经排除了这种可能，暂时保留
-            {
-                return Encoding.UTF8.BodyName;
-            }
-
-            return this.HttpContext.Request.ContentEncoding.BodyName;
-#else
             if (this.HttpContext == null)//构造函数已经排除了这种可能，暂时保留
             {
                 return Encoding.UTF8.WebName;
             }
 
             return this.HttpContext.Request.Headers["charset"];
-#endif
 
         }
     }

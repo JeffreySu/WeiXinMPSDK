@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>1.0.6</Version>
+    <Version>1.1.0</Version>
     <PackageReleaseNotes>
       [2026-07-18] v1.0.1 Dependency update from Senparc.Weixin to 6.23.2; Senparc.Weixin.MP to 16.24.4; Senparc.Weixin.Open to 4.24.2
       [2026-07-20] v1.0.2 Dependency update from Senparc.Weixin to 6.24.0; Senparc.Weixin.MP to 16.25.0; Senparc.Weixin.Open to 4.24.3
@@ -16,6 +16,8 @@
       1、显式标记测试项目，确保开放平台契约测试被测试运行器加载
       [2026-07-31] v1.0.5 Dependency update from Senparc.Weixin.MP to 16.25.2; Senparc.WeixinTests to 1.0.5; Senparc.Weixin to 6.25.1; Senparc.Weixin.Open to 4.24.5
       [2026-08-05] v1.0.6 Dependency update from Senparc.Weixin.MP to 16.25.3 and Senparc.WeixinTests to 1.0.6
+      [2026-12-06] v1.1.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
+      1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
     </PackageReleaseNotes>
 
     <IsPackable>false</IsPackable>

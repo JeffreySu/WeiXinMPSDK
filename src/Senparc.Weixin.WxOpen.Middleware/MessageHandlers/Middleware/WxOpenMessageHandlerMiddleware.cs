@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -14,22 +14,23 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
-    
+
     文件名：WxOpenMessageHandlerMiddleware.cs
     文件功能描述：公众号 MessageHandler 中间件
-    
-    
+
+
     创建标识：Senparc - 20191004
-    
+
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.6.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
-#if NETSTANDARD2_0_OR_GREATER || NETCOREAPP2_1_OR_GREATER || NET6_0_OR_GREATER
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Senparc.CO2NET.Extensions;
@@ -204,6 +205,5 @@ namespace Senparc.Weixin.WxOpen.MessageHandlers.Middleware
     //}
     #endregion
 }
-#endif
 
 

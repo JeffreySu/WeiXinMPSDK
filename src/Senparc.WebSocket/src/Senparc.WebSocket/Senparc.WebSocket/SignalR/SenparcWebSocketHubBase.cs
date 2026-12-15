@@ -1,4 +1,4 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
 
     文件名：SenparcWebSocketHubBase.cs
@@ -7,9 +7,10 @@
 
     创建标识：Senparc - 20190710
 
+    修改标识：Senparc - 20261206
+    修改描述：v1.3.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
-#if !NET462
 using Microsoft.AspNetCore.SignalR;
 using Senparc.WebSocket.Exceptions;
 using System;
@@ -65,4 +66,3 @@ namespace Senparc.WebSocket.SignalR
         }
     }
 }
-#endif

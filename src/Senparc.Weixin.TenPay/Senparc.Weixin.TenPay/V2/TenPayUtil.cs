@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -14,31 +14,32 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
- 
+
     文件名：TenPayUtil.cs
     文件功能描述：微信支付配置文件
-    
-    
+
+
     创建标识：Senparc - 20150211
-    
+
     修改标识：Senparc - 20150303
     修改描述：整理接口
- 
+
     修改标识：Senparc - 20161014
     修改描述：修改TenPayUtil.BuildRandomStr()方法
-        
+
     修改标识：Senparc - 20171010
     修改描述：v14.8.1 修复几处GetNoncestr还在使用GBK编码
-        
+
     修改标识：Senparc - 20230628
     修改描述：v1.12.8 TenPayUtil.GetNoncestr() 弃用 MD5 加密方法
 
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;
@@ -88,19 +89,11 @@ namespace Senparc.Weixin.TenPay.V2
 
                 try
                 {
-#if NET462
-                    return System.Web.HttpUtility.UrlEncode(instr, Encoding.GetEncoding(charset));
-#else
                     return WebUtility.UrlEncode(instr);
-#endif
                 }
                 catch (Exception ex)
                 {
-#if NET462
-                    return System.Web.HttpUtility.UrlEncode(instr, Encoding.GetEncoding("GB2312"));
-#else
                     return WebUtility.UrlEncode(instr);
-#endif
                 }
 
                 //return res;
@@ -123,19 +116,11 @@ namespace Senparc.Weixin.TenPay.V2
 
                 try
                 {
-#if NET462
-                    return System.Web.HttpUtility.UrlDecode(instr, Encoding.GetEncoding(charset));
-#else
                     return WebUtility.UrlDecode(instr);
-#endif
                 }
                 catch (Exception ex)
                 {
-#if NET462
-                    return System.Web.HttpUtility.UrlDecode(instr, Encoding.GetEncoding("GB2312"));
-#else
                     return WebUtility.UrlDecode(instr);
-#endif
                 }
 
                 //return res;
@@ -149,11 +134,7 @@ namespace Senparc.Weixin.TenPay.V2
         /// <returns></returns>
         public static UInt32 UnixStamp()
         {
-//#if NET462
-//            TimeSpan ts = DateTime.Now - TimeZone.CurrentTimeZone.ToLocalTime(new DateTime(1970, 1, 1));
-//#else
             TimeSpan ts = SystemTime.Now - new DateTimeOffset(1970, 1, 1, 0, 0, 0, 0, TimeSpan.Zero);
-//#endif
             return Convert.ToUInt32(ts.TotalSeconds);
         }
 

@@ -1,4 +1,4 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
 
     文件名：MemcachedServiceCollectionExtensions.cs
@@ -7,10 +7,11 @@
 
     创建标识：Senparc - 20180222
 
+    修改标识：Senparc - 20261206
+    修改描述：v2.20.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 
-#if !NET462
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -39,5 +40,3 @@ namespace Microsoft.Extensions.DependencyInjection
         }
     }
 }
-
-#endif

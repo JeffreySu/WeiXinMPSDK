@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -14,21 +14,23 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
- 
+
     文件名：TenPayHttpClient.cs
     文件功能描述：微信支付http、https通信类
-    
-    
+
+
     创建标识：Senparc - 20150211
-    
+
     修改标识：Senparc - 20150303
     修改描述：整理接口
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;
@@ -230,86 +232,7 @@ namespace Senparc.Weixin.TenPay.V2
         /// <returns></returns>
         public bool Call()
         {
-#if NET462
-                        StreamReader sr = null;
-            HttpWebResponse wr = null;
 
-            HttpWebRequest hp = null;
-            try
-            {
-                string postData = null;
-                if (this.Method.ToUpper() == "POST")
-                {
-                    string[] sArray = Regex.Split(this.ReqContent, "\\?");
-
-                    hp = (HttpWebRequest)WebRequest.Create(sArray[0]);
-
-                    if (sArray.Length >= 2)
-                    {
-                        postData = sArray[1];
-                    }
-
-                }
-                else
-                {
-                    hp = (HttpWebRequest)WebRequest.Create(this.ReqContent);
-                }
-
-
-                ServicePointManager.ServerCertificateValidationCallback = new RemoteCertificateValidationCallback(CheckValidationResult);
-                if (this.CertFile != "")
-                {
-                    hp.ClientCertificates.Add(new X509Certificate2(this.CertFile, this.CertPasswd));
-                }
-                hp.Timeout = this.TimeOut * 1000;
-
-                Encoding encoding = Encoding.GetEncoding(this.Charset);
-                if (postData != null)
-                {
-                    byte[] data = encoding.GetBytes(postData);
-
-                    hp.Method = "POST";
-
-                    hp.ContentType = "application/x-www-form-urlencoded";
-
-                    hp.ContentLength = data.Length;
-
-                    Stream ws = hp.GetRequestStream();
-
-                    // 发送数据
-
-                    ws.Write(data, 0, data.Length);
-                    ws.Close();
-
-
-                }
-
-
-                wr = (HttpWebResponse)hp.GetResponse();
-                sr = new StreamReader(wr.GetResponseStream(), encoding);
-
-
-
-                this.ResContent = sr.ReadToEnd();
-                sr.Close();
-                wr.Close();
-            }
-            catch (Exception exp)
-            {
-                this.ErrInfo += exp.Message;
-                if (wr != null)
-                {
-                    this.ResponseCode = Convert.ToInt32(wr.StatusCode);
-                }
-
-                return false;
-            }
-
-            this.ResponseCode = Convert.ToInt32(wr.StatusCode);
-
-#else
-
-#endif
             return true;
         }
     }

@@ -1,4 +1,4 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
 
     文件名：RedPackHttpUtility.cs
@@ -12,7 +12,6 @@
 
     修改标识：Senparc - 20260725
     修改描述：v1.19.0 增加红包证书请求的异步执行与取消传播
-
 ----------------------------------------------------------------*/
 
 #region Apache License Version 2.0
@@ -32,8 +31,19 @@ and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
+
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
+
+/*----------------------------------------------------------------
+    文件名：RedPackHttpUtility.cs
+    文件功能描述：RedPackHttpUtility.cs 的微信相关功能实现
+
+    创建标识：Senparc - 20260719
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
+----------------------------------------------------------------*/
 
 using System.IO;
 using System.Net;
@@ -42,9 +52,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml;
-#if !NET462
 using System.Net.Http;
-#endif
 
 namespace Senparc.Weixin.TenPay.V3
 {
@@ -57,25 +65,6 @@ namespace Senparc.Weixin.TenPay.V3
         {
             var document = new Senparc.CO2NET.ExtensionEntities.XmlDocument_XxeFixed();
 
-#if NET462
-            var request = (HttpWebRequest)WebRequest.Create(url);
-            request.ClientCertificates.Add(certificate);
-            request.Method = "post";
-
-            var postData = Encoding.UTF8.GetBytes(data);
-            request.ContentLength = postData.Length;
-            using (var requestStream = request.GetRequestStream())
-            {
-                requestStream.Write(postData, 0, postData.Length);
-            }
-
-            using (var response = (HttpWebResponse)request.GetResponse())
-            using (var responseStream = response.GetResponseStream())
-            using (var reader = new StreamReader(responseStream))
-            {
-                document.LoadXml(reader.ReadToEnd());
-            }
-#else
             using (var handler = new HttpClientHandler())
             {
                 handler.ClientCertificates.Add(certificate);
@@ -87,7 +76,6 @@ namespace Senparc.Weixin.TenPay.V3
                     document.Load(responseStream);
                 }
             }
-#endif
 
             return document;
         }
@@ -100,28 +88,6 @@ namespace Senparc.Weixin.TenPay.V3
         {
             var document = new Senparc.CO2NET.ExtensionEntities.XmlDocument_XxeFixed();
 
-#if NET462
-            var request = (HttpWebRequest)WebRequest.Create(url);
-            request.ClientCertificates.Add(certificate);
-            request.Method = "post";
-
-            var postData = Encoding.UTF8.GetBytes(data);
-            request.ContentLength = postData.Length;
-            using (cancellationToken.Register(request.Abort))
-            {
-                using (var requestStream = await request.GetRequestStreamAsync().ConfigureAwait(false))
-                {
-                    await requestStream.WriteAsync(postData, 0, postData.Length, cancellationToken).ConfigureAwait(false);
-                }
-
-                using (var response = (HttpWebResponse)await request.GetResponseAsync().ConfigureAwait(false))
-                using (var responseStream = response.GetResponseStream())
-                using (var reader = new StreamReader(responseStream))
-                {
-                    document.LoadXml(await reader.ReadToEndAsync().ConfigureAwait(false));
-                }
-            }
-#else
             using (var handler = new HttpClientHandler())
             {
                 handler.ClientCertificates.Add(certificate);
@@ -133,7 +99,6 @@ namespace Senparc.Weixin.TenPay.V3
                     document.Load(responseStream);
                 }
             }
-#endif
 
             return document;
         }

@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -14,17 +14,16 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
-  
+
     文件名：ShakeRedPackApi.cs
     文件功能描述：微信摇一摇红包预下单接口
-    
-    
+
+
     创建标识：Senparc - 20170925
 
     修改标识：Senparc - 20181226
@@ -36,6 +35,8 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260718
     修改描述：v1.18.3 确定性释放摇一摇红包请求的网络与证书资源
 
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;
@@ -46,9 +47,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Xml;
 
-#if !NET462
 using System.Net.Http;
-#endif
 
 namespace Senparc.Weixin.TenPay.V3
 {
@@ -73,15 +72,11 @@ namespace Senparc.Weixin.TenPay.V3
         {
             // .NET 9.0 兼容性改进：使用更灵活的证书加载标志
             X509KeyStorageFlags storageFlags;
-            #if NET9_0_OR_GREATER
             storageFlags = X509KeyStorageFlags.Exportable | X509KeyStorageFlags.PersistKeySet;
             if (System.OperatingSystem.IsWindows())
             {
                 storageFlags |= X509KeyStorageFlags.MachineKeySet;
             }
-            #else
-            storageFlags = X509KeyStorageFlags.PersistKeySet | X509KeyStorageFlags.MachineKeySet;
-            #endif
             return new X509Certificate2(certPath, password, storageFlags);
         }
 

@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -14,7 +14,6 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
@@ -48,7 +47,7 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
     修改标识：Senparc - 20180407
     修改描述：v14.10.13 优化 Get.Download() 方法，完善对 FileName 的判断
-  
+
     修改标识：Senparc - 20180928
     修改描述：将 CO2NET 已经移植的方法标记为过期
 
@@ -58,6 +57,8 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20190602
     修改描述：添加 Config.ThrownWhenJsonResultFaild 判断
 
+    修改标识：Senparc - 20261206
+    修改描述：v6.26.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 
@@ -69,9 +70,6 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Text;
-#if NET462
-using System.Web.Script.Serialization;
-#endif
 using Senparc.Weixin.Entities;
 using Senparc.Weixin.Exceptions;
 using System.Text.RegularExpressions;

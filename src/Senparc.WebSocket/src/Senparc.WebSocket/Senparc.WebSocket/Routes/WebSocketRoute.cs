@@ -1,4 +1,4 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
 
     文件名：WebSocketRoute.cs
@@ -7,7 +7,10 @@
 
 
     创建标识：Senparc - 20170126
-    创建描述：v0.1.2 
+    创建描述：v0.1.2
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.3.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;
@@ -16,39 +19,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-#if NET462
-using System.Web.Routing;
-#endif
 
 namespace Senparc.WebSocket
 {
-#if NET462
-    /// <summary>
-    /// WebSocketRoute
-    /// </summary>
-    public class WebSocketRoute : Route
-    {
-        /// <summary>
-        /// WebSocketRoute
-        /// </summary>
-        /// <param name="url"></param>
-        /// <param name="routeHandler"></param>
-        public WebSocketRoute(string url, IRouteHandler routeHandler)
-            : base(url, routeHandler)
-        {
-
-        }
-        /// <summary>
-        /// GetVirtualPath
-        /// </summary>
-        /// <param name="requestContext"></param>
-        /// <param name="values"></param>
-        /// <returns></returns>
-        public override VirtualPathData GetVirtualPath(RequestContext requestContext, RouteValueDictionary values)
-        {
-            return null;
-        }
-    }
-#endif
 }
 

@@ -10,6 +10,8 @@
     修改标识：Senparc - 20260725
     修改描述：v3.32.1 补齐 Windows、Linux Finance 原生函数绑定和资源释放
 
+    修改标识：Senparc - 20261206
+    修改描述：v3.33.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;
@@ -518,15 +520,7 @@ namespace Senparc.Weixin.Work.AdvancedAPIs.MsgAudit
         {
             get
             {
-#if NET462
-                var platform = Environment.OSVersion.Platform;
-                return platform == PlatformID.Win32NT ||
-                       platform == PlatformID.Win32Windows ||
-                       platform == PlatformID.Win32S ||
-                       platform == PlatformID.WinCE;
-#else
                 return RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
-#endif
             }
         }
 
@@ -537,11 +531,7 @@ namespace Senparc.Weixin.Work.AdvancedAPIs.MsgAudit
         {
             get
             {
-#if NET462
-                return Environment.OSVersion.Platform == PlatformID.Unix;
-#else
                 return RuntimeInformation.IsOSPlatform(OSPlatform.Linux);
-#endif
             }
         }
     }

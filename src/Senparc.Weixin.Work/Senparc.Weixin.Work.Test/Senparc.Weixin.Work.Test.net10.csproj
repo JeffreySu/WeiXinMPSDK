@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>1.0.6</Version>
+    <Version>1.1.0</Version>
     <PackageReleaseNotes>
       [2026-07-18] v1.0.1 Dependency update from Senparc.Weixin to 6.23.2; Senparc.Weixin.MP to 16.24.4; Senparc.Weixin.Work to 3.31.1
       [2026-07-20] v1.0.2 Dependency update from Senparc.Weixin to 6.24.0; Senparc.Weixin.MP to 16.25.0; Senparc.Weixin.Work to 3.32.0
@@ -89,6 +89,8 @@
       [2026-08-05] v1.0.6 补充企业微信审批新版分页协议契约测试
       1、验证 new_cursor 和 new_next_cursor 字段
       2、覆盖最后一页仍有审批单号但没有下一页游标的情况
+      [2026-12-06] v1.1.0 同步依赖项目版本并适配移除旧版 .NET Framework 支持后的现代 .NET 组件
+      1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
     </PackageReleaseNotes>
 
     <IsPackable>false</IsPackable>

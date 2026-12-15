@@ -1,4 +1,4 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
 
     文件名：WebSocketRouteHandler.cs
@@ -7,6 +7,8 @@
 
     创建标识：Senparc - 20170126
 
+    修改标识：Senparc - 20261206
+    修改描述：v1.3.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;
@@ -16,30 +18,8 @@ using System.Text;
 using System.Threading.Tasks;
 //using Microsoft.AspNetCore.Http;
 //using Microsoft.AspNetCore.Routing;
-#if NET462
-using System.Web;
-using System.Web.Routing;
-#endif
 
 namespace Senparc.WebSocket
 {
-#if NET462
-    /// <summary>
-    /// WebSocketHansler，处理WebSocket请求
-    /// </summary>
-    public class WebSocketRouteHandler: IRouteHandler
-    {
-        public IHttpHandler GetHttpHandler(RequestContext requestContext)
-        {
-            return new WebSocketHandler(requestContext);
-        }
-
-        //public RequestDelegate GetRequestHandler(HttpContext httpContext, RouteData routeData)
-        //{
-        //    //throw new NotImplementedException();
-        //    return new WebSocketHandler(requestContext);
-        //}
-    }
-#endif
 }
 

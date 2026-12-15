@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -14,7 +14,6 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
@@ -45,6 +44,8 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260726
     修改描述：v2.5.1 补齐微信支付 V3 退款、投诉、停车、医保、品牌入驻、商户开户和商户注销接口并增强 HTTP 与通知处理；支持微信支付品牌 API 专用鉴权与响应验签；限制品牌会员图片大小并避免 multipart 文件缓冲的重复数组分配
 
+    修改标识：Senparc - 20261206
+    修改描述：v2.7.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using Org.BouncyCastle.Crypto.Parameters;
@@ -705,9 +706,6 @@ namespace Senparc.Weixin.TenPayV3
                 //获取响应结果
                 string content = await responseMessage.Content.ReadAsStringAsync();//TODO:如果不正确也要返回详情
 
-#if DEBUG
-                Console.WriteLine("Content:" + content + ",,Headers:" + responseMessage.Headers.ToString());
-#endif
 
                 //检查响应代码
                 TenPayApiResultCode resultCode = TenPayApiResultCode.TryGetCode(responseMessage.StatusCode, content);

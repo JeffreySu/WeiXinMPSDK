@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -14,7 +14,6 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
@@ -34,14 +33,13 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260726
     修改描述：v1.19.0 使用 System.Text.Json 源生成元数据序列化 H5 支付场景参数；增强微信支付请求模型的 Native AOT 序列化兼容能力
 
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 //统一支付文档：https://pay.weixin.qq.com/wiki/doc/api/H5.php?chapter=9_1 
 //H5统一支付文档：https://pay.weixin.qq.com/wiki/doc/api/H5.php?chapter=9_20&index=1
 
-#if NET45
-using Senparc.CO2NET.Extensions;
-#endif
 
 namespace Senparc.Weixin.TenPay.V3
 {
@@ -106,17 +104,6 @@ namespace Senparc.Weixin.TenPay.V3
         /// <returns></returns>
         public override string ToString()
         {
-#if NET45
-            if (store_info != null)
-            {
-                return new { store_info = store_info }.ToJson();
-            }
-
-            if (h5_info != null)
-            {
-                return new { h5_info = h5_info }.ToJson();
-            }
-#else
             if (store_info != null)
             {
                 return TenPayJsonSerializer.Serialize(new StoreInfoJson { store_info = store_info });
@@ -141,7 +128,6 @@ namespace Senparc.Weixin.TenPay.V3
             {
                 return TenPayJsonSerializer.SerializeCustomH5Info(h5_info);
             }
-#endif
 
             return "";
         }

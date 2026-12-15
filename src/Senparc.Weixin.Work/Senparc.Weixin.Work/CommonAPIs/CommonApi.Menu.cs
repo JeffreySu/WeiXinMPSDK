@@ -1,15 +1,15 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
-    
+
     文件名：CommonApi.Menu.cs
     文件功能描述：自定义菜单API
-    
-    
+
+
     创建标识：Senparc - 20150313
-    
+
     修改标识：Senparc - 20150313
     修改描述：整理接口
- 
+
     修改标识：Senparc - 20150313
     修改描述：开放代理请求超时时间
 
@@ -22,6 +22,8 @@
     修改标识：Senparc - 20220306
     修改描述：添加 CreateMenuAsync() 异步方法
 
+    修改标识：Senparc - 20261206
+    修改描述：v3.33.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 /*
@@ -43,11 +45,7 @@ using Senparc.NeuChar;
 using Senparc.Weixin.CommonAPIs;
 using Senparc.CO2NET.Helpers;
 
-#if NET462
-using System.Web.Script.Serialization;
-#else
 using Newtonsoft.Json;
-#endif
 
 namespace Senparc.Weixin.Work.CommonAPIs
 {
@@ -123,11 +121,7 @@ namespace Senparc.Weixin.Work.CommonAPIs
             {
                 //@"{""menu"":{""button"":[{""type"":""click"",""name"":""单击测试"",""key"":""OneClick"",""sub_button"":[]},{""name"":""二级菜单"",""sub_button"":[{""type"":""click"",""name"":""返回文本"",""key"":""SubClickRoot_Text"",""sub_button"":[]},{""type"":""click"",""name"":""返回图文"",""key"":""SubClickRoot_News"",""sub_button"":[]},{""type"":""click"",""name"":""返回音乐"",""key"":""SubClickRoot_Music"",""sub_button"":[]}]}]}}"
                 object jsonResult = null;
-#if NET462
-
-#else
                 jsonResult = JsonConvert.DeserializeObject<object>(jsonString);
-#endif
                 var fullResult = jsonResult as Dictionary<string, object>;
                 if (fullResult != null && fullResult.ContainsKey("menu"))
                 {
@@ -476,7 +470,7 @@ namespace Senparc.Weixin.Work.CommonAPIs
             return await ApiHandlerWapper.TryCommonApiAsync(async accessToken =>
             {
                 var urlFormat = string.Format(Config.ApiWorkHost + "/cgi-bin/menu/create?access_token={0}&agentid={1}", accessToken.AsUrlData(), agentId);
-                
+
                 return await CommonJsonSend.SendAsync<WorkJsonResult>(accessToken, urlFormat, buttonData, CommonJsonSendType.POST, timeOut: timeOut);
 
             }, accessTokenOrAppKey);

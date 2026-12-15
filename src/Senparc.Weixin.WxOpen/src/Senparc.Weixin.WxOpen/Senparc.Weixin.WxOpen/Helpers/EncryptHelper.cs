@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -14,17 +14,16 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
-    
+
     文件名：EncryptHelper.cs
     文件功能描述：加密、解密处理类
-    
-    
+
+
     创建标识：Senparc - 20170130
 
     修改标识：Senparc - 20190402
@@ -39,6 +38,8 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20221129
     修改描述：v3.15.10 EncryptHelper.DecodeEncryptedData() 方法添加 keySize 参数
 
+    修改标识：Senparc - 20261206
+    修改描述：v3.29.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;
@@ -49,9 +50,6 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using Senparc.CO2NET.Helpers;
-#if NET462
-using System.Web.Script.Serialization;
-#endif
 using Senparc.Weixin.Exceptions;
 using Senparc.Weixin.Helpers;
 using Senparc.Weixin.WxOpen.Containers;
@@ -128,11 +126,7 @@ namespace Senparc.Weixin.WxOpen.Helpers
 
         private static byte[] AES_Decrypt(String Input, byte[] Iv, byte[] Key, int keySize = 128)
         {
-#if NET462
-            RijndaelManaged aes = new RijndaelManaged();
-#else
             SymmetricAlgorithm aes = Aes.Create();
-#endif
             aes.KeySize = keySize;//原始：256
             aes.BlockSize = 128;
             aes.Mode = CipherMode.CBC;

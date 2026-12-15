@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -18,11 +18,17 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
-#if NET462
-using System.Web;
-#else
+/*----------------------------------------------------------------
+    文件名：RefundQueryRequestHandler.cs
+    文件功能描述：RefundQueryRequestHandler.cs 的微信相关功能实现
+
+    创建标识：Senparc - 20140820
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
+----------------------------------------------------------------*/
+
 using Microsoft.AspNetCore.Http;
-#endif
 
 namespace Senparc.Weixin.TenPay.V2
 {

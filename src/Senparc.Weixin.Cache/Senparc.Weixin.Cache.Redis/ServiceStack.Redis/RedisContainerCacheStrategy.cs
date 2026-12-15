@@ -1,4 +1,18 @@
-﻿using System;
+/*----------------------------------------------------------------
+    Copyright (C) 2026 Senparc
+
+    文件名：RedisContainerCacheStrategy.cs
+    文件功能描述：RedisContainerCacheStrategy.cs 的微信相关功能实现
+
+
+    创建标识：Senparc - 20160308
+
+    修改标识：Senparc - 20261206
+    修改描述：v2.22.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
+
+----------------------------------------------------------------*/
+
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -136,11 +150,6 @@ namespace Senparc.Weixin.Cache.Redis
             _cache.SetEntryInHash(hash, cacheKey, value);
             //_cache.SetEntry(cacheKey, obj);
 
-#if DEBUG
-            var value1 = _cache.GetFromHash(cacheKey);//正常情况下可以得到 //_cache.GetValue(cacheKey);
-            var value2 = _cache.GetValueFromHash(hash, cacheKey);//正常情况下可以得到
-            var value3 = _cache.GetValue(cacheKey);//null
-#endif
         }
 
         public void RemoveFromCache(string key)

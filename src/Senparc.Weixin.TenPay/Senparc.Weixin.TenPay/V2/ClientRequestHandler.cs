@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -18,16 +18,22 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
+/*----------------------------------------------------------------
+    文件名：ClientRequestHandler.cs
+    文件功能描述：ClientRequestHandler.cs 的微信相关功能实现
+
+    创建标识：Senparc - 20140807
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
+----------------------------------------------------------------*/
+
 using System;
 using System.Collections;
 using System.Text;
 using Senparc.CO2NET.Helpers;
 
-#if NET462
-using System.Web;
-#else
 using Microsoft.AspNetCore.Http;
-#endif
 
 namespace Senparc.Weixin.TenPay.V2
 {
@@ -37,11 +43,7 @@ namespace Senparc.Weixin.TenPay.V2
         {
             Parameters = new Hashtable();
 
-#if NET462
-            this.HttpContext = httpContext ?? HttpContext.Current;
-#else
             this.HttpContext = httpContext ?? new DefaultHttpContext();
-#endif
         }
 
         /// <summary>
@@ -232,11 +234,7 @@ namespace Senparc.Weixin.TenPay.V2
 
         protected virtual string GetCharset()
         {
-#if NET462
-            return this.HttpContext.Request.ContentEncoding.BodyName;
-#else
             return Encoding.UTF8.WebName;
-#endif
         }
     }
 }

@@ -1,19 +1,21 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     文件名：Cryptography.cs
     文件功能描述：加解密算法
-    
-    
+
+
     创建标识：Senparc - 20140920
-    
+
     修改标识：Senparc - 20150313
     修改描述：整理接口
-    
+
     修改标识：Senparc - 20181226
     修改描述：v3.3.2 修改 DateTime 为 DateTimeOffset
 
     修改标识：Senparc - 20260718
     修改描述：v3.31.1 使用密码学安全随机数并规范 AES 资源释放
 
+    修改标识：Senparc - 20261206
+    修改描述：v3.33.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;
@@ -122,11 +124,7 @@ namespace Senparc.Weixin.Work.Tencent
         private static String AES_encrypt(String Input, byte[] Iv, byte[] Key)
         {
             SymmetricAlgorithm aes;
-#if NET462
-            aes = new RijndaelManaged();
-#else
             aes = Aes.Create();
-#endif
             using (aes)
             {
                 //秘钥的大小，以位为单位
@@ -154,11 +152,7 @@ namespace Senparc.Weixin.Work.Tencent
         private static String AES_encrypt(byte[] Input, byte[] Iv, byte[] Key)
         {
             SymmetricAlgorithm aes;
-#if NET462
-            aes = new RijndaelManaged();
-#else
             aes = Aes.Create();
-#endif
             using (aes)
             {
                 //秘钥的大小，以位为单位
@@ -229,11 +223,7 @@ namespace Senparc.Weixin.Work.Tencent
         private static byte[] AES_decrypt(String Input, byte[] Iv, byte[] Key)
         {
             SymmetricAlgorithm aes;
-#if NET462
-            aes = new RijndaelManaged();
-#else
             aes = Aes.Create();
-#endif
             using (aes)
             {
                 aes.KeySize = 256;

@@ -61,6 +61,7 @@ jobs:
     runs-on: windows-latest
     environment: nuget-publish
     permissions:
+      contents: read
       id-token: write
     steps:
       - uses: actions/setup-dotnet@v4

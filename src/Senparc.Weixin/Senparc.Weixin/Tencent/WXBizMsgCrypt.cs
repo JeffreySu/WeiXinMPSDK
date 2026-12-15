@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -14,17 +14,16 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     文件名：WXBizMsgCrypt.cs
     文件功能描述：加解密算法
-    
-    
+
+
     创建标识：Senparc - 20140920
-    
+
     修改标识：Senparc - 20150303
     修改描述：整理接口
 
@@ -34,6 +33,8 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260718
     修改描述：v6.23.2 规范 SHA1 哈希资源释放
 
+    修改标识：Senparc - 20261206
+    修改描述：v6.26.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;
@@ -281,11 +282,7 @@ namespace Senparc.Weixin.Tencent
             string hash = "";
             try
             {
-#if NET462
-                using (var sha = new SHA1CryptoServiceProvider())
-#else
                 using (var sha = SHA1.Create())
-#endif
                 {
                     enc = new ASCIIEncoding();
                     byte[] dataToHash = enc.GetBytes(raw);

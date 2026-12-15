@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -14,24 +14,26 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
- 
+
     文件名：RefundResponseHandler.cs
     文件功能描述：微信支付退款 响应处理
-    
-    
+
+
     创建标识：Senparc - 20150211
-    
+
     修改标识：Senparc - 20150303
     修改描述：整理接口
-    
+
     修改标识：Senparc - 20170623
     修改描述：使用 ASCII 字典排序
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;
@@ -42,11 +44,7 @@ using System.Text;
 
 using Senparc.CO2NET.Helpers;
 
-#if NET462
-using System.Web;
-#else
 using Microsoft.AspNetCore.Http;
-#endif
 
 
 namespace Senparc.Weixin.TenPay.V2
@@ -73,33 +71,6 @@ namespace Senparc.Weixin.TenPay.V2
 
         protected HttpContext HttpContext;
 
-#if NET462
-        /// <summary>
-        /// 获取服务器通知数据方式，进行参数获取
-        /// </summary>
-        /// <param name="httpContext"></param>
-        public RefundResponseHandler(HttpContext httpContext)
-        {
-            Parameters = new Hashtable();
-
-            this.HttpContext = httpContext ?? HttpContext.Current;
-            NameValueCollection collection;
-            if (this.HttpContext.Request.HttpMethod == "POST")
-            {
-                collection = this.HttpContext.Request.Form;
-            }
-            else
-            {
-                collection = this.HttpContext.Request.QueryString;
-            }
-
-            foreach (string k in collection)
-            {
-                string v = (string)collection[k];
-                this.SetParameter(k, v);
-            }
-        }
-#endif
 
         /// <summary>
         /// 获取密钥
@@ -173,26 +144,6 @@ namespace Senparc.Weixin.TenPay.V2
             return GetParameter("sign").ToLower().Equals(sign);
         }
 
-#if NET462
-        /// <summary>
-        /// 显示处理结果。
-        /// @param show_url 显示处</summary>
-        /// @throws IOException 
-        /// <param name="show_url"></param>
-        public void DoShow(string show_url)
-        {
-            string strHtml = "<html><head>\r\n" +
-                "<meta name=\"TENCENT_ONLINE_PAYMENT\" content=\"China TENCENT\">\r\n" +
-                "<script language=\"javascript\">\r\n" +
-                "window.location.href='" + show_url + "';\r\n" +
-                "</script>\r\n" +
-                "</head><body></body></html>";
-
-            this.HttpContext.Response.Write(strHtml);
-
-            this.HttpContext.Response.End();
-        }
-#endif
         /// <summary>
         /// 获取debug信息
         /// </summary>
@@ -209,11 +160,7 @@ namespace Senparc.Weixin.TenPay.V2
 
         protected virtual string getCharset()
         {
-#if NET462
-            return this.HttpContext.Request.ContentEncoding.BodyName;
-#else
             return Encoding.UTF8.WebName;
-#endif
         }
 
         /// <summary>

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -26,11 +26,7 @@ namespace Senparc.Weixin.MP.Test.Utilities
             //    fs.Flush();//直接保存，无需处理指针
             //}
 
-#if NETCOREAPP2_0_OR_GREATER || NET6_0_OR_GREATER
             var fileName = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..\\..\\..\\qr.jpg");
-#else
-            var fileName = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..\\..\\qr.jpg");
-#endif
 
             //上传素材
             var result = MediaApi.UploadTemporaryMedia(base._appId, UploadMediaFileType.image, fileName);
@@ -40,11 +36,7 @@ namespace Senparc.Weixin.MP.Test.Utilities
             var url = "https://sdk.weixin.senparc.com/images/v2/ewm_01.png";
 
 
-#if NETCOREAPP2_0_OR_GREATER || NET6_0_OR_GREATER
             var filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..\\..\\..\\");
-#else
-            var filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..\\..\\");
-#endif
 
             var downloadResult = Senparc.CO2NET.HttpUtility.Get.Download(CommonDI.CommonSP, url, filePath);
             Console.WriteLine(downloadResult);
@@ -52,11 +44,7 @@ namespace Senparc.Weixin.MP.Test.Utilities
             Assert.IsTrue(File.Exists(downloadResult));
 
             //完成之后通常需要强制修改文件名
-#if NETCOREAPP2_0_OR_GREATER || NET6_0_OR_GREATER
             File.Move(downloadResult, downloadResult + "core20.renamed.jpg");
-#else
-            File.Move(downloadResult, downloadResult + ".net45.renamed.jpg");
-#endif
         }
 
 

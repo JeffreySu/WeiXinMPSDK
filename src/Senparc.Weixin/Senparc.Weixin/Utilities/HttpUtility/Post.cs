@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -14,7 +14,6 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
@@ -57,6 +56,8 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260726
     修改描述：v6.25.0 新增基于 JsonTypeInfo 的 Post 响应解析以兼容裁剪与 Native AOT；增强微信 API 请求序列化、错误响应与 Native AOT 兼容能力
 
+    修改标识：Senparc - 20261206
+    修改描述：v6.26.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 
@@ -74,12 +75,7 @@ using Senparc.CO2NET.Helpers;
 using Senparc.Weixin.Helpers.Serializers;
 using System.Text.Json.Serialization.Metadata;
 
-#if NET462
-using System.Web.Script.Serialization;
-using Senparc.Weixin.HttpUtility;
-#else
 using System.Net.Http;
-#endif
 
 namespace Senparc.Weixin.HttpUtility
 {

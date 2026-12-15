@@ -1,16 +1,19 @@
+/*----------------------------------------------------------------
+    Copyright (C) 2026 Senparc
+
+    文件名：UnionIdToExternalUserIdResult.cs
+    文件功能描述：UnionIdToExternalUserIdResult.cs 的微信相关功能实现
+
+
+    创建标识：Senparc - 20230224
+
+    修改标识：Senparc - 20261206
+    修改描述：v3.33.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
+
+----------------------------------------------------------------*/
+
 ﻿using Senparc.Weixin.Entities;
 
-/* 项目“Senparc.Weixin.Work.net6 (netstandard2.1)”的未合并的更改
-在此之前:
-using System.Collections.Generic;
-在此之后:
-using Senparc.Weixin.Work;
-using Senparc.Weixin.Work.AdvancedAPIs;
-using Senparc.Weixin.Work.AdvancedAPIs.Corpgroup;
-using Senparc.Weixin.Work.AdvancedAPIs.Corpgroup;
-using Senparc.Weixin.Work.AdvancedAPIs.Corpgroup.Corp;
-using System.Collections.Generic;
-*/
 using System.Collections.Generic;
 
 namespace Senparc.Weixin.Work.AdvancedAPIs.Corpgroup.Base

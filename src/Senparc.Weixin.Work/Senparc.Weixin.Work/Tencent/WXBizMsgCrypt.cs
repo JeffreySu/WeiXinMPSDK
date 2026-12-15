@@ -1,4 +1,4 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     文件名：WXBizMsgCrypt.cs
     文件功能描述：加解密算法
 
@@ -17,6 +17,8 @@
     修改标识：Senparc - 20260724
     修改描述：v3.32.1 补齐企业微信通讯录、安全、智能机器人、微信客服和获客助手接口
 
+    修改标识：Senparc - 20261206
+    修改描述：v3.33.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using Senparc.CO2NET.Trace;
@@ -349,11 +351,7 @@ namespace Senparc.Weixin.Work.Tencent
             string hash = "";
             try
             {
-#if NET462
-                using (var sha = new SHA1CryptoServiceProvider())
-#else
                 using (var sha = SHA1.Create())
-#endif
                 {
                     enc = new ASCIIEncoding();
                     byte[] dataToHash = enc.GetBytes(raw);

@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -14,7 +14,6 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
@@ -34,15 +33,13 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20190929
     修改描述：v7.4.101 支持 .NET Core 3.0，修改 Request.EnableRewind() 方法为 Request.EnableBuffering()
 
+    修改标识：Senparc - 20261206
+    修改描述：v7.18.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
-#if !NET462
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
-#if NETSTANDARD2_0
-using Microsoft.AspNetCore.Http.Internal;
-#endif
 
 namespace Microsoft.AspNetCore.Http
 {
@@ -71,11 +68,7 @@ namespace Microsoft.AspNetCore.Http
         /// <returns></returns>
         public async Task Invoke(HttpContext context)
         {
-#if NETSTANDARD2_0
-            context.Request.EnableRewind();
-#else
             context.Request.EnableBuffering();//.NET Core 3.0 不再使用 EnableRewind()，改为 EnableBuffering()：https://github.com/aspnet/AspNetCore/issues/12505
-#endif
             await _next(context).ConfigureAwait(false);
         }
     }
@@ -96,4 +89,3 @@ namespace Microsoft.AspNetCore.Http
         }
     }
 }
-#endif

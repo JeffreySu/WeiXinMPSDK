@@ -1,4 +1,4 @@
-﻿/*----------------------------------------------------------------
+/*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
 
     文件名：WeixinInternalRequestAttribute.cs
@@ -7,24 +7,20 @@
 
     创建标识：Senparc - 20160801
 
-        
+
     修改标识：Senparc - 20170304
     修改描述：v4.2.0 修复浏览器状态判断问题
-    
+        修改标识：Senparc - 20261206
+    修改描述：v7.18.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-#if NET462
-using System.Web.Mvc;
-using System.Web;
-#else
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-#endif
 //using Senparc.Weixin.BrowserUtility;
 
 namespace Senparc.Weixin.MP.MvcExtension
@@ -56,11 +52,7 @@ namespace Senparc.Weixin.MP.MvcExtension
 
         public override void OnActionExecuting(ActionExecutingContext filterContext)
         {
-#if NET462
-            if (string.IsNullOrEmpty(_ignoreParameter) || string.IsNullOrEmpty(filterContext.RequestContext.HttpContext.Request.QueryString[_ignoreParameter]))
-#else
             if (string.IsNullOrEmpty(_ignoreParameter) || string.IsNullOrEmpty(filterContext.HttpContext.Request.Query[_ignoreParameter]))
-#endif
             {
 
                 //if (!filterContext.HttpContext.SideInWeixinBrowser())

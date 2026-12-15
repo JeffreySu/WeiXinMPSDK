@@ -58,7 +58,7 @@ namespace Senparc.Weixin.MP.AdvancedAPIs.Tests
                     first = new TemplateDataItem(string.Format("【测试-{0}】QrCode单元测试完成一个线程。", SystemTime.Now.ToString("T"))),
                     keyword1 = new TemplateDataItem(openId),
                     keyword2 = new TemplateDataItem("QrCode测试"),
-                    keyword3 = new TemplateDataItem(SystemTime.Now.Ticks.ToString("O")),
+                    keyword3 = new TemplateDataItem(SystemTime.Now.Ticks.ToString()),
                     remark = new TemplateDataItem("结果：" + result.errcode.ToString())
                 };
 

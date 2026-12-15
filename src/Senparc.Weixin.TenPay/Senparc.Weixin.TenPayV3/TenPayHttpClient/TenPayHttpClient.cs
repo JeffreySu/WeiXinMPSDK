@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -14,17 +14,16 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
-  
+
     文件名：TenPayHttpClient.cs
     文件功能描述：TenPayHttpClient
-    
-    
+
+
     创建标识：Senparc - 20220224
 
     修改标识：Senparc - 20220511
@@ -36,6 +35,8 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260718
     修改描述：v2.5.0 为支付请求传播取消并确定性释放响应资源
 
+    修改标识：Senparc - 20261206
+    修改描述：v2.7.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using Client.TenPayHttpClient.Signer;
@@ -182,9 +183,6 @@ namespace Senparc.Weixin.TenPayV3.TenPayHttpClient
 
                 //获取响应结果
                 string content = await responseMessage.Content.ReadAsStringAsync();//TODO:如果不正确也要返回详情
-#if DEBUG
-                Console.WriteLine("Content:" + content + ",,Headers:" + responseMessage.Headers.ToString());
-#endif
 
                 //检查响应代码
                 TenPayApiResultCode resutlCode = TenPayApiResultCode.TryGetCode(responseMessage.StatusCode, content);

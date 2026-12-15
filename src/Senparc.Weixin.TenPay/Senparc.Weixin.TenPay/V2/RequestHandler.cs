@@ -1,4 +1,4 @@
-﻿#region Apache License Version 2.0
+#region Apache License Version 2.0
 /*----------------------------------------------------------------
 
 Copyright 2026 Jeffrey Su & Suzhou Senparc Network Technology Co.,Ltd.
@@ -14,24 +14,26 @@ either express or implied. See the License for the specific language governing p
 and limitations under the License.
 
 Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
-
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
- 
+
     文件名：RequestHandler.cs
     文件功能描述：微信支付 请求处理
-    
-    
+
+
     创建标识：Senparc - 20150211
-    
+
     修改标识：Senparc - 20150303
     修改描述：整理接口
-    
+
     修改标识：Senparc - 20170623
     修改描述：使用 ASCII 字典排序
+
+    修改标识：Senparc - 20261206
+    修改描述：v1.21.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 ----------------------------------------------------------------*/
 
 using System;
@@ -40,11 +42,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Senparc.CO2NET.Helpers;
 
-#if NET462
-using System.Web;
-#else
 using Microsoft.AspNetCore.Http;
-#endif
 
 namespace Senparc.Weixin.TenPay.V2
 {
@@ -70,11 +68,7 @@ namespace Senparc.Weixin.TenPay.V2
         {
             Parameters = new Hashtable();
 
-#if NET462
-			this.HttpContext = httpContext ?? HttpContext.Current;
-#else
             this.HttpContext = httpContext ?? new DefaultHttpContext();
-#endif
         }
         /// <summary>
         /// 密钥
@@ -307,11 +301,7 @@ namespace Senparc.Weixin.TenPay.V2
 
         protected virtual string GetCharset()
         {
-#if NET462
-            return this.HttpContext.Request.ContentEncoding.BodyName;
-#else
             return Encoding.UTF8.WebName;
-#endif
         }
     }
 }

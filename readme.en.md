@@ -739,14 +739,6 @@ Donate:
 
 ## 📊 Project Operations Statistics
 
-### Star Growth Trend
-
-[![Star History](https://next.ossinsight.io/widgets/official/analyze-repo-stars-history/thumbnail.png?repo_id=7560589&image_size=auto&color_scheme=light)](https://ossinsight.io/analyze/JeffreySu/WeiXinMPSDK)
-
-### Issues Opened and Closed Trend
-
-[![Issues Opened and Closed](https://next.ossinsight.io/widgets/official/analyze-repo-issue-opened-and-closed/thumbnail.png?repo_id=7560589&image_size=auto&color_scheme=light)](https://next.ossinsight.io/widgets/official/analyze-repo-issue-opened-and-closed?repo_id=7560589)
-
 ### Total NuGet Downloads
 
 [![NuGet Downloads](https://img.shields.io/nuget/dt/Senparc.Weixin?style=for-the-badge&logo=nuget&label=NuGet%20Downloads)](https://www.nuget.org/packages/Senparc.Weixin)

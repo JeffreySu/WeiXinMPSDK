@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>2026.12.6</Version>
+    <Version>2026.12.17</Version>
     <LangVersion>10.0</LangVersion>
     <AssemblyName>Senparc.Weixin.All</AssemblyName>
     <RootNamespace>Senparc.Weixin.All</RootNamespace>
@@ -122,6 +122,7 @@
 		[2026-10-24] v2026.10.24 TenPayV3 v2.6.2 修复订单查询优惠出资字段的数字类型反序列化
 		[2026-12-04] v2026.12.4 Work v3.32.6 标签列表 tagid 改为整数，并兼容数字字符串反序列化（类型变更）
 		[2026-12-06] v2026.12.6 同步依赖项目版本并适配移除旧版 .NET Framework 支持后的现代 .NET 组件
+		[2026-12-17] v2026.12.17 修复公众号菜单序列化并支持配置普通 POST 请求的 JSON 序列化方法
 		1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
     </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>

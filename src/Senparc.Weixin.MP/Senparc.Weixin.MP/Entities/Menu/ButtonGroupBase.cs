@@ -29,9 +29,13 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     
     修改标识：Senparc - 20150303
     修改描述：整理接口
+
+    修改标识：Senparc - 20261217
+    修改描述：v16.26.1 序列化菜单按钮时保留实际类型字段
 ----------------------------------------------------------------*/
 
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace Senparc.Weixin.MP.Entities.Menu
 {
@@ -43,6 +47,7 @@ namespace Senparc.Weixin.MP.Entities.Menu
         /// <summary>
         /// 按钮数组，按钮个数应为1-3个
         /// </summary>
+        [JsonConverter(typeof(MenuButtonListJsonConverter<BaseButton>))]
         public List<BaseButton> button { get; set; }
 
         public ButtonGroupBase()

@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <!--<FrameworkPathOverride Condition="'$(TargetFramework)' == 'net35'">$(Net35FrameworkPathOverride)</FrameworkPathOverride>-->
-    <Version>6.26.0</Version>
+    <Version>6.26.1</Version>
     <LangVersion>12.0</LangVersion>
     <AssemblyName>Senparc.Weixin</AssemblyName>
     <RootNamespace>Senparc.Weixin</RootNamespace>
@@ -313,6 +313,7 @@
 			1、提供 WorkUserAuthenticationApiPathPrefix，默认 auth，支持 user 兼容私有化旧路径
 			[2026-12-06] v6.26.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 			1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
+			[2026-12-17] v6.26.1 支持初始化时配置普通 POST 请求的 JSON 序列化方法
     </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>

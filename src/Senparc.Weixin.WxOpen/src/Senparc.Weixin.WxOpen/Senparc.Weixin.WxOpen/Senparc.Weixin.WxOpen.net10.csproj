@@ -209,7 +209,10 @@
 		[2026-12-18] v3.29.1 兼容缺失事件节点的上下文缓存
 		[2026-12-19] v3.29.1 Align NeuChar 3.1.0 and CO2NET 5.0.1 dependencies
 		1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
-    </PackageReleaseNotes>
+		[2026-12-22] v3.29.1 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
+		1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
+		2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
+</PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">

@@ -18,6 +18,19 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
+/*----------------------------------------------------------------
+    Copyright (C) 2026 Senparc
+
+    文件名：RequestBaseListJsonConverter.cs
+    文件功能描述：企业微信客服请求消息列表的多态 JSON 转换器
+
+    创建标识：Senparc - 20261222
+
+    修改标识：Senparc - 20261222
+    修改描述：v3.33.1 修复客服请求消息派生类型恢复兼容性
+
+----------------------------------------------------------------*/
+
 using System;
 using System.Collections.Generic;
 using System.Text.Json;

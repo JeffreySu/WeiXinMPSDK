@@ -126,7 +126,10 @@
 		[2026-12-22] v2026.12.22 Remove the unused Newtonsoft.Json dependency from the modern WebSocket asset and align CO2NET/NeuChar package versions
 		1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
 		2、同步 Senparc.NeuChar.AspNet 2.1.0 及其 NeuChar.App 1.7.0 依赖
-    </PackageReleaseNotes>
+		[2026-12-22] v2026.12.22 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
+		1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
+		2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
+</PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">

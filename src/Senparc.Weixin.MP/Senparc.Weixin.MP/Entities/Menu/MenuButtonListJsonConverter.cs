@@ -18,6 +18,19 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 ----------------------------------------------------------------*/
 #endregion Apache License Version 2.0
 
+/*----------------------------------------------------------------
+    Copyright (C) 2026 Senparc
+
+    文件名：MenuButtonListJsonConverter.cs
+    文件功能描述：公众号菜单按钮列表的多态 JSON 转换器
+
+    创建标识：Senparc - 20261222
+
+    修改标识：Senparc - 20261222
+    修改描述：v16.26.1 修复菜单按钮运行时类型序列化兼容性
+
+----------------------------------------------------------------*/
+
 using System;
 using System.Collections.Generic;
 using System.Text.Json;

@@ -26,6 +26,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     
     
     创建标识：Senparc - 20190916
+
+    修改标识：Senparc - 20261222
+    修改描述：v3.33.1 保持未知响应消息的 JSON 兼容处理
     
 ----------------------------------------------------------------*/
 

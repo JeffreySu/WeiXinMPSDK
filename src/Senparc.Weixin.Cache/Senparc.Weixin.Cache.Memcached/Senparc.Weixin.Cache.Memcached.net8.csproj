@@ -25,38 +25,23 @@
 			v0.0.1
 			提供分布式缓存支持
 			.NET 4.0版本暂时未提供
-
 			v0.0.2
 			重构缓存策略，提供分布锁
-
 			v0.0.3 优化方法和接口
-
 			v0.0.4 优化方法和接口
-
 			v0.0.5  添加ServerList配制方法
-
 			v0.1.0
 			重构缓存，添加ObjectCacheStrategy
-
 			v0.2.0 重构分布式锁
-
 			v0.3.0 Memcached同步锁改为使用StoreMode.Add方法
-
 			v1.0.0 支持 .NET Core
-
 			v1.1.0 支持 .NET Core 2.0
-
 			v1.2.0 注释掉无效代码
-
 			v1.3.0 .net core下，MemcachedObjectCacheStrategy.GetMemcachedClientConfiguration()方法添加注入参数
-
 			v1.4.0 停止对 .net core 1.1 生成的独立版本
 			v1.4.1 提供 RegisterServices 进行快捷注册
-
 			v1.5.0-rc1 支持 .NET Core 2.1.0-rc1-final
-
 			v1.5.5 发布支持 .net core 2.1 的正式版
-
 			v2.0.0 引入 Senparc.CO2NET，支持 Senparc.Weixin v5.0
 			v2.0.6.1 支持 CO2NET v0.1.6.1
 			v2.0.9 支持 CO2NET v0.1.9
@@ -75,6 +60,9 @@
 			v2.5.101 提供 .Net Core 3.0 独立版本
 			v2.7.102 RegisterDomainCache() 方法重命名为 ActivityDomainCache()
 			[2026-07-24] 显式锁定 Newtonsoft.Json 13.0.4，修复传递依赖安全公告
+			[2026-12-22] v2.19-preivew.net.10 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
+			1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
+			2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
 </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
     <!--<Product>Senparc.Weixin.Cache.Memcached.dll</Product>-->
@@ -144,7 +132,7 @@
     <Compile Remove="MamcachedCacheLock.cs" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Senparc.CO2NET.Cache.Memcached" Version="5.1.3" />
+    <PackageReference Include="Senparc.CO2NET.Cache.Memcached" Version="6.0.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
   <ItemGroup>

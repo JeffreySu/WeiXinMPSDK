@@ -35,6 +35,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
@@ -53,6 +54,7 @@ namespace Senparc.Weixin.Work.Entities.Response
         /// <summary>
         /// 响应消息的XML对象（明文）
         /// </summary>
+        [JsonIgnore]
         public XDocument ResponseDocument { get; set; }
 
     }

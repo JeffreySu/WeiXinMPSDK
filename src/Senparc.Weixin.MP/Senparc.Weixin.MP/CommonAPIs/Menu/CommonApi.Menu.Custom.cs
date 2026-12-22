@@ -236,7 +236,7 @@ namespace Senparc.Weixin.MP.CommonAPIs
                 try
                 {
 
-                    var jsonResult = Newtonsoft.Json.JsonConvert.DeserializeObject<GetMenuResultFull>(jsonString);
+                    var jsonResult = SerializerHelper.GetObject<GetMenuResultFull>(jsonString);
 
                     if (jsonResult.menu == null || jsonResult.menu.button == null)
                     {

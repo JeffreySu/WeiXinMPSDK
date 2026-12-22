@@ -1,7 +1,8 @@
 # Public API compatibility gate
 
-This gate compares the current `netstandard2.1` assemblies with the previous
-published NuGet versions before packages can be pushed.
+This gate compares the current `net10.0` assemblies with the previous
+published NuGet versions' `netstandard2.1` assemblies before packages can be
+pushed.
 
 Run from the repository root:
 

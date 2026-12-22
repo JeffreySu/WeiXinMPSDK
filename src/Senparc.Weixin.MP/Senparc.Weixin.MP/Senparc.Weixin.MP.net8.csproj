@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net462;netstandard2.0;netstandard2.1</TargetFrameworks>
-    <Version>16.24-preivew.net.10</Version>
+    <Version>16.26.1</Version>
     <AssemblyName>Senparc.Weixin.MP</AssemblyName>
     <RootNamespace>Senparc.Weixin.MP</RootNamespace>
     <GeneratePackageOnBuild Condition=" '$(Configuration)' == 'Release' ">true</GeneratePackageOnBuild>
@@ -525,6 +525,7 @@
 		v16.20.3 添加 OCR 接口 / PR #2967
 		v16.20.5 中间件增加事件推送发布结果类型回调 / PR #2984
             [2024-08-06] v16.21.4 更新基础库，包括 Senparc.CO2NET 相关库、Senparc.AI
+			[2026-12-18] v16.26.1 修复菜单按钮多态序列化丢失类型和操作字段的问题，并兼容旧目标框架
 </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>
@@ -577,9 +578,9 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="Senparc.CO2NET.APM" Version="2.1.4" />
-    <PackageReference Include="Senparc.NeuChar" Version="3.0.0" />
-    <PackageReference Include="Senparc.NeuChar.App" Version="1.6.0" />
+    <PackageReference Include="Senparc.CO2NET.APM" Version="3.0.0" />
+    <PackageReference Include="Senparc.NeuChar" Version="3.1.0" />
+    <PackageReference Include="Senparc.NeuChar.App" Version="1.7.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Senparc.Weixin\Senparc.Weixin\Senparc.Weixin.net8.csproj" />

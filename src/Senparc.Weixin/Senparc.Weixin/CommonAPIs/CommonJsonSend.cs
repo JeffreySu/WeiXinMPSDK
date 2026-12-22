@@ -51,6 +51,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260726
     修改描述：v6.25.0 新增基于 JsonTypeInfo 的同步和异步微信 API 请求入口；增强微信 API 请求序列化、错误响应与 Native AOT 兼容能力
 
+    修改标识：Senparc - 20261218
+    修改描述：v6.26.1 支持初始化时配置普通 POST 请求的 JSON 序列化方法
+
 ----------------------------------------------------------------*/
 
 using System;
@@ -77,6 +80,18 @@ namespace Senparc.Weixin.CommonAPIs
     /// </summary>
     public static class CommonJsonSend
     {
+        private static Func<object, JsonSetting, string> _serializePostData = SerializerHelper.GetJsonString;
+
+        /// <summary>
+        /// 普通 POST 请求的 JSON 序列化方法。请在应用启动时配置；默认使用 CO2NET 序列化。
+        /// 不影响响应反序列化或使用 JsonTypeInfo 的重载。
+        /// </summary>
+        public static Func<object, JsonSetting, string> SerializePostData
+        {
+            get => _serializePostData;
+            set => _serializePostData = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
         private static readonly HttpClient AotHttpClient = new HttpClient(new HttpClientHandler
         {
             UseCookies = false
@@ -194,7 +209,7 @@ namespace Senparc.Weixin.CommonAPIs
                     case CommonJsonSendType.GET:
                         return Get.GetJson<T>(CommonDI.CommonSP, url, afterReturnText: getFailAction);
                     case CommonJsonSendType.POST:
-                        var jsonString = SerializerHelper.GetJsonString(data, jsonSetting);
+                        var jsonString = SerializePostData(data, jsonSetting);
                         using (MemoryStream ms = new MemoryStream())
                         {
                             using (var writer = new StreamWriter(ms, new UTF8Encoding(false), 1024, true))
@@ -273,7 +288,7 @@ namespace Senparc.Weixin.CommonAPIs
                     case CommonJsonSendType.GET:
                         return await Get.GetJsonAsync<T>(CommonDI.CommonSP, url, afterReturnText: getFailAction).ConfigureAwait(false);
                     case CommonJsonSendType.POST:
-                        var jsonString = SerializerHelper.GetJsonString(data, jsonSetting);
+                        var jsonString = SerializePostData(data, jsonSetting);
                         using (MemoryStream ms = new MemoryStream())
                         {
                             using (var writer = new StreamWriter(ms, new UTF8Encoding(false), 1024, true))

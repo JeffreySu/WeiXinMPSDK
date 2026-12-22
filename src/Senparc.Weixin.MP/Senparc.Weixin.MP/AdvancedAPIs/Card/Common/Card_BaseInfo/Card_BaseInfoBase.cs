@@ -48,8 +48,6 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 ----------------------------------------------------------------*/
 
 
-using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 using Senparc.CO2NET.Helpers.Serializers;
 using System.Collections.Generic;
 
@@ -75,7 +73,6 @@ namespace Senparc.Weixin.MP.AdvancedAPIs.Card
         /// code 码展示类型
         /// 必填
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
         [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public Card_CodeType code_type { get; set; }
         /// <summary>

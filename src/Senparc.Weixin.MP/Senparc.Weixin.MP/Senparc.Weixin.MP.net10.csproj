@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>16.26.0</Version>
+    <Version>16.26.1</Version>
     <AssemblyName>Senparc.Weixin.MP</AssemblyName>
     <RootNamespace>Senparc.Weixin.MP</RootNamespace>
     <GeneratePackageOnBuild Condition=" '$(Configuration)' == 'Release' ">true</GeneratePackageOnBuild>
@@ -476,6 +476,8 @@
 		[2026-10-24] v16.25.5 修复公众号接口枚举字符串响应反序列化并保持原有数字输出
 		[2026-12-06] v16.26.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 		1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
+		[2026-12-18] v16.26.1 修复菜单按钮多态序列化丢失类型和操作字段的问题
+		[2026-12-19] v16.26.1 Align NeuChar 3.1.0 and CO2NET 5.0.1 dependencies
     </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>
@@ -504,10 +506,10 @@
     <Compile Remove="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="Senparc.CO2NET.APM" Version="2.2.0" />
-    <PackageReference Include="Senparc.NeuChar" Version="3.0.0" />
-    <PackageReference Include="Senparc.NeuChar.App" Version="1.6.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" Condition="'$(TargetFramework)' != 'net10.0'" />
+    <PackageReference Include="Senparc.CO2NET.APM" Version="3.0.0" />
+    <PackageReference Include="Senparc.NeuChar" Version="3.1.0" />
+    <PackageReference Include="Senparc.NeuChar.App" Version="1.7.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Senparc.Weixin\Senparc.Weixin\Senparc.Weixin.net10.csproj" />

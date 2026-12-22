@@ -21,8 +21,7 @@
     <ItemGroup>
         <PackageReference Include="Senparc.AI.Agents" Version="0.7.2" />
         <PackageReference Include="Senparc.AI.Kernel" Version="0.29.0" />
-        <PackageReference Include="Senparc.NeuChar" Version="3.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.SignalR" Version="1.1.0" />
+        <PackageReference Include="Senparc.NeuChar" Version="3.1.0" />
         <PackageReference Include="Senparc.WebSocket" Version="1.2.1" />
         <PackageReference Include="Senparc.Weixin.Cache.Memcached" Version="2.19.3" />
         <PackageReference Include="Senparc.Weixin.Cache.Redis" Version="2.21.3" />
@@ -34,6 +33,9 @@
         <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
         <PackageReference Include="System.Diagnostics.FileVersionInfo" Version="4.3.0" />
         <PackageReference Include="ZXing.Net" Version="0.16.9" />
+    </ItemGroup>
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
     </ItemGroup>
     <ItemGroup>
     </ItemGroup>

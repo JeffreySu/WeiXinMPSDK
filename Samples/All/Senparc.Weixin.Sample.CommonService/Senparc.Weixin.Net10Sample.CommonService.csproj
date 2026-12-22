@@ -33,11 +33,13 @@
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Senparc.AI.AgentKernel" Version="0.1.11" />
-        <PackageReference Include="Senparc.NeuChar" Version="3.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.SignalR" Version="1.1.0" />
+        <PackageReference Include="Senparc.NeuChar" Version="3.1.0" />
         <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
         <PackageReference Include="System.Diagnostics.FileVersionInfo" Version="4.3.0" />
         <PackageReference Include="ZXing.Net" Version="0.16.9" />
+    </ItemGroup>
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\..\..\src\Senparc.WebSocket\src\Senparc.WebSocket\Senparc.WebSocket\Senparc.WebSocket.net10.csproj" />

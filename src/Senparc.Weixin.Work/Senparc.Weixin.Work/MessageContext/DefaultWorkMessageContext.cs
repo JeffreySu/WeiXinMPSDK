@@ -101,7 +101,7 @@ namespace Senparc.Weixin.Work.MessageContexts
                     break;
                 case RequestMsgType.Event:
                     //判断Event类型
-                    switch (doc.Root.Element("Event").Value.ToUpper())
+                    switch (doc?.Root?.Element("Event")?.Value?.ToUpperInvariant())
                     {
                         case "CLICK"://菜单点击
                             requestMessage = new RequestMessageEvent_Click();
@@ -149,7 +149,7 @@ namespace Senparc.Weixin.Work.MessageContexts
                             requestMessage = new RequestMessageEvent_Security();
                             break;
                         case "CHANGE_CONTACT"://通讯录更改推送(change_contact)
-                            switch (doc.Root.Element("ChangeType").Value.ToUpper())
+                            switch (doc?.Root?.Element("ChangeType")?.Value?.ToUpperInvariant())
                             {
                                 case "CREATE_USER":
                                     requestMessage = new RequestMessageEvent_Change_Contact_User_Create();
@@ -178,7 +178,7 @@ namespace Senparc.Weixin.Work.MessageContexts
                             }
                             break;
                         case "CHANGE_EXTERNAL_CONTACT"://客户变更回调
-                            switch (doc.Root.Element("ChangeType").Value.ToUpper())
+                            switch (doc?.Root?.Element("ChangeType")?.Value?.ToUpperInvariant())
                             {
                                 case "ADD_EXTERNAL_CONTACT":
                                     requestMessage = new RequestMessageEvent_Change_ExternalContact_Add();
@@ -207,13 +207,13 @@ namespace Senparc.Weixin.Work.MessageContexts
                             }
                             break;
                         case "CHANGE_EXTERNAL_CHAT"://客户群变更事件推送
-                            switch (doc.Root.Element("ChangeType").Value.ToUpper())
+                            switch (doc?.Root?.Element("ChangeType")?.Value?.ToUpperInvariant())
                             {
                                 case "CREATE":
                                     requestMessage = new RequestMessageEvent_Change_External_Chat_Create();
                                     break;
                                 case "UPDATE":
-                                    requestMessage = new RequestMessageEvent_Change_External_Chat_Update(doc.Root.Element("MemChangeList"));
+                                    requestMessage = new RequestMessageEvent_Change_External_Chat_Update(doc?.Root?.Element("MemChangeList"));
                                     break;
                                 case "DISMISS":
                                     requestMessage = new RequestMessageEvent_Change_External_Chat_Dismiss();
@@ -227,7 +227,7 @@ namespace Senparc.Weixin.Work.MessageContexts
                             //创建标签时，此项为tag，创建标签组时，此项为tag_group
                             //文档：https://developer.work.weixin.qq.com/document/path/92130#%E4%BC%81%E4%B8%9A%E5%AE%A2%E6%88%B7%E6%A0%87%E7%AD%BE%E5%88%9B%E5%BB%BA%E4%BA%8B%E4%BB%B6
                             var tagType = doc.Root.Element("TagType")?.Value;
-                            switch (doc.Root.Element("ChangeType").Value.ToUpper())
+                            switch (doc?.Root?.Element("ChangeType")?.Value?.ToUpperInvariant())
                             {
                                 case "CREATE":
                                     requestMessage = new RequestMessageEvent_Change_External_Tag_Create(tagType);

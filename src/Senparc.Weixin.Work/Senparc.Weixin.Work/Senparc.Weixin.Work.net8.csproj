@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net462;netstandard2.0;netstandard2.1</TargetFrameworks>
-    <Version>3.30.2</Version>
+    <Version>3.33.1</Version>
     <LangVersion>10.0</LangVersion>
     <AssemblyName>Senparc.Weixin.Work</AssemblyName>
     <RootNamespace>Senparc.Weixin.Work</RootNamespace>
@@ -221,6 +221,8 @@
 		[2025-10-10] v3.29.0 Webhook 添加 Markdown2 接口 感谢 @bbhxwl（Issue #3201）
 		[2025-12-23] v3.30.1 修复 Webhook SendFile 接口参数格式，符合企业微信官方文档
 		[2026-05-23] v3.30.2 fix: 修复 MediaApi 文件上传接口 fileDictionary 格式错误，导致媒体文件为空的问题
+			[2026-12-18] v3.33.1 兼容缺失事件节点的上下文缓存，并排除未知响应消息的 XML 文档序列化
+			[2026-12-18] v3.33.1 修复企业微信菜单和客服请求消息集合按基类序列化导致的字段丢失
 </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
     <SignAssembly>False</SignAssembly>
@@ -266,7 +268,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="Senparc.NeuChar" Version="3.0.0" />
+    <PackageReference Include="Senparc.NeuChar" Version="3.1.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Senparc.Weixin\Senparc.Weixin\Senparc.Weixin.net8.csproj" />

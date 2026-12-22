@@ -20,7 +20,10 @@
       [2026-09-29] v1.0.7 增加媒体上传和群发返回结果字符串及数字枚举反序列化回归测试
       [2026-12-06] v1.1.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
       1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
-    </PackageReleaseNotes>
+      [2026-12-22] v1.1.0 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
+      1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
+      2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
+</PackageReleaseNotes>
     <!--<AssemblyName>Senparc.Weixin.MP.Test</AssemblyName>-->
 
     <IsPackable>false</IsPackable>
@@ -36,6 +39,7 @@
     <PackageReference Include="Moq" Version="4.20.69" />
     <PackageReference Include="MSTest.TestAdapter" Version="2.2.10" />
     <PackageReference Include="MSTest.TestFramework" Version="2.2.10" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>

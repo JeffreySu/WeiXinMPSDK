@@ -119,7 +119,10 @@
 		[2026-10-24] v2.6.2 修复订单查询优惠出资字段的数字类型反序列化
 		[2026-12-06] v2.7.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
 		1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
-    </PackageReleaseNotes>
+		[2026-12-22] v2.7.0 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
+		1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
+		2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
+</PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
@@ -144,7 +147,7 @@
   <ItemGroup>
     <PackageReference Include="BouncyCastle.Cryptography" Version="2.4.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="Senparc.CO2NET.AspNet" Version="2.1.4" />
+    <PackageReference Include="Senparc.CO2NET.AspNet" Version="3.0.0" />
     <PackageReference Include="System.Security.Cryptography.Cng" Version="5.0.0" />
   </ItemGroup>
   <ItemGroup>

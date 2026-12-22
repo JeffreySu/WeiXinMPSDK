@@ -10,7 +10,10 @@
 		  [2026-07-31] v1.0.2 升级企业微信示例依赖
 		  1、升级 Senparc.Weixin.AspNet 1.6.6 与 Work 3.32.1
 		  2、升级 Senparc.Weixin.Work.Middleware 至 1.5.5
-		</PackageReleaseNotes>
+		  [2026-12-22] v1.0.2 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
+		  1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
+		  2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
+</PackageReleaseNotes>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 
@@ -34,9 +37,9 @@
 
 	<!--引用 Nuget 包-->
 	<ItemGroup>
-	  <PackageReference Include="Senparc.Weixin.AspNet" Version="1.6.6" />
-	  <PackageReference Include="Senparc.Weixin.Work" Version="3.32.1" />
-	  <PackageReference Include="Senparc.Weixin.Work.Middleware" Version="1.5.5" />
+	  <PackageReference Include="Senparc.Weixin.AspNet" Version="1.7.0" />
+	  <PackageReference Include="Senparc.Weixin.Work" Version="3.33.1" />
+	  <PackageReference Include="Senparc.Weixin.Work.Middleware" Version="1.6.0" />
 	</ItemGroup>
 
 	<!--直接引用源码-->

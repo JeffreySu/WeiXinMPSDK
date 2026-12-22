@@ -7,6 +7,7 @@
     <CompatibilityTargetFramework>netstandard2.1</CompatibilityTargetFramework>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <CurrentTargetFramework>net10.0</CurrentTargetFramework>
 
     <CoreBaselineVersion>6.24.0</CoreBaselineVersion>
     <TenPayBaselineVersion>1.18.3</TenPayBaselineVersion>
@@ -23,20 +24,20 @@
     <OpenBaselineAssembly>$([System.IO.Path]::Combine('$(NuGetPackageRoot)', 'senparc.weixin.open', '$(OpenBaselineVersion)', 'lib/$(CompatibilityTargetFramework)/Senparc.Weixin.Open.dll'))</OpenBaselineAssembly>
     <WorkBaselineAssembly>$([System.IO.Path]::Combine('$(NuGetPackageRoot)', 'senparc.weixin.work', '$(WorkBaselineVersion)', 'lib/$(CompatibilityTargetFramework)/Senparc.Weixin.Work.dll'))</WorkBaselineAssembly>
     <TenPayV3BaselineAssembly>$([System.IO.Path]::Combine('$(NuGetPackageRoot)', 'senparc.weixin.tenpayv3', '$(TenPayV3BaselineVersion)', 'lib/$(CompatibilityTargetFramework)/Senparc.Weixin.TenPayV3.dll'))</TenPayV3BaselineAssembly>
-    <CoreCurrentAssembly Condition="'$(ApiCompatConfiguration)' == 'Release'">$(RepositoryRoot)src/BuildOutPut/$(CompatibilityTargetFramework)/Senparc.Weixin.dll</CoreCurrentAssembly>
-    <TenPayCurrentAssembly Condition="'$(ApiCompatConfiguration)' == 'Release'">$(RepositoryRoot)src/BuildOutPut/$(CompatibilityTargetFramework)/Senparc.Weixin.TenPay.dll</TenPayCurrentAssembly>
-    <MpCurrentAssembly Condition="'$(ApiCompatConfiguration)' == 'Release'">$(RepositoryRoot)src/BuildOutPut/$(CompatibilityTargetFramework)/Senparc.Weixin.MP.dll</MpCurrentAssembly>
-    <WxOpenCurrentAssembly Condition="'$(ApiCompatConfiguration)' == 'Release'">$(RepositoryRoot)src/BuildOutPut/$(CompatibilityTargetFramework)/Senparc.Weixin.WxOpen.dll</WxOpenCurrentAssembly>
-    <OpenCurrentAssembly Condition="'$(ApiCompatConfiguration)' == 'Release'">$(RepositoryRoot)src/BuildOutPut/$(CompatibilityTargetFramework)/Senparc.Weixin.Open.dll</OpenCurrentAssembly>
-    <WorkCurrentAssembly Condition="'$(ApiCompatConfiguration)' == 'Release'">$(RepositoryRoot)src/BuildOutPut/$(CompatibilityTargetFramework)/Senparc.Weixin.Work.dll</WorkCurrentAssembly>
-    <TenPayV3CurrentAssembly Condition="'$(ApiCompatConfiguration)' == 'Release'">$(RepositoryRoot)src/BuildOutPut/$(CompatibilityTargetFramework)/Senparc.Weixin.TenPayV3.dll</TenPayV3CurrentAssembly>
-    <CoreCurrentAssembly Condition="'$(CoreCurrentAssembly)' == ''">$(RepositoryRoot)src/Senparc.Weixin/Senparc.Weixin/bin/$(ApiCompatConfiguration)/$(CompatibilityTargetFramework)/Senparc.Weixin.dll</CoreCurrentAssembly>
-    <TenPayCurrentAssembly Condition="'$(TenPayCurrentAssembly)' == ''">$(RepositoryRoot)src/Senparc.Weixin.TenPay/Senparc.Weixin.TenPay/bin/$(ApiCompatConfiguration)/$(CompatibilityTargetFramework)/Senparc.Weixin.TenPay.dll</TenPayCurrentAssembly>
-    <MpCurrentAssembly Condition="'$(MpCurrentAssembly)' == ''">$(RepositoryRoot)src/Senparc.Weixin.MP/Senparc.Weixin.MP/bin/$(ApiCompatConfiguration)/$(CompatibilityTargetFramework)/Senparc.Weixin.MP.dll</MpCurrentAssembly>
-    <WxOpenCurrentAssembly Condition="'$(WxOpenCurrentAssembly)' == ''">$(RepositoryRoot)src/Senparc.Weixin.WxOpen/src/Senparc.Weixin.WxOpen/Senparc.Weixin.WxOpen/bin/$(ApiCompatConfiguration)/$(CompatibilityTargetFramework)/Senparc.Weixin.WxOpen.dll</WxOpenCurrentAssembly>
-    <OpenCurrentAssembly Condition="'$(OpenCurrentAssembly)' == ''">$(RepositoryRoot)src/Senparc.Weixin.Open/Senparc.Weixin.Open/bin/$(ApiCompatConfiguration)/$(CompatibilityTargetFramework)/Senparc.Weixin.Open.dll</OpenCurrentAssembly>
-    <WorkCurrentAssembly Condition="'$(WorkCurrentAssembly)' == ''">$(RepositoryRoot)src/Senparc.Weixin.Work/Senparc.Weixin.Work/bin/$(ApiCompatConfiguration)/$(CompatibilityTargetFramework)/Senparc.Weixin.Work.dll</WorkCurrentAssembly>
-    <TenPayV3CurrentAssembly Condition="'$(TenPayV3CurrentAssembly)' == ''">$(RepositoryRoot)src/Senparc.Weixin.TenPay/Senparc.Weixin.TenPayV3/bin/$(ApiCompatConfiguration)/$(CompatibilityTargetFramework)/Senparc.Weixin.TenPayV3.dll</TenPayV3CurrentAssembly>
+    <CoreCurrentAssembly Condition="'$(ApiCompatConfiguration)' == 'Release'">$(RepositoryRoot)src/BuildOutPut/$(CurrentTargetFramework)/Senparc.Weixin.dll</CoreCurrentAssembly>
+    <TenPayCurrentAssembly Condition="'$(ApiCompatConfiguration)' == 'Release'">$(RepositoryRoot)src/BuildOutPut/$(CurrentTargetFramework)/Senparc.Weixin.TenPay.dll</TenPayCurrentAssembly>
+    <MpCurrentAssembly Condition="'$(ApiCompatConfiguration)' == 'Release'">$(RepositoryRoot)src/BuildOutPut/$(CurrentTargetFramework)/Senparc.Weixin.MP.dll</MpCurrentAssembly>
+    <WxOpenCurrentAssembly Condition="'$(ApiCompatConfiguration)' == 'Release'">$(RepositoryRoot)src/BuildOutPut/$(CurrentTargetFramework)/Senparc.Weixin.WxOpen.dll</WxOpenCurrentAssembly>
+    <OpenCurrentAssembly Condition="'$(ApiCompatConfiguration)' == 'Release'">$(RepositoryRoot)src/BuildOutPut/$(CurrentTargetFramework)/Senparc.Weixin.Open.dll</OpenCurrentAssembly>
+    <WorkCurrentAssembly Condition="'$(ApiCompatConfiguration)' == 'Release'">$(RepositoryRoot)src/BuildOutPut/$(CurrentTargetFramework)/Senparc.Weixin.Work.dll</WorkCurrentAssembly>
+    <TenPayV3CurrentAssembly Condition="'$(ApiCompatConfiguration)' == 'Release'">$(RepositoryRoot)src/BuildOutPut/$(CurrentTargetFramework)/Senparc.Weixin.TenPayV3.dll</TenPayV3CurrentAssembly>
+    <CoreCurrentAssembly Condition="'$(CoreCurrentAssembly)' == ''">$(RepositoryRoot)src/Senparc.Weixin/Senparc.Weixin/bin/$(ApiCompatConfiguration)/$(CurrentTargetFramework)/Senparc.Weixin.dll</CoreCurrentAssembly>
+    <TenPayCurrentAssembly Condition="'$(TenPayCurrentAssembly)' == ''">$(RepositoryRoot)src/Senparc.Weixin.TenPay/Senparc.Weixin.TenPay/bin/$(ApiCompatConfiguration)/$(CurrentTargetFramework)/Senparc.Weixin.TenPay.dll</TenPayCurrentAssembly>
+    <MpCurrentAssembly Condition="'$(MpCurrentAssembly)' == ''">$(RepositoryRoot)src/Senparc.Weixin.MP/Senparc.Weixin.MP/bin/$(ApiCompatConfiguration)/$(CurrentTargetFramework)/Senparc.Weixin.MP.dll</MpCurrentAssembly>
+    <WxOpenCurrentAssembly Condition="'$(WxOpenCurrentAssembly)' == ''">$(RepositoryRoot)src/Senparc.Weixin.WxOpen/src/Senparc.Weixin.WxOpen/Senparc.Weixin.WxOpen/bin/$(ApiCompatConfiguration)/$(CurrentTargetFramework)/Senparc.Weixin.WxOpen.dll</WxOpenCurrentAssembly>
+    <OpenCurrentAssembly Condition="'$(OpenCurrentAssembly)' == ''">$(RepositoryRoot)src/Senparc.Weixin.Open/Senparc.Weixin.Open/bin/$(ApiCompatConfiguration)/$(CurrentTargetFramework)/Senparc.Weixin.Open.dll</OpenCurrentAssembly>
+    <WorkCurrentAssembly Condition="'$(WorkCurrentAssembly)' == ''">$(RepositoryRoot)src/Senparc.Weixin.Work/Senparc.Weixin.Work/bin/$(ApiCompatConfiguration)/$(CurrentTargetFramework)/Senparc.Weixin.Work.dll</WorkCurrentAssembly>
+    <TenPayV3CurrentAssembly Condition="'$(TenPayV3CurrentAssembly)' == ''">$(RepositoryRoot)src/Senparc.Weixin.TenPay/Senparc.Weixin.TenPayV3/bin/$(ApiCompatConfiguration)/$(CurrentTargetFramework)/Senparc.Weixin.TenPayV3.dll</TenPayV3CurrentAssembly>
 
     <ApiCompatTaskAssembly>$(MSBuildSDKsPath)/Microsoft.NET.Sdk/tools/net10.0/Microsoft.DotNet.ApiCompat.Task.dll</ApiCompatTaskAssembly>
     <RoslynAssembliesPath>$(MSBuildToolsPath)/Roslyn/bincore</RoslynAssembliesPath>
@@ -136,7 +137,7 @@
     <MSBuild Projects="@(CurrentProject)"
              Targets="Build"
              BuildInParallel="false"
-             Properties="Configuration=$(ApiCompatConfiguration);TargetFramework=$(CompatibilityTargetFramework);GeneratePackageOnBuild=false;RestoreIgnoreFailedSources=false;EnableSourceControlManagerQueries=false;EnableSourceLink=false;PublishRepositoryUrl=false" />
+             Properties="Configuration=$(ApiCompatConfiguration);TargetFramework=$(CurrentTargetFramework);GeneratePackageOnBuild=false;RestoreIgnoreFailedSources=false;EnableSourceControlManagerQueries=false;EnableSourceLink=false;PublishRepositoryUrl=false" />
   </Target>
 
   <Target Name="ValidateApiCompatibility" DependsOnTargets="BuildCurrentAssemblies">

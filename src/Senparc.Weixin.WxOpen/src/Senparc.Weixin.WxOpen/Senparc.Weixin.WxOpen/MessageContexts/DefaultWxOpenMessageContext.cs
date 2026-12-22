@@ -55,7 +55,7 @@ namespace Senparc.Weixin.WxOpen.MessageContexts
                     break;
                 case RequestMsgType.Event:
                     //判断Event类型
-                    switch (doc.Root.Element("Event").Value.ToUpper())
+                    switch (doc?.Root?.Element("Event")?.Value?.ToUpperInvariant())
                     {
                         case "USER_ENTER_TEMPSESSION"://进入客服会话
                             requestMessage = new RequestMessageEvent_UserEnterTempSession();

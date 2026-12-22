@@ -26,7 +26,6 @@
 			v0.1.0 从 Senparc.Weixin.MP 和 Senparc.Weixin.Work 抽象并分离独立的微信支付模块
 			v0.2.0 支持 Senparc.Weixin v6.0.1
 			v0.2.1 优化支付模板Html5Order方法
-
 			v1.0.0 Senparc.Weixin 6.1.4
 			v1.0.1 优化 TenPayV3Result.GetXmlValues() 方法
 			v1.1.0 完善子账号 SubMchId 相关参数
@@ -59,6 +58,9 @@
 			v1.11.4 使用 Senparc.Weixin.Config.TenPayV3Host 提供可配置的 API 域名
 			v1.12.8 TenPayUtil.GetNoncestr() 弃用 MD5 加密方法
             [2024-08-06] v1.14.4 更新基础库，包括 Senparc.CO2NET 相关库、Senparc.AI
+            [2026-12-22] v1.18-preivew.net.10 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
+            1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
+            2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
 </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>
@@ -98,7 +100,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.2.2" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Senparc.CO2NET.AspNet" Version="2.1.3" />
+    <PackageReference Include="Senparc.CO2NET.AspNet" Version="3.0.0" />
     <PackageReference Include="System.Text.Json" Version="8.0.5" />
   </ItemGroup>
   <ItemGroup>

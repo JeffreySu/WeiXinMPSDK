@@ -33,6 +33,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20261024
     修改描述：兼容 System.Text.Json 枚举字符串并保持旧 JSON 契约
 
+    修改标识：Senparc - 20261218
+    修改描述：v3.33.1 保留客服请求消息集合中的具体消息字段
+
 ----------------------------------------------------------------*/
 
 using System;
@@ -42,6 +45,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Senparc.NeuChar.Entities;
 using Senparc.Weixin.Entities;
+using System.Text.Json.Serialization;
 
 namespace Senparc.Weixin.Work.Entities.Request.KF
 {
@@ -51,6 +55,7 @@ namespace Senparc.Weixin.Work.Entities.Request.KF
         public AgentType AgentType { get; set; }
         public string ToUserName { get; set; }
         public int ItemCount { get; set; }
+        [JsonConverter(typeof(RequestBaseListJsonConverter))]
         public List<RequestBase> Items { get; set; }
         public long PackageId { get; set; }
     }

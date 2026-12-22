@@ -10,7 +10,10 @@
 		  [2026-07-31] v2.0.0 简易公众号示例迁移至 .NET 10
 		  1、目标框架由 net8.0 升级为 net10.0
 		  2、适配 .NET 10 运行时与现有公众号聚合包调用方式
-		</PackageReleaseNotes>
+		  [2026-12-22] v2.0.0 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
+		  1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
+		  2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
+</PackageReleaseNotes>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 
@@ -25,7 +28,7 @@
 		<EmbeddedResource Include="wwwroot\**\*" />
 	</ItemGroup>
 	<ItemGroup>
-	  <PackageReference Include="Senparc.Weixin.All" Version="2026.7.29" />
+	  <PackageReference Include="Senparc.Weixin.All" Version="2026.12.22" />
 	</ItemGroup>
 	<!-- 此节点为 Sample 共享文件需要而添加，实际项目无需添加 -->
 	<Import Project="..\..\Shared\Senparc.Weixin.Sample.Shared\Senparc.Weixin.Sample.Shared.projitems" Label="Shared" />

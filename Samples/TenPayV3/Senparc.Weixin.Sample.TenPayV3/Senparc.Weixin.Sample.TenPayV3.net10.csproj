@@ -10,7 +10,10 @@
 		  [2026-07-31] v1.0.2 升级微信支付 V3 示例依赖
 		  1、升级 Senparc.Weixin.AspNet 1.6.6、MP 16.25.1 与 MP.MVC 7.17.4
 		  2、升级 Senparc.Weixin.TenPayV3 至 2.6.0
-		</PackageReleaseNotes>
+		  [2026-12-22] v1.0.2 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
+		  1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
+		  2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
+</PackageReleaseNotes>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 
@@ -34,10 +37,10 @@
 
 	<!--引用 Nuget 包-->
 	<ItemGroup>
-		<PackageReference Include="Senparc.Weixin.AspNet" Version="1.6.6" />
-		<PackageReference Include="Senparc.Weixin.MP" Version="16.25.1" />
-		<PackageReference Include="Senparc.Weixin.MP.MVC" Version="7.17.4" />
-		<PackageReference Include="Senparc.Weixin.TenpayV3" Version="2.6.0" />
+		<PackageReference Include="Senparc.Weixin.AspNet" Version="1.7.0" />
+		<PackageReference Include="Senparc.Weixin.MP" Version="16.26.1" />
+		<PackageReference Include="Senparc.Weixin.MP.MVC" Version="7.18.0" />
+		<PackageReference Include="Senparc.Weixin.TenpayV3" Version="2.7.0" />
 		<PackageReference Include="System.Drawing.Common" Version="8.0.0" />
 		<PackageReference Include="ZXing.Net" Version="0.16.9" />
 	</ItemGroup>

@@ -11,6 +11,11 @@
     <ToolCommandName>weixin</ToolCommandName>
     <PackageId>Senparc.Weixin.CLI</PackageId>
     <Version>1.0.0-preview.1</Version>
+    <PackageReleaseNotes>
+        [2026-12-22] v1.0.0-preview.1 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
+        1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
+        2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
+</PackageReleaseNotes>
     <Authors>Senparc</Authors>
     <Description>Policy-controlled AI development harness for Senparc.Weixin.</Description>
     <PackageTags>Senparc;Weixin;WeChat;CLI;AI;Agent;MAF;Harness</PackageTags>
@@ -24,7 +29,7 @@
     <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.1" />
     <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.1" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.1" />
-    <PackageReference Include="Senparc.AI.AgentKernel" Version="0.1.10" />
+    <PackageReference Include="Senparc.AI.AgentKernel" Version="0.1.17" />
   </ItemGroup>
 
   <ItemGroup>

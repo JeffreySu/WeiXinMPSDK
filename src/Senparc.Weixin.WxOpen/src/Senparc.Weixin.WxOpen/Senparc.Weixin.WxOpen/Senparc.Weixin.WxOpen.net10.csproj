@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>3.29.0</Version>
+    <Version>3.29.1</Version>
     <LangVersion>10.0</LangVersion>
     <AssemblyName>Senparc.Weixin.WxOpen</AssemblyName>
     <RootNamespace>Senparc.Weixin.WxOpen</RootNamespace>
@@ -206,8 +206,13 @@
 		[2026-08-05] v3.28.3 Dependency update from Senparc.Weixin.MP to 16.25.3
 		[2026-10-24] v3.28.4 修复小程序接口 Newtonsoft 属性在 System.Text.Json 下的映射
 		[2026-12-06] v3.29.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
+		[2026-12-18] v3.29.1 兼容缺失事件节点的上下文缓存
+		[2026-12-19] v3.29.1 Align NeuChar 3.1.0 and CO2NET 5.0.1 dependencies
 		1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
-    </PackageReleaseNotes>
+		[2026-12-22] v3.29.1 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
+		1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
+		2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
+</PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
@@ -228,7 +233,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="Senparc.NeuChar" Version="3.0.0" />
+    <PackageReference Include="Senparc.NeuChar" Version="3.1.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\Senparc.Weixin.MP\Senparc.Weixin.MP\Senparc.Weixin.MP.net10.csproj" />

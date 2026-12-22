@@ -37,6 +37,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
     修改标识：Senparc - 20261206
     修改描述：v6.26.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
+
+    修改标识：Senparc - 20261218
+    修改描述：v6.26.1 恢复旧目标框架下证书注册的运行时和 TLS 兼容性
 ----------------------------------------------------------------*/
 
 using Microsoft.Extensions.Configuration;
@@ -54,6 +57,8 @@ using System.IO;
 using System.Net.Http;
 using System.Net.Security;
 using System.Security.Cryptography.X509Certificates;
+using System.Runtime.InteropServices;
+using System.Security.Authentication;
 using System.Threading.Tasks;
 
 namespace Senparc.Weixin.RegisterServices
@@ -217,7 +222,7 @@ namespace Senparc.Weixin.RegisterServices
                             // Exportable 允许私钥导出，提高跨平台兼容性
                             // DefaultKeySet 让系统选择合适的密钥存储位置
                             storageFlags = X509KeyStorageFlags.Exportable | X509KeyStorageFlags.PersistKeySet;
-                            if (System.OperatingSystem.IsWindows())
+                            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
                             {
                                 // 仅在 Windows 上使用 MachineKeySet
                                 storageFlags |= X509KeyStorageFlags.MachineKeySet;
@@ -235,7 +240,11 @@ namespace Senparc.Weixin.RegisterServices
 
                                         // .NET 9.0+ 兼容性改进：
                                         // 1. 显式支持 TLS 1.2 和 TLS 1.3
-                                        httpClientHandler.SslProtocols = System.Security.Authentication.SslProtocols.Tls12 | System.Security.Authentication.SslProtocols.Tls13;
+                                        var sslProtocols = SslProtocols.Tls12;
+#if NET8_0_OR_GREATER
+                                        sslProtocols |= SslProtocols.Tls13;
+#endif
+                                        httpClientHandler.SslProtocols = sslProtocols;
 
                                         // 2. 确保证书选择回调正确处理客户端证书
                                         httpClientHandler.ClientCertificateOptions = System.Net.Http.ClientCertificateOption.Manual;

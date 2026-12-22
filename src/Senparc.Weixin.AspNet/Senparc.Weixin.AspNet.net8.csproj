@@ -35,6 +35,10 @@
 			[2026-07-24] 修复现代 .NET 目标中的加密 XML 传递依赖安全公告
 			1、显式锁定 System.Security.Cryptography.Xml 8.0.4
 			2、显式锁定 System.Text.RegularExpressions 4.3.1
+			[2026-12-22] 更新 Senparc.NeuChar.AspNet 至 2.1.0
+			[2026-12-22] v1.6-preivew.net.10 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
+			1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
+			2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
 </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
     <PackageId>Senparc.Weixin.AspNet</PackageId>
@@ -78,7 +82,7 @@
     <PackageReference Include="Microsoft.AspNet.Mvc" Version="5.3.0" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Senparc.NeuChar.AspNet" Version="1.7.0" />
+    <PackageReference Include="Senparc.NeuChar.AspNet" Version="2.1.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Senparc.Weixin\Senparc.Weixin\Senparc.Weixin.net8.csproj" />
@@ -100,6 +104,6 @@
   <ItemGroup Condition="'$(TargetFramework)' == 'net8.0' ">
     <PackageReference Include="ModelContextProtocol" Version="0.2.0-preview.3" />
     <PackageReference Include="ModelContextProtocol.AspNetCore" Version="0.2.0-preview.3" />
-    <PackageReference Include="Senparc.CO2NET.WebApi" Version="2.1.4" />
+    <PackageReference Include="Senparc.CO2NET.WebApi" Version="3.0.0" />
   </ItemGroup>
 </Project>

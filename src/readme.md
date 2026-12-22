@@ -5,6 +5,24 @@ Senparc.Weixin SDK 全部源代码
 
 > Nuget 所有版本的包也由此项目生成，包括：.NET Framework、.NET Standard 2.x、.NET 6.0+
 
+## 配置普通 POST 请求的 JSON 序列化
+
+默认使用 CO2NET 的 System.Text.Json 序列化。若需改用 Newtonsoft.Json，可在应用启动时配置（项目需引用 Newtonsoft.Json）：
+
+```csharp
+using Newtonsoft.Json;
+using Senparc.Weixin.CommonAPIs;
+
+CommonJsonSend.SerializePostData = (data, setting) =>
+    JsonConvert.SerializeObject(data, new JsonSerializerSettings
+    {
+        NullValueHandling = setting?.IgnoreNulls == true
+            ? NullValueHandling.Ignore : NullValueHandling.Include
+    });
+```
+
+切回默认实现：`CommonJsonSend.SerializePostData = Senparc.CO2NET.Helpers.SerializerHelper.GetJsonString;`。该委托接收每次调用的 `JsonSetting`；上例只处理 `IgnoreNulls`，如使用按属性或类型忽略空值等设置，应在自定义序列化器中自行处理。此配置仅影响 `CommonJsonSend` 普通同步及异步 POST 请求，不影响响应反序列化、其他序列化入口或使用 `JsonTypeInfo` 的 AOT 重载。请在并发请求开始前完成配置。
+
 ## 项目文件夹说明
 
 

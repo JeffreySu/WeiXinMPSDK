@@ -26,6 +26,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     
     
     创建标识：Senparc - 20190916
+
+    修改标识：Senparc - 20261222
+    修改描述：v3.33.1 保持未知响应消息的 JSON 兼容处理
     
 ----------------------------------------------------------------*/
 
@@ -35,6 +38,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
@@ -53,6 +57,7 @@ namespace Senparc.Weixin.Work.Entities.Response
         /// <summary>
         /// 响应消息的XML对象（明文）
         /// </summary>
+        [JsonIgnore]
         public XDocument ResponseDocument { get; set; }
 
     }

@@ -22,7 +22,11 @@
           2、同步 Senparc.Weixin.Net10Sample.CommonService 至 3.1.4
           [2026-12-06] v10.2.0.0 同步依赖项目版本并适配移除旧版 .NET Framework 支持后的现代 .NET 组件
           1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
-        </PackageReleaseNotes>
+          [2026-12-22] 更新 Senparc.NeuChar.AspNet 至 2.1.0，并同步 NeuChar.App 至 1.7.0
+          [2026-12-22] v10.2.0.0 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
+          1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
+          2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
+</PackageReleaseNotes>
         <ImplicitUsings>enable</ImplicitUsings>
         <UserSecretsId>35e58786-0820-4cde-b1ff-f4c6198d00f7</UserSecretsId>
         <PublishWithAspNetCoreTargetManifest>false</PublishWithAspNetCoreTargetManifest>
@@ -45,10 +49,10 @@
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
-        <PackageReference Include="Senparc.AI.AgentKernel" Version="0.1.11" />
-        <PackageReference Include="Senparc.CO2NET.WebApi" Version="2.1.9-preview" />
-        <PackageReference Include="Senparc.NeuChar.App" Version="1.6.0" />
-        <PackageReference Include="Senparc.NeuChar.AspNet" Version="1.7.0" />
+        <PackageReference Include="Senparc.AI.AgentKernel" Version="0.1.17" />
+        <PackageReference Include="Senparc.CO2NET.WebApi" Version="3.0.0" />
+        <PackageReference Include="Senparc.NeuChar.App" Version="1.7.0" />
+        <PackageReference Include="Senparc.NeuChar.AspNet" Version="2.1.0" />
         <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="8.0.0" />
         <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.0" />
         <PackageReference Include="System.Drawing.Common" Version="8.0.0" />

@@ -33,7 +33,6 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
   
 ----------------------------------------------------------------*/
 
-using Newtonsoft.Json;
 using Senparc.CO2NET.Extensions;
 using Senparc.CO2NET.Helpers;
 using Senparc.CO2NET.HttpUtility;

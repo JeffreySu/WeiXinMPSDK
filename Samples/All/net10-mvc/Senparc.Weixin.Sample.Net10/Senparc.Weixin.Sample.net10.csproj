@@ -26,6 +26,7 @@
           [2026-12-22] v10.2.0.0 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
           1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
           2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
+          3、对齐 AgentKernel 0.1.17 要求的 Microsoft.Extensions.Configuration.Json 10.0.12
 </PackageReleaseNotes>
         <ImplicitUsings>enable</ImplicitUsings>
         <UserSecretsId>35e58786-0820-4cde-b1ff-f4c6198d00f7</UserSecretsId>
@@ -48,7 +49,7 @@
       </Content>
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.12" />
         <PackageReference Include="Senparc.AI.AgentKernel" Version="0.1.17" />
         <PackageReference Include="Senparc.CO2NET.WebApi" Version="3.0.0" />
         <PackageReference Include="Senparc.NeuChar.App" Version="1.7.0" />

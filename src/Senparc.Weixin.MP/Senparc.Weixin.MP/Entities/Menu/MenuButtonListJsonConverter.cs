@@ -29,6 +29,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20261222
     修改描述：v16.26.1 修复菜单按钮运行时类型序列化兼容性
 
+    修改标识：Senparc - 20261222
+    修改描述：v16.26.2 优先按操作类型恢复带空子菜单数组的按钮
+
 ----------------------------------------------------------------*/
 
 using System;
@@ -89,11 +92,6 @@ namespace Senparc.Weixin.MP.Entities.Menu
 
         private static Type ResolveButtonType(JsonElement item)
         {
-            if (TryGetProperty(item, "sub_button", out _))
-            {
-                return typeof(SubButton);
-            }
-
             var type = TryGetProperty(item, "type", out var typeElement)
                 ? typeElement.GetString()?.ToLowerInvariant()
                 : null;
@@ -113,7 +111,9 @@ namespace Senparc.Weixin.MP.Entities.Menu
                 case "article_id": return typeof(SingleArticleIdButton);
                 case "article_view_limited": return typeof(SingleArticleViewLimitedButton);
                 case "view_limited": return typeof(SingleViewLimitedButton);
-                default: return typeof(TButton);
+                default:
+                    return string.IsNullOrEmpty(type) && TryGetProperty(item, "sub_button", out _)
+                        ? typeof(SubButton) : typeof(TButton);
             }
         }
 

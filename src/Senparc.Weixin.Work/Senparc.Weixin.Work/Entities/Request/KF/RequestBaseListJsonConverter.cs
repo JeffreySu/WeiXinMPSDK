@@ -29,6 +29,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20261222
     修改描述：v3.33.1 修复客服请求消息派生类型恢复兼容性
 
+    修改标识：Senparc - 20261222
+    修改描述：v3.33.2 按 JSON 命名选项恢复客服请求的具体消息类型
+
 ----------------------------------------------------------------*/
 
 using System;
@@ -63,26 +66,36 @@ namespace Senparc.Weixin.Work.Entities.Request.KF
                     }
 
                     var itemType = typeof(RequestBase);
-                    if (item.TryGetProperty("Event", out _))
+                    if (TryGetProperty(item, "Event", options, out _))
                     {
                         itemType = typeof(RequestEvent);
                     }
-                    else if (item.TryGetProperty("MsgId", out _) ||
-                             item.TryGetProperty("Receiver", out _))
-                    {
-                        itemType = typeof(RequestMessage);
-                    }
-                    else if (item.TryGetProperty("MsgType", out var msgType))
+                    else if (TryGetProperty(item, "MsgType", options, out var msgType))
                     {
                         var requestMsgType = ReadMessageType(msgType, options);
-                        if (requestMsgType == RequestMsgType.Event)
+                        switch (requestMsgType)
                         {
-                            itemType = typeof(RequestEvent);
+                            case RequestMsgType.Event: itemType = typeof(RequestEvent); break;
+                            case RequestMsgType.Text: itemType = typeof(RequestMessageText); break;
+                            case RequestMsgType.Image: itemType = typeof(RequestMessageImage); break;
+                            case RequestMsgType.Voice: itemType = typeof(RequestMessageVoice); break;
+                            case RequestMsgType.File: itemType = typeof(RequestMessageFile); break;
+                            case RequestMsgType.Link: itemType = typeof(RequestMessageLink); break;
+                            case RequestMsgType.Location: itemType = typeof(RequestMessageLocation); break;
+                            default:
+                                if (requestMsgType != RequestMsgType.Unknown)
+                                {
+                                    itemType = typeof(RequestMessage);
+                                }
+                                break;
                         }
-                        else if (requestMsgType != RequestMsgType.Unknown)
-                        {
-                            itemType = typeof(RequestMessage);
-                        }
+                    }
+
+                    if (itemType == typeof(RequestBase) &&
+                        (TryGetProperty(item, "MsgId", options, out _) ||
+                         TryGetProperty(item, "Receiver", options, out _)))
+                    {
+                        itemType = typeof(RequestMessage);
                     }
 
                     result.Add((RequestBase)JsonSerializer.Deserialize(item.GetRawText(), itemType, options));
@@ -118,6 +131,30 @@ namespace Senparc.Weixin.Work.Entities.Request.KF
             }
 
             return JsonSerializer.Deserialize<RequestMsgType>(element.GetRawText(), options);
+        }
+
+        private static bool TryGetProperty(JsonElement item, string name, JsonSerializerOptions options, out JsonElement value)
+        {
+            name = options.PropertyNamingPolicy?.ConvertName(name) ?? name;
+            if (item.TryGetProperty(name, out value))
+            {
+                return true;
+            }
+
+            if (options.PropertyNameCaseInsensitive)
+            {
+                foreach (var property in item.EnumerateObject())
+                {
+                    if (string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase))
+                    {
+                        value = property.Value;
+                        return true;
+                    }
+                }
+            }
+
+            value = default;
+            return false;
         }
     }
 }

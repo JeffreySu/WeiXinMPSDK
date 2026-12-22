@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net462;netstandard2.0;netstandard2.1</TargetFrameworks>
-    <Version>16.26.1</Version>
+    <Version>16.26.2</Version>
     <AssemblyName>Senparc.Weixin.MP</AssemblyName>
     <RootNamespace>Senparc.Weixin.MP</RootNamespace>
     <GeneratePackageOnBuild Condition=" '$(Configuration)' == 'Release' ">true</GeneratePackageOnBuild>
@@ -453,6 +453,7 @@
 			[2026-12-22] v16.26.1 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
 			1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
 			2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
+			[2026-12-22] v16.26.2 修复菜单操作按钮反序列化并保留旧目标卡券码类型字符串序列化
 </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>

@@ -45,6 +45,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20261024
     修改描述：兼容 System.Text.Json 枚举字符串并保持旧 JSON 契约
 
+    修改标识：Senparc - 20261222
+    修改描述：v16.26.2 保留旧目标框架的 Newtonsoft 卡券码类型字符串序列化
+
 ----------------------------------------------------------------*/
 
 
@@ -73,6 +76,9 @@ namespace Senparc.Weixin.MP.AdvancedAPIs.Card
         /// code 码展示类型
         /// 必填
         /// </summary>
+#if !NET10_0_OR_GREATER
+        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+#endif
         [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public Card_CodeType code_type { get; set; }
         /// <summary>

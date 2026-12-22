@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>2026.12.22</Version>
+    <Version>2026.12.22.1</Version>
     <LangVersion>10.0</LangVersion>
     <AssemblyName>Senparc.Weixin.All</AssemblyName>
     <RootNamespace>Senparc.Weixin.All</RootNamespace>
@@ -129,6 +129,7 @@
 		[2026-12-22] v2026.12.22 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
 		1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
 		2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
+		[2026-12-22] v2026.12.22.1 同步 MP 16.26.2 和 Work 3.33.2 菜单与客服序列化兼容修复
 </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>

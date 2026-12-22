@@ -6,6 +6,7 @@ using Newtonsoft.Json;
 using Senparc.CO2NET.Helpers;
 using Senparc.CO2NET.Helpers.Serializers;
 using Senparc.Weixin.CommonAPIs;
+using Senparc.Weixin.MP.AdvancedAPIs.Card;
 using Senparc.Weixin.MP.Entities.Menu;
 
 namespace Senparc.Weixin.MP.Test.CommonAPIs
@@ -71,6 +72,26 @@ namespace Senparc.Weixin.MP.Test.CommonAPIs
             Assert.IsInstanceOfType(restored.button[0], typeof(SingleClickButton));
             Assert.IsInstanceOfType(restored.button[1], typeof(SubButton));
             Assert.IsInstanceOfType(((SubButton)restored.button[1]).sub_button[0], typeof(SingleViewButton));
+        }
+
+        [TestMethod]
+        public void MenuDeserializationTreatsEmptySubButtonsAsActions()
+        {
+            const string json = "{\"button\":[{\"type\":\"click\",\"name\":\"click\",\"key\":\"key1\",\"sub_button\":[]},{\"name\":\"sub\",\"sub_button\":[{\"type\":\"view\",\"name\":\"view\",\"url\":\"https://example.com/\",\"sub_button\":[]}]}]}";
+            var restored = System.Text.Json.JsonSerializer.Deserialize<ButtonGroup>(json);
+
+            Assert.AreEqual("key1", ((SingleClickButton)restored.button[0]).key);
+            Assert.AreEqual("https://example.com/", ((SingleViewButton)((SubButton)restored.button[1]).sub_button[0]).url);
+        }
+
+        [TestMethod]
+        public void CardCodeTypeUsesStringForSupportedSerializers()
+        {
+            var card = new Card_BaseInfoBase { code_type = Card_CodeType.CODE_TYPE_TEXT };
+            StringAssert.Contains(System.Text.Json.JsonSerializer.Serialize(card), "\"code_type\":\"CODE_TYPE_TEXT\"");
+#if !NET10_0_OR_GREATER
+            StringAssert.Contains(JsonConvert.SerializeObject(card), "\"code_type\":\"CODE_TYPE_TEXT\"");
+#endif
         }
 
         [TestMethod]

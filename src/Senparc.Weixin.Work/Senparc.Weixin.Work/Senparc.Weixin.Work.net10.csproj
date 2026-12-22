@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
-		<Version>3.33.1</Version>
+		<Version>3.33.2</Version>
 		<LangVersion>10.0</LangVersion>
 		<AssemblyName>Senparc.Weixin.Work</AssemblyName>
 		<RootNamespace>Senparc.Weixin.Work</RootNamespace>
@@ -316,6 +316,7 @@
 			[2026-12-22] v3.33.1 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
 			1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
 			2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
+			[2026-12-22] v3.33.2 修复菜单操作按钮及客服具体请求类型的反序列化
 </PackageReleaseNotes>
 		<RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
 		<SignAssembly>False</SignAssembly>

@@ -26,6 +26,7 @@
 			v1.0.0 发布正式版
             [2024-08-06] v1.2.5 更新基础库，包括 Senparc.CO2NET 相关库、Senparc.AI
 			[2026-07-26] 修复现代 .NET 目标中的加密 XML 传递依赖安全公告
+			[2026-12-22] 更新 Senparc.NeuChar.AspNet 至 2.1.0
 </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
     <PackageId>Senparc.Weixin.WxOpen.Middleware</PackageId>
@@ -70,7 +71,7 @@
     <Compile Remove="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Senparc.NeuChar.AspNet" Version="2.0.0" />
+    <PackageReference Include="Senparc.NeuChar.AspNet" Version="2.1.0" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' != 'net462'">
     <PackageReference Include="System.Security.Cryptography.Xml" Version="8.0.4" />

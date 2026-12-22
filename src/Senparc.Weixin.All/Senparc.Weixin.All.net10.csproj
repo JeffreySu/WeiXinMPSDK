@@ -125,6 +125,7 @@
 		[2026-12-18] v2026.12.18 修复 JSON 多态消息/菜单序列化并支持配置普通 POST 序列化方法
 		[2026-12-22] v2026.12.22 Remove the unused Newtonsoft.Json dependency from the modern WebSocket asset and align CO2NET/NeuChar package versions
 		1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
+		2、同步 Senparc.NeuChar.AspNet 2.1.0 及其 NeuChar.App 1.7.0 依赖
     </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>

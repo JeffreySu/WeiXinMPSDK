@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>16.26.3</Version>
+    <Version>16.26.4</Version>
     <AssemblyName>Senparc.Weixin.MP</AssemblyName>
     <RootNamespace>Senparc.Weixin.MP</RootNamespace>
     <GeneratePackageOnBuild Condition=" '$(Configuration)' == 'Release' ">true</GeneratePackageOnBuild>
@@ -483,6 +483,8 @@
 		2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
 		[2026-12-28] v16.26.2 标记微信已停止维护的 getarticlesummary 接口为过期并保留向下兼容
 		[2026-12-28] v16.26.3 兼容公众号发布任务返回数字类型的 publish_id
+		[2026-12-28] v16.26.4 兼容公众号语义接口返回数字类型的 ret，并升级 Senparc.Weixin 6.26.2
+		1、覆盖公众号发布任务和语义接口的数字/字符串 JSON 回归场景
 </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>

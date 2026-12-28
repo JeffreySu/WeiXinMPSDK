@@ -82,7 +82,9 @@
             [2026-08-05] v7.17.6 Dependency update from Senparc.Weixin.MP to 16.25.3
             [2026-12-06] v7.18.0 移除旧版 .NET Framework 支持并清理兼容代码，统一现代 .NET 目标框架
             1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
-    </PackageReleaseNotes>
+            [2026-12-28] v7.18.0 同步微信接口字符串/整数 JSON 兼容修复及回归测试依赖
+            1、保持现代目标与兼容目标的 JSON 行为一致
+</PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
     <PackageId>Senparc.Weixin.MP.MVC</PackageId>
   </PropertyGroup>

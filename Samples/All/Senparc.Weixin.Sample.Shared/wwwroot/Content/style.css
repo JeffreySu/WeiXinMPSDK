@@ -74,6 +74,7 @@
     .nav-catalog .nav-sub-catalog {
         display: none;
         position: absolute;
+        z-index: 1000;
         background: #034067;
         box-shadow: #034067 0px 1px 10px 5px;
     }

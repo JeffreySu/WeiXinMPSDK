@@ -4,6 +4,12 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish packages to nuget.org using OIDC
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
@@ -57,7 +63,10 @@ jobs:
 
   publish:
     needs: build
-    if: github.ref == 'refs/heads/master'
+    if: >-
+      github.ref == 'refs/heads/master' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.publish == true) ||
+       (github.event_name == 'push' && vars.ENABLE_GITHUB_NUGET_PUBLISH == 'true'))
     runs-on: windows-latest
     environment: nuget-publish
     permissions:
@@ -74,7 +83,7 @@ jobs:
           path: packages
 
       - name: NuGet trusted publishing login
-        uses: NuGet/login@v1
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
         id: login
         with:
           user: ${{ secrets.NUGET_USER }}

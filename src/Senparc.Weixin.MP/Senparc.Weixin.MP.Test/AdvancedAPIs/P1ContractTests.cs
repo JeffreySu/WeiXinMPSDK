@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -36,6 +37,13 @@ namespace Senparc.Weixin.MP.Test.AdvancedAPIs
             AssertMethodPair(typeof(AnalysisApi), nameof(AnalysisApi.GetPublishedArticleShare));
             AssertMethodPair(typeof(AnalysisApi), nameof(AnalysisApi.GetPublishedArticleBizSummary));
             AssertMethodPair(typeof(AnalysisApi), nameof(AnalysisApi.GetPublishedArticleTotalDetail));
+        }
+
+        [TestMethod]
+        public void LegacyArticleSummaryApisAreObsoleteWithoutBreakingCompatibility()
+        {
+            AssertObsoleteWithoutCompileError(nameof(AnalysisApi.GetArticleSummary));
+            AssertObsoleteWithoutCompileError(nameof(AnalysisApi.GetArticleSummaryAsync));
         }
 
         [TestMethod]
@@ -137,6 +145,17 @@ namespace Senparc.Weixin.MP.Test.AdvancedAPIs
             var methodNames = type.GetMethods().Select(method => method.Name).ToArray();
             CollectionAssert.Contains(methodNames, syncMethodName);
             CollectionAssert.Contains(methodNames, syncMethodName + "Async");
+        }
+
+        private static void AssertObsoleteWithoutCompileError(string methodName)
+        {
+            var method = typeof(AnalysisApi).GetMethod(methodName,
+                new[] { typeof(string), typeof(string), typeof(string), typeof(int) });
+            Assert.IsNotNull(method, methodName);
+
+            var obsoleteAttribute = method.GetCustomAttributes<ObsoleteAttribute>().SingleOrDefault();
+            Assert.IsNotNull(obsoleteAttribute, methodName);
+            Assert.IsFalse(obsoleteAttribute.IsError, $"{methodName} 不应阻断旧调用的编译。");
         }
 
         private static void AssertSourceContains(string relativePath, params string[] expectedValues)

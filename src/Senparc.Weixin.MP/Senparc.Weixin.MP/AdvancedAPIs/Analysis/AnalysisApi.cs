@@ -42,6 +42,9 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     修改标识：Senparc - 20260724
     修改描述：v16.25.1 补齐公众号 openApi、统计、图像、医疗、非税和一物一码官方接口
 
+    修改标识：Senparc - 20261228
+    修改描述：标记微信已停止维护的 getarticlesummary 接口为过期，保留原方法以兼容旧调用
+
 ----------------------------------------------------------------*/
 
 /*
@@ -51,8 +54,7 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     用户分析数据接口详见：http://mp.weixin.qq.com/wiki/3/ecfed6e1a0a03b5f35e5efac98e864b7.html
  */
 
-
-
+using System;
 using System.Threading.Tasks;
 using Senparc.NeuChar;
 using Senparc.Weixin.CommonAPIs;
@@ -82,6 +84,12 @@ namespace Senparc.Weixin.MP.AdvancedAPIs
         /// <param name="endDate">获取数据的结束日期，end_date允许设置的最大值为昨日</param>
         /// <param name="timeOut">代理请求超时时间（毫秒）</param>
         /// <returns></returns>
+        /// <remarks>
+        /// 微信官方已停止维护此接口。请使用 <see cref="GetPublishedArticleRead"/>、
+        /// <see cref="GetPublishedArticleShare"/>、<see cref="GetPublishedArticleBizSummary"/> 或
+        /// <see cref="GetPublishedArticleTotalDetail"/>。此方法仅为向下兼容而保留。
+        /// </remarks>
+        [Obsolete("微信官方已停止维护 getarticlesummary 接口，请使用 GetPublishedArticleRead()、GetPublishedArticleShare()、GetPublishedArticleBizSummary() 或 GetPublishedArticleTotalDetail()。此方法仅为向下兼容而保留。")]
         public static AnalysisResultJson<ArticleSummaryItem> GetArticleSummary(string accessTokenOrAppId, string beginDate, string endDate, int timeOut = Config.TIME_OUT)
         {
             return ApiHandlerWapper.TryCommonApi(accessToken =>
@@ -622,6 +630,12 @@ namespace Senparc.Weixin.MP.AdvancedAPIs
         /// <param name="endDate">获取数据的结束日期，end_date允许设置的最大值为昨日</param>
         /// <param name="timeOut">代理请求超时时间（毫秒）</param>
         /// <returns></returns>
+        /// <remarks>
+        /// 微信官方已停止维护此接口。请使用 <see cref="GetPublishedArticleReadAsync"/>、
+        /// <see cref="GetPublishedArticleShareAsync"/>、<see cref="GetPublishedArticleBizSummaryAsync"/> 或
+        /// <see cref="GetPublishedArticleTotalDetailAsync"/>。此方法仅为向下兼容而保留。
+        /// </remarks>
+        [Obsolete("微信官方已停止维护 getarticlesummary 接口，请使用 GetPublishedArticleReadAsync()、GetPublishedArticleShareAsync()、GetPublishedArticleBizSummaryAsync() 或 GetPublishedArticleTotalDetailAsync()。此方法仅为向下兼容而保留。")]
         public static async Task<AnalysisResultJson<ArticleSummaryItem>> GetArticleSummaryAsync(string accessTokenOrAppId, string beginDate, string endDate, int timeOut = Config.TIME_OUT)
         {
             return await ApiHandlerWapper.TryCommonApiAsync(async accessToken =>

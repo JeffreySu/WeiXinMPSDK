@@ -27,6 +27,8 @@
           1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
           2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
           3、对齐 AgentKernel 0.1.17 要求的 Microsoft.Extensions.Configuration.Json 10.0.12
+          [2026-12-28] v10.2.0.0 同步微信接口字符串/整数 JSON 兼容修复及回归测试依赖
+          1、保持现代目标与兼容目标的 JSON 行为一致
 </PackageReleaseNotes>
         <ImplicitUsings>enable</ImplicitUsings>
         <UserSecretsId>35e58786-0820-4cde-b1ff-f4c6198d00f7</UserSecretsId>

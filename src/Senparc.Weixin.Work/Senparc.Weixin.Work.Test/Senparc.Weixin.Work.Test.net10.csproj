@@ -91,7 +91,9 @@
       2、覆盖最后一页仍有审批单号但没有下一页游标的情况
       [2026-12-06] v1.1.0 同步依赖项目版本并适配移除旧版 .NET Framework 支持后的现代 .NET 组件
       1、移除旧版 .NET Framework 兼容代码，保持现代 .NET 目标下的功能与依赖一致
-    </PackageReleaseNotes>
+      [2026-12-28] v1.1.0 同步微信接口字符串/整数 JSON 兼容修复及回归测试依赖
+      1、保持现代目标与兼容目标的 JSON 行为一致
+</PackageReleaseNotes>
 
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>

@@ -29,9 +29,14 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
     
     修改标识：Senparc - 20150303
     修改描述：整理接口
+
+    修改标识：Copilot - 20261228
+    修改描述：兼容语义接口 ret 字段的数字和字符串响应
 ----------------------------------------------------------------*/
 
 using Senparc.Weixin.Entities;
+using Senparc.Weixin.Helpers.Serializers;
+using System.Text.Json.Serialization;
 
 namespace Senparc.Weixin.MP.AdvancedAPIs.Semantic
 {
@@ -39,8 +44,11 @@ namespace Senparc.Weixin.MP.AdvancedAPIs.Semantic
     {
         /// <summary>
         /// 用于标识用户请求后的状态
-        /// 文档中写的是res，但实际测试应该是ret
+        /// 当前官方文档使用 errcode（Int），历史接口实际响应中使用 ret，且 ret 可能返回 JSON 数字或字符串，
+        /// 因此使用 string 并通过转换器兼容两种格式。
+        /// 官方文档：https://developers.weixin.qq.com/doc/oplatform/Website_App/WeChat_Smart_APIs/Semantic_Understanding.html
         /// </summary>
+        [JsonConverter(typeof(JsonStringOrIntegerConverter))]
         public string ret { get; set; }
         /// <summary>
         /// 用户的输入字符串

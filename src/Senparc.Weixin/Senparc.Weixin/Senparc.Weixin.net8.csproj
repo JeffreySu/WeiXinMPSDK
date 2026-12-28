@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFrameworks>net462;netstandard2.0;netstandard2.1</TargetFrameworks>
     <!--<FrameworkPathOverride Condition="'$(TargetFramework)' == 'net35'">$(Net35FrameworkPathOverride)</FrameworkPathOverride>-->
-    <Version>6.26.1</Version>
+    <Version>6.26.2</Version>
     <LangVersion>10.0</LangVersion>
     <AssemblyName>Senparc.Weixin</AssemblyName>
     <RootNamespace>Senparc.Weixin</RootNamespace>
@@ -297,6 +297,7 @@
 			[2026-12-22] v6.26.1 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
 			1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
 			2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产
+			[2026-12-28] v6.26.2 增加共享字符串/整数 JSON 转换器，兼容微信接口数字状态码
 </PackageReleaseNotes>
     <RepositoryUrl>https://github.com/JeffreySu/WeiXinMPSDK</RepositoryUrl>
   </PropertyGroup>

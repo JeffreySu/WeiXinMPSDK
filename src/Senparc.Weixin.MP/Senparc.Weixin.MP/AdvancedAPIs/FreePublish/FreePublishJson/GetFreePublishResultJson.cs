@@ -20,17 +20,21 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
 /*----------------------------------------------------------------
     Copyright (C) 2026 Senparc
-    
+
     文件名：GetFreePublishResultJson.cs
-    文件功能描述：发布状态轮询接口 返回结果
-    
-    
+    文件功能描述：发布状态轮询接口返回结果
+
     创建标识：dupeng0811 - 20220227
+
+    修改标识：Copilot - 20261228
+    修改描述：v16.26.4 兼容发布任务 ID 的数字和字符串 JSON 响应
 
 ----------------------------------------------------------------*/
 
 using System.Collections.Generic;
 using Senparc.Weixin.Entities;
+using Senparc.Weixin.Helpers.Serializers;
+using System.Text.Json.Serialization;
 
 namespace Senparc.Weixin.MP.AdvancedAPIs.FreePublish.FreePublishJson
 {
@@ -42,6 +46,7 @@ namespace Senparc.Weixin.MP.AdvancedAPIs.FreePublish.FreePublishJson
         /// <summary>
         /// 发布任务id
         /// </summary>
+        [JsonConverter(typeof(JsonStringOrIntegerConverter))]
         public string publish_id { get; set; }
         /// <summary>
         /// 发布状态，0:成功, 1:发布中，2:原创失败, 3: 常规失败, 4:平台审核不通过, 5:成功后用户删除所有文章, 6: 成功后系统封禁所有文章

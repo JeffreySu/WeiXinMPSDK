@@ -32,11 +32,7 @@ Detail: https://github.com/JeffreySu/WeiXinMPSDK/blob/master/license.md
 
 ----------------------------------------------------------------*/
 using Senparc.Weixin.Entities;
-using System;
-using System.Buffers;
-using System.Globalization;
-using System.Text;
-using System.Text.Json;
+using Senparc.Weixin.Helpers.Serializers;
 using System.Text.Json.Serialization;
 
 namespace Senparc.Weixin.MP.AdvancedAPIs.FreePublish.FreePublishJson
@@ -53,49 +49,7 @@ namespace Senparc.Weixin.MP.AdvancedAPIs.FreePublish.FreePublishJson
         /// 当前转换器同时兼容 JSON 数字和字符串格式。
         /// 官方文档：https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_submit.html
         /// </summary>
-        [JsonConverter(typeof(PublishIdJsonConverter))]
+        [JsonConverter(typeof(JsonStringOrIntegerConverter))]
         public string publish_id { get; set; }
-    }
-
-    /// <summary>
-    /// Reads provider identifiers returned as either JSON strings or integer numbers.
-    /// </summary>
-    public sealed class PublishIdJsonConverter : JsonConverter<string>
-    {
-        public override string Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-        {
-            if (reader.TokenType == JsonTokenType.String)
-            {
-                return reader.GetString();
-            }
-            if (reader.TokenType == JsonTokenType.Number)
-            {
-                return ReadNumber(ref reader);
-            }
-            if (reader.TokenType == JsonTokenType.Null)
-            {
-                return null;
-            }
-
-            throw new JsonException($"A publish ID must be a string or number, not {reader.TokenType}.");
-        }
-
-        public override void Write(Utf8JsonWriter writer, string value, JsonSerializerOptions options)
-        {
-            if (value == null)
-                writer.WriteNullValue();
-            else
-                writer.WriteStringValue(value);
-        }
-
-        private static string ReadNumber(ref Utf8JsonReader reader)
-        {
-            var rawValue = reader.HasValueSequence
-                ? Encoding.UTF8.GetString(reader.ValueSequence.ToArray())
-                : Encoding.UTF8.GetString(reader.ValueSpan.ToArray());
-            if (!long.TryParse(rawValue, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out _))
-                throw new JsonException("A numeric publish ID must be an integer within the supported range.");
-            return rawValue;
-        }
     }
 }

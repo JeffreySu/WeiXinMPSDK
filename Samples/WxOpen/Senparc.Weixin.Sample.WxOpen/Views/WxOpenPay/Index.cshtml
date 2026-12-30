@@ -1,0 +1,92 @@
+@using Senparc.Weixin.Sample.WxOpen.Models.WxOpenPay
+@{
+    ViewData["Title"] = "小程序微信支付 V3 Demo";
+    var products = ViewData["Products"] as IReadOnlyCollection<WxOpenPayProduct>;
+}
+
+<div class="container py-4">
+    <h1>小程序微信支付 V3 Demo</h1>
+    <p class="text-muted">
+        本示例使用真实微信支付接口，商品为虚拟示例商品，支付金额最低为 1 分。
+        退款必须在真实支付成功并收到支付通知后执行。
+    </p>
+
+    <div class="alert alert-warning">
+        请勿在生产环境直接使用内存订单。示例中的订单仅用于演示，应用重启或多实例部署后订单数据不会同步。
+    </div>
+
+    <h2>商品选项</h2>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>商品</th>
+                <th>金额</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var product in products ?? Array.Empty<WxOpenPayProduct>())
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@(product.PriceInFen / 100m) 元（@product.PriceInFen 分）</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <h2>小程序端流程</h2>
+    <ol>
+        <li>调用 <code>/WxOpen/OnLogin</code> 获取并保存 <code>sessionId</code>。</li>
+        <li>调用 <code>/WxOpenPay/Create</code>，传入 <code>sessionId</code> 和 <code>productId</code>。</li>
+        <li>将返回的 <code>timeStamp</code>、<code>nonceStr</code>、<code>package</code>、<code>signType</code>、<code>paySign</code> 传给 <code>wx.requestPayment</code>。</li>
+        <li>支付完成后调用 <code>/WxOpenPay/Query</code> 查询订单，或等待 <code>/WxOpenPay/PayNotifyUrl</code> 通知。</li>
+        <li>测试退款时调用 <code>/WxOpenPay/Refund</code>，服务端执行全额退款。</li>
+    </ol>
+
+    <h2>小程序端调用示例</h2>
+    <pre><code>function pay(productId) {
+  wx.login({
+    success(loginResult) {
+      wx.request({
+        url: domainName + '/WxOpen/OnLogin',
+        method: 'POST',
+        data: { code: loginResult.code },
+        success(loginResponse) {
+          const sessionId = loginResponse.data.sessionId;
+
+          wx.request({
+            url: domainName + '/WxOpenPay/Create',
+            method: 'POST',
+            data: { sessionId, productId },
+            success(orderResponse) {
+              const pay = orderResponse.data;
+              wx.requestPayment({
+                timeStamp: pay.timeStamp,
+                nonceStr: pay.nonceStr,
+                package: pay.package,
+                signType: pay.signType,
+                paySign: pay.paySign,
+                success() {
+                  // 支付结果以服务端通知或 Query 结果为准，不以客户端回调单独作为依据。
+                  wx.request({
+                    url: domainName + '/WxOpenPay/Query',
+                    data: { sessionId, orderNo: pay.orderNo }
+                  });
+                }
+              });
+            }
+          });
+        }
+      });
+    }
+  });
+}</code></pre>
+    <p>
+        退款请求必须由受信任的业务入口发起。示例中可在支付确认后向
+        <code>POST /WxOpenPay/Refund</code> 发送
+        <code>{ sessionId, orderNo }</code>，服务端会按原支付金额执行全额退款。
+    </p>
+
+    <h2>服务端回调地址</h2>
+    <p><code>TenPayV3_WxOpenTenpayNotify</code> 必须配置为公网 HTTPS 地址，并以 <code>/WxOpenPay/PayNotifyUrl</code> 结尾；退款回调地址会将 <code>/PayNotifyUrl</code> 替换为 <code>/RefundNotifyUrl</code>。</p>
+</div>

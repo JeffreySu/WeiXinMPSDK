@@ -18,6 +18,10 @@
 此库基于 Senparc.Weixin.MP 开发，服务器后端的安装和使用可以参考 [Senparc.Weixin SDK](https://github.com/JeffreySu/WeiXinMPSDK)，其中有 [Sample项目](https://github.com/JeffreySu/WeiXinMPSDK/tree/master/src/Senparc.Weixin.MP.Sample/Senparc.Weixin.MP.Sample)，
 此处为在线Demo：http://sdk.weixin.senparc.com/
 
+## 小程序前端 Demo
+
+小程序前端示例（登录、WebSocket 和微信支付）统一维护于 [Samples/WxOpen/Senparc.Weixin.WxOpen.AppDemo](../../Samples/WxOpen/Senparc.Weixin.WxOpen.AppDemo)。
+
 
 ## 如何使用 Nuget 安装？
 

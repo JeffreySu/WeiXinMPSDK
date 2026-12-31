@@ -64,8 +64,23 @@
     }
   },
   "packOptions": {
-    "ignore": [],
-    "include": []
+    "include": [
+      {
+        "type": "folder",
+        "value": "skills"
+      }
+    ],
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "cli-agent-run"
+      }
+    ]
   },
-  "editorSetting": {}
+  "editorSetting": {},
+  "watchOptions": {
+    "ignore": [
+      "cli-agent-run/**/*"
+    ]
+  }
 }

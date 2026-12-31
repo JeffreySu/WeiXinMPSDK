@@ -6,8 +6,18 @@
 
 文件夹   |     说明
 --------|------------
-Senparc.Weixin.Sample.WxOpen | 微信小程序服务器代码端示例 + 说明文档
-Senparc.Weixin.WxOpen.AppDemo | 微信小程序客户端代码示例
+Senparc.Weixin.Sample.WxOpen | 微信小程序服务器代码端示例 + 说明文档，保留登录、消息等基础能力
+Senparc.Weixin.WxOpen.AppDemo | 微信小程序客户端代码示例，默认对接线上 net10 Sample：https://sdk.weixin.senparc.com
+
+## 小程序支付 Demo 后端
+
+小程序支付 Demo 的统一后端位于全量 Sample：
+
+- 代码：`Samples/All/net10-mvc/Senparc.Weixin.Sample.Net10`
+- 说明页：https://sdk.weixin.senparc.com/WxOpenPay/Index
+- 回调地址：https://sdk.weixin.senparc.com/WxOpenPay/PayNotifyUrl
+
+独立 WxOpen Sample 中如仍保留支付示例代码，仅用于本地对照，线上联调以 net10 Sample 为准。
 
 ## 打开全量 Sample 项目
 

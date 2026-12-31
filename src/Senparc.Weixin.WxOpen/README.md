@@ -21,6 +21,7 @@
 ## 小程序前端 Demo
 
 小程序前端示例（登录、WebSocket 和微信支付）统一维护于 [Samples/WxOpen/Senparc.Weixin.WxOpen.AppDemo](../../Samples/WxOpen/Senparc.Weixin.WxOpen.AppDemo)。
+对应线上后端为 [Samples/All/net10-mvc](../../Samples/All/net10-mvc/)，站点地址：https://sdk.weixin.senparc.com 。
 
 
 ## 如何使用 Nuget 安装？

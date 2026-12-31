@@ -1,0 +1,105 @@
+@using Senparc.Weixin.Sample.Net8.Models.WxOpenPay
+@*DPBMARK_FILE WxOpen*@
+@{
+    ViewBag.Title = "小程序微信支付 V3 Demo";
+    var products = ViewData["Products"] as IReadOnlyCollection<WxOpenPayProduct>;
+}
+
+<style>
+    .wxopen-pay-demo {
+        max-width: 960px;
+        margin: 24px auto;
+        padding: 0 16px 40px;
+        color: #333;
+        line-height: 1.7;
+    }
+
+    .wxopen-pay-demo h1,
+    .wxopen-pay-demo h2 {
+        font-weight: 500;
+    }
+
+    .wxopen-pay-demo .note {
+        color: #666;
+    }
+
+    .wxopen-pay-demo .alert {
+        background: #fff3cd;
+        border: 1px solid #ffeeba;
+        color: #856404;
+        padding: 12px 16px;
+        margin: 16px 0 24px;
+    }
+
+    .wxopen-pay-demo table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 24px;
+        background: #fff;
+    }
+
+    .wxopen-pay-demo th,
+    .wxopen-pay-demo td {
+        border: 1px solid #ddd;
+        padding: 8px 12px;
+        text-align: left;
+    }
+
+    .wxopen-pay-demo pre {
+        background: #f7f7f7;
+        padding: 12px;
+        overflow: auto;
+    }
+</style>
+
+<div class="wxopen-pay-demo">
+    <h1>小程序微信支付 V3 Demo</h1>
+    <p class="note">
+        本页是线上 Demo 的小程序支付说明。配套前端为
+        <code>Samples/WxOpen/Senparc.Weixin.WxOpen.AppDemo</code>，默认请求
+        <code>https://sdk.weixin.senparc.com</code>。
+        商品为虚拟示例商品，支付会调用真实微信支付 V3 接口，金额最低为 1 分。
+        退款必须在真实支付成功并确认订单后执行。
+    </p>
+
+    <div class="alert">
+        请勿在生产环境直接使用内存订单。示例中的订单仅用于演示，应用重启或多实例部署后订单数据不会同步。
+        当前示例走的是微信支付 V3 小程序支付。
+    </div>
+
+    <h2>商品选项</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>商品</th>
+                <th>金额</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var product in products ?? Array.Empty<WxOpenPayProduct>())
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@(product.PriceInFen / 100m) 元（@product.PriceInFen 分）</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <h2>小程序端流程</h2>
+    <ol>
+        <li>调用 <code>/WxOpen/OnLogin</code> 获取并保存 <code>sessionId</code>。</li>
+        <li>调用 <code>/WxOpenPay/Create</code>，传入 <code>sessionId</code> 和 <code>productId</code>。</li>
+        <li>将返回的 <code>timeStamp</code>、<code>nonceStr</code>、<code>package</code>、<code>signType</code>、<code>paySign</code> 传给 <code>wx.requestPayment</code>。</li>
+        <li>支付完成后调用 <code>/WxOpenPay/Query</code> 查询订单，或等待 <code>/WxOpenPay/PayNotifyUrl</code> 通知。</li>
+        <li>测试退款时调用 <code>/WxOpenPay/Refund</code>，服务端执行全额退款。</li>
+    </ol>
+
+    <h2>服务端回调地址</h2>
+    <p>
+        线上环境回调地址为 <code>https://sdk.weixin.senparc.com/WxOpenPay/PayNotifyUrl</code>。
+        如果 <code>TenPayV3_WxOpenTenpayNotify</code> 已配置为该地址，将优先使用配置值；
+        否则按当前站点自动生成，避免影响原有小程序支付通知配置。
+        退款回调地址会将 <code>/PayNotifyUrl</code> 替换为 <code>/RefundNotifyUrl</code>。
+    </p>
+</div>

@@ -4,6 +4,10 @@
 		<TargetFramework>net8.0</TargetFramework>
 		<Version>1.0.0</Version>
 		<PackageReleaseNotes>
+		    [2026-12-29] v1.0.0 新增小程序微信支付 V3 完整示例
+		    1、增加首页入口、1 分钱及以上虚拟示例商品和小程序 wx.requestPayment 调起参数
+		    2、增加支付通知、订单查询、全额退款及退款通知流程
+		    3、增加回调地址配置说明和小程序端调用示例
 		    [2026-12-22] v1.0.0 同步当前目标框架的最新 Senparc.* 依赖并保持兼容
 		    1、更新 Senparc.* NuGet 依赖至当前目标框架可用的最新稳定版本
 		    2、net10 使用当前分支现代资产，net8 及旧目标保留公开兼容资产

@@ -1,0 +1,21 @@
+<view class="container pay-page">
+  <view class="pay-title">小程序微信支付 V3 Demo</view>
+  <view class="pay-note">以下为虚拟示例商品，支付会产生真实扣款，最低金额为 1 分。</view>
+
+  <view wx:for="{{products}}" wx:key="productId" class="product-card">
+    <view class="product-info">
+      <view class="product-name">{{item.name}}</view>
+      <view class="product-price">{{item.priceInFen}} 分</view>
+    </view>
+    <button type="primary" size="mini" data-product-id="{{item.productId}}" bindtap="pay">立即支付</button>
+  </view>
+
+  <view wx:if="{{order}}" class="order-card">
+    <view>订单号：{{order.orderNo}}</view>
+    <view>商品：{{order.productName}}</view>
+    <view>状态：{{order.status}}</view>
+    <view wx:if="{{order.transactionId}}">微信交易单号：{{order.transactionId}}</view>
+    <button wx:if="{{order.status === 'PAID'}}" type="warn" size="mini" data-order-no="{{order.orderNo}}" bindtap="refund">申请全额退款</button>
+    <button wx:if="{{order.status !== 'REFUNDED'}}" size="mini" data-order-no="{{order.orderNo}}" bindtap="queryOrder">查询订单</button>
+  </view>
+</view>

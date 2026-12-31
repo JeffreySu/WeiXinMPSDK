@@ -1,0 +1,48 @@
+.pay-page {
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+.pay-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.pay-note {
+  color: #777;
+  font-size: 26rpx;
+  line-height: 1.6;
+  margin-bottom: 28rpx;
+}
+
+.product-card,
+.order-card {
+  background: #fff;
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, .08);
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+}
+
+.product-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.product-name {
+  font-size: 30rpx;
+  margin-bottom: 10rpx;
+}
+
+.product-price {
+  color: #e64340;
+  font-size: 28rpx;
+}
+
+.order-card {
+  color: #555;
+  font-size: 25rpx;
+  line-height: 1.9;
+}

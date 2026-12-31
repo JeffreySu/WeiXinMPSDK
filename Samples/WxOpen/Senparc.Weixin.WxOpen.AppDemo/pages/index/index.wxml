@@ -119,10 +119,10 @@
     </view>
 
     <view class="flex-wrp" style="flex-direction:row;">
-        <view class="flex-item hide">
-          <!-- 由于发布的小程序不允许虚拟支付，因此发布Demo已经关闭微信支付，开发者测试可以去掉上面的class->hide进行本地调试 -->
-          <button bindtap="wxPay" class="btn-DoRequest"  hover-class="other-button-hover">微信支付(1分钱)</button>
-        </view>
+      <view class="flex-item">
+        <button bindtap="openWxOpenPay" type="primary"
+          class="btn-DoRequest" hover-class="other-button-hover">小程序微信支付 Demo</button>
+      </view>
     </view>
 
   </view>

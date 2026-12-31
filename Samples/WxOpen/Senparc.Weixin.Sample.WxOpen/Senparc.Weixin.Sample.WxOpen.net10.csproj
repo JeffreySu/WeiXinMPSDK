@@ -2,8 +2,12 @@
 
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
-		<Version>1.0.2</Version>
+		<Version>1.0.3</Version>
 		<PackageReleaseNotes>
+		  [2026-12-29] v1.0.3 新增小程序微信支付 V3 完整示例
+		  1、增加首页入口、1 分钱及以上虚拟示例商品和小程序 wx.requestPayment 调起参数
+		  2、增加支付通知、订单查询、全额退款及退款通知流程
+		  3、增加回调地址配置说明和小程序端调用示例
 		  [2026-07-23] v1.0.1 升级小程序示例依赖
 		  1、升级 AspNet、TenPayV3、WxOpen 与 WxOpen.Middleware 至最新稳定版
 		  2、适配最新小程序及微信支付能力
